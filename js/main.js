@@ -70,6 +70,13 @@
     totop.classList.toggle('show', y > 600);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  // "Torna su": l'header è fisso (sticky), quindi l'ancora #top non basta: si va a scroll 0
+  totop.addEventListener('click', (e) => {
+    e.preventDefault();
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    $('.brand')?.focus({ preventScroll: true });
+  });
   onScroll();
 
   const burger = $('.burger');
