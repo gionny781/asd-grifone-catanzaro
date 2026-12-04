@@ -1,0 +1,53 @@
+name: Leggi la distinta della partita
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/partita.json"
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: "Rileggi anche se la foto è la stessa"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  models: read
+
+concurrency:
+  group: distinta
+  cancel-in-progress: false
+
+jobs:
+  leggi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Leggi la foto con l'IA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FORZA: ${{ inputs.forza && '1' || '' }}
+        run: python tools/distinta.py
+      - name: Salva convocati / formazione
+        id: commit
+        run: |
+          git config user.name "grifone-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/partita.json data/.distinta.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Distinta letta in automatico"
+          git pull --rebase origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Ripubblica il sito
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

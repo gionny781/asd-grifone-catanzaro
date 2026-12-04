@@ -31,6 +31,21 @@ content:
     path: data/partita.json
     format: json
     fields:
+      - name: distinta
+        label: 📸 Foto della distinta o dei convocati (anche da WhatsApp). Salva e in 1-2 minuti il sito si compila da solo
+        type: image
+        list: true
+      - name: tipo_distinta
+        label: Cosa c'è nella foto
+        type: select
+        options:
+          values: [Automatico, Convocati, Formazione]
+      - name: auto_pubblica
+        label: Pubblica subito sul sito dopo la lettura
+        type: boolean
+      - name: esito_lettura
+        label: Esito della lettura automatica (lo scrive il sito, ricarica la pagina dopo 1-2 minuti)
+        type: string
       - name: avversario
         label: Avversario
         type: string

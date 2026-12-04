@@ -12,5 +12,9 @@
   "titolari": [],
   "panchina": [],
   "allenatore": "",
-  "note": ""
+  "note": "",
+  "distinta": [],
+  "tipo_distinta": "Automatico",
+  "auto_pubblica": true,
+  "esito_lettura": ""
 }
