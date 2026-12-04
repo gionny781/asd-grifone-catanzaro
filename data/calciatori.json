@@ -3,12 +3,14 @@
     "nome": "Gianmarco Aiello",
     "numero": "1",
     "ruolo": "Portiere",
+    "capitano": false,
     "anno_nascita": "1998",
     "foto": "images/uploads/calciatori/gianmarco-aiello.jpg"
   },
   {
     "nome": "Nicola Bifaro",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "2003",
     "foto": "images/uploads/calciatori/nicola-bifaro.jpg"
   },
@@ -16,34 +18,40 @@
     "nome": "Matteo Brescia",
     "numero": "19",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "29/07/2000",
     "foto": "images/uploads/calciatori/matteo-brescia.jpg"
   },
   {
     "nome": "Alessio Burlato",
     "ruolo": "Difensore",
+    "capitano": false,
     "anno_nascita": "2001"
   },
   {
     "nome": "Daouda Vieux Camara",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "2008"
   },
   {
     "nome": "Bernardo Ceravolo",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "1997",
     "foto": "images/uploads/calciatori/bernardo-ceravolo.jpg"
   },
   {
     "nome": "Generoso Di Martino",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "2000",
     "foto": "images/uploads/calciatori/generoso-di-martino.jpg"
   },
   {
     "nome": "Achraf Halafi",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "2005",
     "foto": "images/uploads/calciatori/achraf-halafi.jpg"
   },
@@ -51,65 +59,75 @@
     "nome": "Antonio Leuzzi",
     "numero": "11",
     "ruolo": "Attaccante",
-    "anno_nascita": "23/06/1976",
     "capitano": true,
-    "foto": "images/uploads/calciatori/antonio-leuzzi.jpg"
+    "anno_nascita": "23/06/1976",
+    "foto": "images/uploads/LEUZZI Antonio, attaccante.jpg"
   },
   {
     "nome": "Giuseppe Manfreda",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "1989"
   },
   {
     "nome": "Andrea Mangiavillano",
     "ruolo": "Difensore",
+    "capitano": false,
     "anno_nascita": "1999",
     "foto": "images/uploads/calciatori/andrea-mangiavillano.jpg"
   },
   {
     "nome": "Vincenzo Maretta",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "1997",
     "foto": "images/uploads/calciatori/vincenzo-maretta.jpg"
   },
   {
     "nome": "Yacouba Mariko",
     "ruolo": "Attaccante",
+    "capitano": false,
     "anno_nascita": "2006",
     "foto": "images/uploads/calciatori/yacouba-mariko.jpg"
   },
   {
     "nome": "Giovanni Masi",
     "ruolo": "Attaccante",
+    "capitano": false,
     "anno_nascita": "24/08/2006",
-    "foto": "images/uploads/calciatori/giovanni-masi.jpg"
+    "foto": "images/uploads/Masi.jpg"
   },
   {
     "nome": "Luca Mastrorillo",
     "ruolo": "Attaccante",
+    "capitano": false,
     "anno_nascita": "2004",
     "foto": "images/uploads/calciatori/luca-mastrorillo.jpg"
   },
   {
     "nome": "Davide Mercurio",
     "ruolo": "Difensore",
+    "capitano": false,
     "anno_nascita": "1990",
     "foto": "images/uploads/calciatori/davide-mercurio.jpg"
   },
   {
     "nome": "Yassine Mohib",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "2004",
     "foto": "images/uploads/calciatori/yassine-mohib.jpg"
   },
   {
     "nome": "Vittorio Giosuè Montesano",
     "ruolo": "Portiere",
+    "capitano": false,
     "anno_nascita": "2000"
   },
   {
     "nome": "Michael Nisticò",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "2002",
     "foto": "images/uploads/calciatori/michael-nistico.jpg"
   },
@@ -117,48 +135,55 @@
     "nome": "Francesco Nocera",
     "numero": "12",
     "ruolo": "Portiere",
+    "capitano": false,
     "anno_nascita": "1997"
   },
   {
     "nome": "Giovanni Pace",
     "numero": "22",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "27/06/1995"
   },
   {
     "nome": "Gabriel Paonessa",
     "numero": "11",
     "ruolo": "Centrocampista",
+    "capitano": false,
     "anno_nascita": "29/07/2007",
     "foto": "images/uploads/calciatori/gabriel-paonessa.jpg"
   },
   {
     "nome": "Cristian Petitto",
     "ruolo": "Difensore",
+    "capitano": false,
     "anno_nascita": "2000",
     "foto": "images/uploads/calciatori/cristian-petitto.jpg"
   },
   {
     "nome": "Riccardo Pristerà",
     "ruolo": "Centrocampista",
-    "anno_nascita": "10/08/1995",
     "capitano": true,
+    "anno_nascita": "10/08/1995",
     "foto": "images/uploads/calciatori/riccardo-pristera.jpg"
   },
   {
     "nome": "Mouhamed Samb",
     "ruolo": "Difensore",
+    "capitano": false,
     "anno_nascita": "2001"
   },
   {
     "nome": "Komolmoudou Tanapo",
     "ruolo": "Attaccante",
+    "capitano": false,
     "anno_nascita": "1996",
     "foto": "images/uploads/calciatori/komolmoudou-tanapo.jpg"
   },
   {
     "nome": "Lassana Traorè",
     "ruolo": "Attaccante",
+    "capitano": false,
     "anno_nascita": "1998",
     "foto": "images/uploads/calciatori/lassana-traore.jpg"
   }
