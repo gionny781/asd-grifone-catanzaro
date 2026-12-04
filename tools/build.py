@@ -16,6 +16,7 @@ SOCIAL = [
 MENU = [
     ("index.html", "Home"),
     ("news.html", "News"),
+    ("partita.html", "Partita"),
     ("classifica.html", "Classifica"),
     ("squadra.html", "Squadra"),
     ("societa.html", "Società"),
@@ -162,6 +163,8 @@ PAGES["index.html"] = ("Home", "Sito ufficiale dell'A.S.D. Grifone Catanzaro: pr
   </div>
 </div>
 
+
+<section class="md-home" id="md-home" hidden><div class="wrap"><a class="md-banner reveal" href="partita.html"></a></div></section>
 
 {CAR.format(where="home")}
 
@@ -311,6 +314,28 @@ PAGES["persona.html"] = ("Scheda", "Scheda di un tesserato dell'A.S.D. Grifone C
     <div class="empty">Caricamento…</div>
   </div>
   <nav class="pnav" id="p-nav" aria-label="Altri tesserati"></nav>
+</div></section>''')
+
+PAGES["partita.html"] = ("Partita", "Convocati e formazione della prossima partita dell'A.S.D. Grifone Catanzaro.", '''<section class="phero"><div class="wrap">
+  <h1 class="reveal">Matchday</h1>
+  <p class="reveal" id="md-sub">Convocati e formazione della prossima partita.</p>
+</div></section>
+<section class="blk pb"><div class="wrap">
+  <div class="md-head reveal" id="md-head" hidden></div>
+  <div class="md-tabs" id="md-tabs" role="tablist" hidden></div>
+  <div id="md-convocati" hidden>
+    <div class="sec-h reveal"><h2>Convocati</h2><span class="md-count" id="md-count"></span></div>
+    <div class="conv" id="conv-list"></div>
+  </div>
+  <div id="md-formazione" hidden>
+    <div class="sec-h reveal"><h2>Formazione</h2><span class="md-count" id="md-modulo"></span></div>
+    <div class="form-wrap">
+      <div class="pitch reveal" id="pitch" role="img" aria-label="Formazione in campo"></div>
+      <div class="bench reveal"><h3>Panchina</h3><ol id="bench-list"></ol><p class="coach" id="coach"></p></div>
+    </div>
+  </div>
+  <p class="md-note" id="md-note" hidden></p>
+  <div class="empty" id="md-empty" hidden>Convocati e formazione saranno pubblicati prima della partita.</div>
 </div></section>''')
 
 for f, (title, desc, body) in PAGES.items():

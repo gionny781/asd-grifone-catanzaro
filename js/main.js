@@ -556,6 +556,96 @@
     });
   }
 
+  /* ---------- MATCHDAY: convocati e formazione ---------- */
+  const mdPage = $('#pitch');
+  const mdHome = $('#md-home');
+  if (mdPage || mdHome) {
+    Promise.all([load('partita'), load('calciatori')]).then(([m, rosa]) => {
+      m = m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+      const roster = arr(rosa).filter((x) => x && x.nome);
+      const find = (nome) => roster.find((r) => slug(r.nome) === slug(nome));
+      const num = (p) => String(p.numero || find(p.nome)?.numero || '').trim();
+      const link = (p, inner, cls) => (find(p.nome) ? `<a class="${cls}" href="${scheda('calciatori', find(p.nome))}">${inner}</a>` : `<div class="${cls}">${inner}</div>`);
+      const cognome = (n) => { const parts = String(n).trim().split(/\s+/); return parts.length > 1 ? parts.slice(1).join(' ') : parts[0]; };
+      const conv = arr(m.convocati).filter((x) => x && x.nome);
+      const tit = arr(m.titolari).filter((x) => x && x.nome);
+      const pan = arr(m.panchina).filter((x) => x && x.nome);
+      const showConv = m.pubblica_convocati === true && conv.length > 0;
+      const showForm = m.pubblica_formazione === true && tit.length > 0;
+      // la partita è passata da più di un giorno? allora non mostriamo più l'avviso in Home
+      const passata = m.data && new Date(`${m.data}T23:59:59`).getTime() + 86400000 < Date.now();
+      const quando = [m.data ? fmtData(m.data) : '', m.ora ? `ore ${m.ora}` : '', m.campo].filter(Boolean).join(' · ');
+      const noi = 'Grifone Catanzaro';
+      const casa = m.casa !== false;
+
+      if (mdHome && (showConv || showForm) && !passata) {
+        const cosa = showForm ? 'Formazione ufficiale' : 'Convocati';
+        $('.md-banner', mdHome).innerHTML = `<div><b>${cosa}${m.avversario ? ' – ' + esc(casa ? `${noi} vs ${m.avversario}` : `${m.avversario} vs ${noi}`) : ''}</b><small>${esc(quando)}</small></div><span class="go">Vedi →</span>`;
+        mdHome.hidden = false;
+        watch(mdHome);
+      }
+      if (!mdPage) return;
+
+      if (m.avversario) {
+        const a = `<span class="team">${esc(casa ? noi : m.avversario)}</span><span class="vs">VS</span><span class="team">${esc(casa ? m.avversario : noi)}</span>`;
+        $('#md-head').innerHTML = a + `<span class="info">${esc([m.competizione, quando].filter(Boolean).join(' · '))}</span>`;
+        $('#md-head').hidden = false;
+      }
+      if (m.note) { $('#md-note').innerHTML = paras(m.note); $('#md-note').hidden = false; }
+
+      if (showConv) {
+        $('#md-count').textContent = `${conv.length} giocatori`;
+        $('#conv-list').innerHTML = conv.map((p) => link(p, `<span class="n">${esc(num(p)) || '–'}</span><span>${esc(p.nome)}${find(p.nome)?.ruolo ? `<small>${esc(find(p.nome).ruolo)}</small>` : ''}</span>`, 'cv reveal stagger')).join('');
+      }
+      if (showForm) {
+        // righe dal modulo: 4-4-2 -> [1 portiere, 4, 4, 2]; se il modulo non torna, righe da 4
+        let righe = String(m.modulo || '').split(/[^0-9]+/).map(Number).filter((n) => n > 0);
+        if (1 + righe.reduce((a, b) => a + b, 0) !== tit.length) {
+          righe = [];
+          for (let k = tit.length - 1; k > 0; k -= 4) righe.push(Math.min(4, k));
+        }
+        $('#md-modulo').textContent = m.modulo ? `Modulo ${m.modulo}` : '';
+        const linee = [[tit[0]]];
+        let k = 1;
+        righe.forEach((n) => { linee.push(tit.slice(k, k + n)); k += n; });
+        const L = linee.length;
+        let html = '<div class="box top"></div><div class="box bot"></div>';
+        linee.forEach((linea, li) => {
+          const y = 90 - (li * 78) / Math.max(1, L - 1); // portiere in basso, attaccanti in alto
+          linea.forEach((p, pi) => {
+            const x = ((pi + 1) * 100) / (linea.length + 1);
+            const inner = `<span class="j">${esc(num(p)) || ''}${p.capitano ? '<span class="c" title="Capitano">C</span>' : ''}</span><span class="nm">${esc(cognome(p.nome))}</span>`;
+            const cls = `pl-dot${li === 0 ? ' gk' : ''}`;
+            const sty = `left:${x}%;top:${y}%`;
+            html += find(p.nome)
+              ? `<a class="${cls}" style="${sty}" href="${scheda('calciatori', find(p.nome))}" title="${esc(p.nome)}">${inner}</a>`
+              : `<div class="${cls}" style="${sty}" title="${esc(p.nome)}">${inner}</div>`;
+          });
+        });
+        $('#pitch').innerHTML = html;
+        $('#pitch').setAttribute('aria-label', `Formazione: ${tit.map((p) => p.nome).join(', ')}`);
+        $('#bench-list').innerHTML = pan.length ? pan.map((p) => `<li><b>${esc(num(p)) || '–'}</b>${find(p.nome) ? `<a href="${scheda('calciatori', find(p.nome))}">${esc(p.nome)}</a>` : esc(p.nome)}</li>`).join('') : '<li>—</li>';
+        $('#coach').textContent = m.allenatore ? `Allenatore: ${m.allenatore}` : '';
+        $('#coach').hidden = !m.allenatore;
+      }
+      // schede: se ci sono entrambe, si sceglie quale vedere (parte la formazione)
+      const tabs = $('#md-tabs');
+      const vista = (v) => {
+        $('#md-convocati').hidden = !(showConv && (v === 'c' || !showForm));
+        $('#md-formazione').hidden = !(showForm && (v === 'f' || !showConv));
+        tabs.querySelectorAll('button').forEach((b) => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-selected', b.dataset.v === v); });
+        watch();
+      };
+      if (showConv && showForm) {
+        tabs.innerHTML = '<button role="tab" data-v="f">Formazione</button><button role="tab" data-v="c">Convocati</button>';
+        tabs.hidden = false;
+        tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) vista(b.dataset.v); });
+      }
+      vista(showForm ? 'f' : 'c');
+      $('#md-empty').hidden = showConv || showForm;
+    });
+  }
+
   /* ---------- CONTATTI ---------- */
   const contactList = $('#contact-list');
   if (contactList) {

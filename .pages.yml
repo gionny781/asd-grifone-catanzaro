@@ -25,6 +25,82 @@ content:
         label: Immagine personalizzata (facoltativa; se vuota usa la grafica del Grifone)
         type: image
 
+  - name: partita
+    label: ⚽ Partita – convocati e formazione
+    type: file
+    path: data/partita.json
+    format: json
+    fields:
+      - name: avversario
+        label: Avversario
+        type: string
+      - name: competizione
+        label: Competizione / giornata (es. Terza Categoria – 5ª giornata)
+        type: string
+      - name: data
+        label: Data
+        type: date
+      - name: ora
+        label: Ora (es. 14:30)
+        type: string
+      - name: campo
+        label: Campo
+        type: string
+      - name: casa
+        label: Giochiamo in casa
+        type: boolean
+      - name: pubblica_convocati
+        label: Pubblica i convocati sul sito
+        type: boolean
+      - name: convocati
+        label: Convocati
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome e cognome
+            type: string
+          - name: numero
+            label: Numero (facoltativo; se vuoto usa quello della rosa)
+            type: string
+      - name: pubblica_formazione
+        label: Pubblica la formazione sul sito
+        type: boolean
+      - name: modulo
+        label: Modulo (es. 4-4-2, 4-3-3, 3-5-2)
+        type: string
+      - name: titolari
+        label: Titolari, in ordine – portiere, poi difensori da destra a sinistra, poi centrocampisti, poi attaccanti
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome e cognome
+            type: string
+          - name: numero
+            label: Numero
+            type: string
+          - name: capitano
+            label: Capitano
+            type: boolean
+      - name: panchina
+        label: Panchina
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome e cognome
+            type: string
+          - name: numero
+            label: Numero
+            type: string
+      - name: allenatore
+        label: Allenatore
+        type: string
+      - name: note
+        label: Note (facoltative)
+        type: text
+
   - name: fotosquadra
     label: Foto della squadra attuale
     type: file
