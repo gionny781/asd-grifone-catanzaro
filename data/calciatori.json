@@ -17,9 +17,9 @@
   },
   {
     "nome": "Giovanni Pace",
+    "numero": "22",
     "ruolo": "Centrocampista",
-    "anno_nascita": "27/06/1995",
-    "numero": "22"
+    "anno_nascita": "27/06/1995"
   },
   {
     "nome": "Nicola Bifaro",
@@ -27,8 +27,8 @@
   },
   {
     "nome": "Matteo Brescia",
-    "ruolo": "Centrocampista",
     "numero": "19",
+    "ruolo": "Centrocampista",
     "anno_nascita": "29/07/2000"
   },
   {
@@ -52,6 +52,7 @@
   },
   {
     "nome": "Antonio Leuzzi",
+    "numero": "11",
     "ruolo": "Attaccante",
     "anno_nascita": "23/06/1976"
   },
@@ -85,7 +86,7 @@
     "ruolo": "Difensore"
   },
   {
-    "nome": "Michael Nistico",
+    "nome": "Michael Nisticò",
     "ruolo": "Centrocampista"
   },
   {
@@ -93,7 +94,7 @@
     "ruolo": "Difensore"
   },
   {
-    "nome": "Riccardo Pristera",
+    "nome": "Riccardo Pristerà",
     "ruolo": "Centrocampista",
     "anno_nascita": "10/08/1995"
   },
