@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "nome": "Gianmarco Aiello ",
+    "numero": "1",
+    "ruolo": "Portiere"
+  },
+  {
+    "nome": "Francesco Nocera ",
+    "numero": "12",
+    "ruolo": "Portiere"
+  }
+]
