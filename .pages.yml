@@ -257,6 +257,9 @@ content:
       - Difensore
       - Centrocampista
       - Attaccante
+  - name: capitano
+    label: Capitano (mostra la «C»)
+    type: boolean
   - name: anno_nascita
     label: Anno o data di nascita
     type: string

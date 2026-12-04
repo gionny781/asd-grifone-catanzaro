@@ -45,7 +45,8 @@
     "nome": "Antonio Leuzzi",
     "numero": "11",
     "ruolo": "Attaccante",
-    "anno_nascita": "23/06/1976"
+    "anno_nascita": "23/06/1976",
+    "capitano": true
   },
   {
     "nome": "Giuseppe Manfreda",
@@ -123,7 +124,8 @@
   {
     "nome": "Riccardo Pristerà",
     "ruolo": "Centrocampista",
-    "anno_nascita": "10/08/1995"
+    "anno_nascita": "10/08/1995",
+    "capitano": true
   },
   {
     "nome": "Mouhamed Samb",

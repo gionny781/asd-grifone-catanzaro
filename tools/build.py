@@ -12,6 +12,7 @@ SOCIAL = [
     ("Instagram", "https://instagram.com/asdgrifonecz"),
     ("TikTok", "https://www.tiktok.com/@a.s.d.grifone.cat"),
     ("Telegram", "https://t.me/asdgrifonecatanzaro"),
+    ("YouTube", "https://www.youtube.com/@asdgrifonecatanzaro6020"),
 ]
 MENU = [
     ("index.html", "Home"),
