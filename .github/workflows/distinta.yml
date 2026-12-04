@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "data/partita.json"
+      - "data/calciatori.json"
   workflow_dispatch:
     inputs:
       forza:

@@ -1,386 +1,431 @@
 media:
   input: images/uploads
   output: images/uploads
-
 content:
-  - name: manutenzione
-    label: ⚠ Modalità manutenzione (sito in pausa)
-    type: file
-    path: data/manutenzione.json
-    format: json
+- name: manutenzione
+  label: ⚠ Modalità manutenzione (sito in pausa)
+  type: file
+  path: data/manutenzione.json
+  format: json
+  fields:
+  - name: attiva
+    label: Sito in pausa (se attivo, i visitatori vedono solo la pagina di avviso)
+    type: boolean
+  - name: titolo
+    label: Titolo dell'avviso
+    type: string
+  - name: messaggio
+    label: Messaggio (lascia una riga vuota tra i paragrafi)
+    type: text
+  - name: fino_al
+    label: Torniamo online il (facoltativo, es. 3 dicembre)
+    type: string
+  - name: immagine
+    label: Immagine personalizzata (facoltativa; se vuota usa la grafica del Grifone)
+    type: image
+- name: partita
+  label: ⚽ Partita – convocati e formazione
+  type: file
+  path: data/partita.json
+  format: json
+  fields:
+  - name: distinta
+    label: 📸 Foto della distinta o dei convocati (anche da WhatsApp). Salva e in 1-2 minuti il sito si compila da solo
+    type: image
+    list: true
+  - name: tipo_distinta
+    label: Cosa c'è nella foto
+    type: select
+    options:
+      values:
+      - Automatico
+      - Convocati
+      - Formazione
+  - name: auto_pubblica
+    label: Pubblica subito sul sito dopo la lettura
+    type: boolean
+  - name: esito_lettura
+    label: Esito della lettura automatica (lo scrive il sito, ricarica la pagina dopo 1-2 minuti)
+    type: string
+  - name: avversario
+    label: Avversario
+    type: string
+  - name: competizione
+    label: Competizione / giornata (es. Terza Categoria – 5ª giornata)
+    type: string
+  - name: data
+    label: Data
+    type: date
+  - name: ora
+    label: Ora (es. 14:30)
+    type: string
+  - name: campo
+    label: Campo
+    type: string
+  - name: casa
+    label: Giochiamo in casa
+    type: boolean
+  - name: pubblica_convocati
+    label: Pubblica i convocati sul sito
+    type: boolean
+  - name: convocati
+    label: Convocati (scegli dalla rosa, anche tanti insieme)
+    type: select
+    options:
+      values: &id001
+      - value: Gianmarco Aiello
+        label: Gianmarco Aiello – POR 1
+      - value: Francesco Nocera
+        label: Francesco Nocera – POR 12
+      - value: Alessio Burlato
+        label: Alessio Burlato – DIF
+      - value: Bernardo Ceravolo
+        label: Bernardo Ceravolo – DIF
+      - value: Domenico Longo
+        label: Domenico Longo – DIF
+      - value: Giuseppe Nistico
+        label: Giuseppe Nistico – DIF
+      - value: Cristian Petitto
+        label: Cristian Petitto – DIF
+      - value: Mouhamed Samb
+        label: Mouhamed Samb – DIF
+      - value: Nicola Bifaro
+        label: Nicola Bifaro – CEN
+      - value: Matteo Brescia
+        label: Matteo Brescia – CEN 19
+      - value: Idriss Darhourhi
+        label: Idriss Darhourhi – CEN
+      - value: Vincenzo Maretta
+        label: Vincenzo Maretta – CEN
+      - value: Generoso Di Martino
+        label: Generoso Di Martino – CEN
+      - value: Yassine Mohib
+        label: Yassine Mohib – CEN
+      - value: Michael Nisticò
+        label: Michael Nisticò – CEN
+      - value: Giovanni Pace
+        label: Giovanni Pace – CEN 22
+      - value: Riccardo Pristerà
+        label: Riccardo Pristerà – CEN
+      - value: Hassan Traorè
+        label: Hassan Traorè – CEN
+      - value: Antonio Leuzzi
+        label: Antonio Leuzzi – ATT 11
+      - value: Yacouba Mariko
+        label: Yacouba Mariko – ATT
+      - value: Giovanni Masi
+        label: Giovanni Masi – ATT
+      - value: Luca Mastrorillo
+        label: Luca Mastrorillo – ATT
+      - value: Gabriel Paonessa
+        label: Gabriel Paonessa – ATT 11
+      - value: Komolmoudou Tanapo
+        label: Komolmoudou Tanapo – ATT
+      - value: Achraf Halafi
+        label: Achraf Halafi – ?
+      multiple: true
+      placeholder: Scegli dalla rosa…
+  - name: pubblica_formazione
+    label: Pubblica la formazione sul sito
+    type: boolean
+  - name: modulo
+    label: Modulo (es. 4-4-2, 4-3-3, 3-5-2)
+    type: string
+  - name: titolari
+    label: Titolari (11) – l'ordine sul campo lo fa il sito in base al ruolo in rosa
+    type: object
+    list: true
     fields:
-      - name: attiva
-        label: Sito in pausa (se attivo, i visitatori vedono solo la pagina di avviso)
-        type: boolean
-      - name: titolo
-        label: Titolo dell'avviso
-        type: string
-      - name: messaggio
-        label: Messaggio (lascia una riga vuota tra i paragrafi)
-        type: text
-      - name: fino_al
-        label: Torniamo online il (facoltativo, es. 3 dicembre)
-        type: string
-      - name: immagine
-        label: Immagine personalizzata (facoltativa; se vuota usa la grafica del Grifone)
-        type: image
-
-  - name: partita
-    label: ⚽ Partita – convocati e formazione
-    type: file
-    path: data/partita.json
-    format: json
-    fields:
-      - name: distinta
-        label: 📸 Foto della distinta o dei convocati (anche da WhatsApp). Salva e in 1-2 minuti il sito si compila da solo
-        type: image
-        list: true
-      - name: tipo_distinta
-        label: Cosa c'è nella foto
-        type: select
-        options:
-          values: [Automatico, Convocati, Formazione]
-      - name: auto_pubblica
-        label: Pubblica subito sul sito dopo la lettura
-        type: boolean
-      - name: esito_lettura
-        label: Esito della lettura automatica (lo scrive il sito, ricarica la pagina dopo 1-2 minuti)
-        type: string
-      - name: avversario
-        label: Avversario
-        type: string
-      - name: competizione
-        label: Competizione / giornata (es. Terza Categoria – 5ª giornata)
-        type: string
-      - name: data
-        label: Data
-        type: date
-      - name: ora
-        label: Ora (es. 14:30)
-        type: string
-      - name: campo
-        label: Campo
-        type: string
-      - name: casa
-        label: Giochiamo in casa
-        type: boolean
-      - name: pubblica_convocati
-        label: Pubblica i convocati sul sito
-        type: boolean
-      - name: convocati
-        label: Convocati
-        type: object
-        list: true
-        fields:
-          - name: nome
-            label: Nome e cognome
-            type: string
-          - name: numero
-            label: Numero (facoltativo; se vuoto usa quello della rosa)
-            type: string
-      - name: pubblica_formazione
-        label: Pubblica la formazione sul sito
-        type: boolean
-      - name: modulo
-        label: Modulo (es. 4-4-2, 4-3-3, 3-5-2)
-        type: string
-      - name: titolari
-        label: Titolari, in ordine – portiere, poi difensori da destra a sinistra, poi centrocampisti, poi attaccanti
-        type: object
-        list: true
-        fields:
-          - name: nome
-            label: Nome e cognome
-            type: string
-          - name: numero
-            label: Numero
-            type: string
-          - name: capitano
-            label: Capitano
-            type: boolean
-      - name: panchina
-        label: Panchina
-        type: object
-        list: true
-        fields:
-          - name: nome
-            label: Nome e cognome
-            type: string
-          - name: numero
-            label: Numero
-            type: string
-      - name: allenatore
-        label: Allenatore
-        type: string
-      - name: note
-        label: Note (facoltative)
-        type: text
-
-  - name: fotosquadra
-    label: Foto della squadra attuale
-    type: file
-    path: data/fotosquadra.json
-    format: json
-    fields:
-      - name: foto
-        label: Foto della squadra
-        type: image
-      - name: didascalia
-        label: Didascalia (es. Stagione 2026 - 2027)
-        type: string
-      - name: home
-        label: Mostra nella Home
-        type: boolean
-      - name: pagina_squadra
-        label: Mostra nella pagina Squadra
-        type: boolean
-
-  - name: societa
-    label: Società (chi siamo)
-    type: file
-    path: data/societa.json
-    format: json
-    fields:
-      - name: chi_siamo
-        label: Chi siamo (storia e presentazione; lascia una riga vuota tra i paragrafi)
-        type: text
-      - name: fondazione
-        label: Anno di fondazione
-        type: string
-      - name: campo
-        label: Campo di gioco
-        type: string
-      - name: colori
-        label: Colori sociali
-        type: string
-      - name: email
-        label: Email di contatto
-        type: string
-
+    - name: nome
+      label: Giocatore
+      type: select
+      options:
+        values: *id001
+        multiple: false
+        placeholder: Scegli dalla rosa…
+    - name: capitano
+      label: Capitano
+      type: boolean
+  - name: panchina
+    label: Panchina (scegli dalla rosa)
+    type: select
+    options:
+      values: *id001
+      multiple: true
+      placeholder: Scegli dalla rosa…
+  - name: allenatore
+    label: Allenatore
+    type: string
+  - name: note
+    label: Note (facoltative)
+    type: text
+- name: fotosquadra
+  label: Foto della squadra attuale
+  type: file
+  path: data/fotosquadra.json
+  format: json
+  fields:
+  - name: foto
+    label: Foto della squadra
+    type: image
+  - name: didascalia
+    label: Didascalia (es. Stagione 2026 - 2027)
+    type: string
+  - name: home
+    label: Mostra nella Home
+    type: boolean
+  - name: pagina_squadra
+    label: Mostra nella pagina Squadra
+    type: boolean
+- name: societa
+  label: Società (chi siamo)
+  type: file
+  path: data/societa.json
+  format: json
+  fields:
+  - name: chi_siamo
+    label: Chi siamo (storia e presentazione; lascia una riga vuota tra i paragrafi)
+    type: text
+  - name: fondazione
+    label: Anno di fondazione
+    type: string
+  - name: campo
+    label: Campo di gioco
+    type: string
+  - name: colori
+    label: Colori sociali
+    type: string
+  - name: email
+    label: Email di contatto
+    type: string
+- name: contatti
+  label: Contatti e mappe
+  type: file
+  path: data/contatti.json
+  format: json
+  fields:
+  - name: stadio_nome
+    label: Nome dello stadio / campo
+    type: string
+  - name: stadio_indirizzo
+    label: Indirizzo dello stadio (per la mappa)
+    type: string
+  - name: sede_indirizzo
+    label: Indirizzo della sede legale (per la mappa)
+    type: string
+  - name: telefono
+    label: Telefono generale (facoltativo)
+    type: string
   - name: contatti
-    label: Contatti e mappe
-    type: file
-    path: data/contatti.json
-    format: json
-    fields:
-      - name: stadio_nome
-        label: Nome dello stadio / campo
-        type: string
-      - name: stadio_indirizzo
-        label: Indirizzo dello stadio (per la mappa)
-        type: string
-      - name: sede_indirizzo
-        label: Indirizzo della sede legale (per la mappa)
-        type: string
-      - name: telefono
-        label: Telefono generale (facoltativo)
-        type: string
-      - name: contatti
-        label: Contatti utili
-        type: object
-        list: true
-        fields:
-          - name: area
-            label: Area (es. Segreteria)
-            type: string
-          - name: email
-            label: Email
-            type: string
-          - name: telefono
-            label: Telefono (facoltativo)
-            type: string
-
-  - name: calciatori
-    label: Calciatori
-    type: file
-    path: data/calciatori.json
-    format: json
+    label: Contatti utili
+    type: object
     list: true
     fields:
-      - name: nome
-        label: Nome e cognome
-        type: string
-        required: true
-      - name: numero
-        label: Numero di maglia
-        type: string
-      - name: ruolo
-        label: Ruolo
-        type: select
-        options:
-          values: [Portiere, Difensore, Centrocampista, Attaccante]
-      - name: anno_nascita
-        label: Anno o data di nascita
-        type: string
-      - name: foto
-        label: Foto (organigramma / elenco)
-        type: image
-      - name: foto_scheda
-        label: Foto per la scheda personale (facoltativa; se vuota usa quella sopra)
-        type: image
-      - name: bio
-        label: Presentazione (facoltativa, appare nella scheda personale)
-        type: text
-
-  - name: staff
-    label: Staff e dirigenza
-    type: file
-    path: data/staff.json
-    format: json
+    - name: area
+      label: Area (es. Segreteria)
+      type: string
+    - name: email
+      label: Email
+      type: string
+    - name: telefono
+      label: Telefono (facoltativo)
+      type: string
+- name: calciatori
+  label: Calciatori
+  type: file
+  path: data/calciatori.json
+  format: json
+  list: true
+  fields:
+  - name: nome
+    label: Nome e cognome
+    type: string
+    required: true
+  - name: numero
+    label: Numero di maglia
+    type: string
+  - name: ruolo
+    label: Ruolo
+    type: select
+    options:
+      values:
+      - Portiere
+      - Difensore
+      - Centrocampista
+      - Attaccante
+  - name: anno_nascita
+    label: Anno o data di nascita
+    type: string
+  - name: foto
+    label: Foto (organigramma / elenco)
+    type: image
+  - name: foto_scheda
+    label: Foto per la scheda personale (facoltativa; se vuota usa quella sopra)
+    type: image
+  - name: bio
+    label: Presentazione (facoltativa, appare nella scheda personale)
+    type: text
+- name: staff
+  label: Staff e dirigenza
+  type: file
+  path: data/staff.json
+  format: json
+  list: true
+  fields:
+  - name: ordine
+    label: Posizione (numero più basso = più in alto; usa 10, 20, 30… così puoi inserire 15 in mezzo)
+    type: string
+  - name: nome
+    label: Nome e cognome
+    type: string
+    required: true
+  - name: ruolo
+    label: Ruolo (es. Presidente, Vicepresidente, Allenatore). Persone con lo stesso ruolo vengono raggruppate
+    type: string
+  - name: area
+    label: Dove mostrarlo
+    type: select
+    options:
+      values:
+      - Dirigenza
+      - Staff tecnico
+  - name: foto
+    label: Foto (organigramma / elenco)
+    type: image
+  - name: foto_scheda
+    label: Foto per la scheda personale (facoltativa; se vuota usa quella sopra)
+    type: image
+  - name: data_nascita
+    label: Data di nascita (facoltativa)
+    type: string
+  - name: bio
+    label: Presentazione (facoltativa, appare nella scheda personale)
+    type: text
+- name: news
+  label: News
+  type: file
+  path: data/news.json
+  format: json
+  list: true
+  fields:
+  - name: titolo
+    label: Titolo
+    type: string
+    required: true
+  - name: data
+    label: Data
+    type: date
+    required: true
+  - name: categoria
+    label: Categoria
+    type: select
+    options:
+      values:
+      - Prossima partita
+      - Prima squadra
+      - Società
+      - Settore giovanile
+      - Eventi
+  - name: foto
+    label: Foto di copertina
+    type: image
+  - name: sommario
+    label: Sommario (1-2 righe)
+    type: text
+  - name: testo
+    label: Testo completo
+    type: text
+  - name: temporanea
+    label: Sparisce da sola 7 giorni dopo la data (es. locandine delle partite)
+    type: boolean
+  - name: scade_il
+    label: Oppure nascondi dopo questo giorno (facoltativo, vince sull'opzione sopra)
+    type: date
+- name: gallery
+  label: Fotogallery (un carosello per ogni galleria)
+  type: file
+  path: data/gallery.json
+  format: json
+  list: true
+  fields:
+  - name: titolo
+    label: Titolo della galleria (es. Vigor Catanzaro - ASD Grifone 18.02.2023, oppure Allenamenti di novembre)
+    type: string
+    required: true
+  - name: album
+    label: Album / stagione (es. Stagione 2022 - 2023). Scrivilo sempre uguale per raggruppare
+    type: string
+  - name: data
+    label: Data
+    type: date
+  - name: foto_didascalia
+    label: Foto con didascalia (una alla volta, ognuna con la sua descrizione)
+    type: object
     list: true
     fields:
-      - name: ordine
-        label: Posizione (numero più basso = più in alto; usa 10, 20, 30… così puoi inserire 15 in mezzo)
-        type: string
-      - name: nome
-        label: Nome e cognome
-        type: string
-        required: true
-      - name: ruolo
-        label: Ruolo (es. Presidente, Vicepresidente, Allenatore). Persone con lo stesso ruolo vengono raggruppate
-        type: string
-      - name: area
-        label: Dove mostrarlo
-        type: select
-        options:
-          values: [Dirigenza, Staff tecnico]
-      - name: foto
-        label: Foto (organigramma / elenco)
-        type: image
-      - name: foto_scheda
-        label: Foto per la scheda personale (facoltativa; se vuota usa quella sopra)
-        type: image
-      - name: data_nascita
-        label: Data di nascita (facoltativa)
-        type: string
-      - name: bio
-        label: Presentazione (facoltativa, appare nella scheda personale)
-        type: text
-
-  - name: news
-    label: News
-    type: file
-    path: data/news.json
-    format: json
+    - name: immagine
+      label: Foto
+      type: image
+    - name: didascalia
+      label: Didascalia di questa foto
+      type: string
+  - name: foto
+    label: Caricamento veloce (tante foto insieme, senza didascalia; vengono dopo quelle sopra)
+    type: image
     list: true
-    fields:
-      - name: titolo
-        label: Titolo
-        type: string
-        required: true
-      - name: data
-        label: Data
-        type: date
-        required: true
-      - name: categoria
-        label: Categoria
-        type: select
-        options:
-          values: [Prossima partita, Prima squadra, Società, Settore giovanile, Eventi]
-      - name: foto
-        label: Foto di copertina
-        type: image
-      - name: sommario
-        label: Sommario (1-2 righe)
-        type: text
-      - name: testo
-        label: Testo completo
-        type: text
-      - name: temporanea
-        label: Sparisce da sola 7 giorni dopo la data (es. locandine delle partite)
-        type: boolean
-      - name: scade_il
-        label: Oppure nascondi dopo questo giorno (facoltativo, vince sull'opzione sopra)
-        type: date
-
-  - name: gallery
-    label: Fotogallery (un carosello per ogni galleria)
-    type: file
-    path: data/gallery.json
-    format: json
-    list: true
-    fields:
-      - name: titolo
-        label: Titolo della galleria (es. Vigor Catanzaro - ASD Grifone 18.02.2023, oppure Allenamenti di novembre)
-        type: string
-        required: true
-      - name: album
-        label: Album / stagione (es. Stagione 2022 - 2023). Scrivilo sempre uguale per raggruppare
-        type: string
-      - name: data
-        label: Data
-        type: date
-      - name: foto_didascalia
-        label: Foto con didascalia (una alla volta, ognuna con la sua descrizione)
-        type: object
-        list: true
-        fields:
-          - name: immagine
-            label: Foto
-            type: image
-          - name: didascalia
-            label: Didascalia di questa foto
-            type: string
-      - name: foto
-        label: Caricamento veloce (tante foto insieme, senza didascalia; vengono dopo quelle sopra)
-        type: image
-        list: true
-      - name: home
-        label: Mostra questo carosello nella Home
-        type: boolean
-
-  - name: carosello
-    label: Carosello della Home (impostazioni)
-    type: file
-    path: data/carosello.json
-    format: json
-    fields:
-      - name: home
-        label: Mostra il carosello nella Home
-        type: boolean
-      - name: titolo
-        label: Titolo sopra il carosello della Home (facoltativo; se vuoto usa il titolo della partita)
-        type: string
-      - name: secondi
-        label: Secondi tra una foto e l'altra (0 = non scorre da solo)
-        type: string
-
-  - name: video
-    label: Video
-    type: file
-    path: data/video.json
-    format: json
-    list: true
-    fields:
-      - name: titolo
-        label: Titolo
-        type: string
-        required: true
-      - name: youtube
-        label: Link YouTube
-        type: string
-        required: true
-      - name: album
-        label: Album / stagione (es. Stagione 2022 - 2023)
-        type: string
-      - name: data
-        label: Data (facoltativa, per l'ordine)
-        type: date
-
-  - name: sponsor
-    label: Partner e sponsor
-    type: file
-    path: data/sponsor.json
-    format: json
-    list: true
-    fields:
-      - name: nome
-        label: Nome
-        type: string
-        required: true
-      - name: logo
-        label: Logo
-        type: image
-      - name: link
-        label: Sito web (facoltativo)
-        type: string
+  - name: home
+    label: Mostra questo carosello nella Home
+    type: boolean
+- name: carosello
+  label: Carosello della Home (impostazioni)
+  type: file
+  path: data/carosello.json
+  format: json
+  fields:
+  - name: home
+    label: Mostra il carosello nella Home
+    type: boolean
+  - name: titolo
+    label: Titolo sopra il carosello della Home (facoltativo; se vuoto usa il titolo della partita)
+    type: string
+  - name: secondi
+    label: Secondi tra una foto e l'altra (0 = non scorre da solo)
+    type: string
+- name: video
+  label: Video
+  type: file
+  path: data/video.json
+  format: json
+  list: true
+  fields:
+  - name: titolo
+    label: Titolo
+    type: string
+    required: true
+  - name: youtube
+    label: Link YouTube
+    type: string
+    required: true
+  - name: album
+    label: Album / stagione (es. Stagione 2022 - 2023)
+    type: string
+  - name: data
+    label: Data (facoltativa, per l'ordine)
+    type: date
+- name: sponsor
+  label: Partner e sponsor
+  type: file
+  path: data/sponsor.json
+  format: json
+  list: true
+  fields:
+  - name: nome
+    label: Nome
+    type: string
+    required: true
+  - name: logo
+    label: Logo
+    type: image
+  - name: link
+    label: Sito web (facoltativo)
+    type: string

@@ -31,7 +31,7 @@ def chiedi_ia(foto, rosa, tipo):
     istr = f"""Sei l'addetto stampa di una squadra di calcio dilettantistica italiana, l'A.S.D. Grifone Catanzaro.
 Ti mando la foto di una distinta di gara o di una lista convocati (può essere scritta a mano, una foto di un foglio, o uno screenshot di WhatsApp).
 Estrai SOLO i giocatori del Grifone Catanzaro (non quelli avversari).
-Questa è la rosa ufficiale: quando un nome nella foto corrisponde a uno di questi, scrivi il nome ESATTAMENTE come in rosa (Nome Cognome). Se non corrisponde a nessuno, scrivilo come lo leggi, nella forma Nome Cognome.
+Questa è la rosa ufficiale: per ogni giocatore nella foto scrivi il nome ESATTAMENTE come compare in rosa (Nome Cognome), anche se nella foto è scritto "Cognome Nome", abbreviato o con errori. Se qualcuno proprio non è in rosa, scrivilo come lo leggi.
 ROSA:
 {nomi}
 
@@ -74,22 +74,29 @@ def trova(nome, rosa):
         cand = [r for r in cand if any(x.startswith(i) for i in iniz for x in slug(r["nome"]).split("-") if x not in lunghi)]
     return cand[0] if len(cand) == 1 else None
 
+FUORI = []  # nomi letti nella foto ma non presenti in rosa
+
 def pulisci(lista, rosa_by):
     res, visti = [], set()
     for p in lista or []:
+        if isinstance(p, str): p = {"nome": p}
         if not isinstance(p, dict) or not str(p.get("nome", "")).strip(): continue
-        nome = re.sub(r"\s+", " ", str(p["nome"]).strip())
-        r = trova(nome, list(rosa_by.values()))
-        if r: nome = r["nome"]
+        letto = re.sub(r"\s+", " ", str(p["nome"]).strip())
+        r = trova(letto, list(rosa_by.values()))
+        if not r:
+            if letto not in FUORI: FUORI.append(letto)
+            continue
+        nome = r["nome"].strip()
         if slug(nome) in visti: continue
         visti.add(slug(nome))
-        e = {"nome": nome, "numero": str(p.get("numero") or "").strip()}
+        e = {"nome": nome}
         if p.get("capitano") is True: e["capitano"] = True
         res.append(e)
     return res
 
 def applica(m, d, rosa):
     rosa_by = {slug(r["nome"]): r for r in rosa}
+    FUORI.clear()
     tipo = str(d.get("tipo", "")).lower()
     conv, tit, pan = pulisci(d.get("convocati"), rosa_by), pulisci(d.get("titolari"), rosa_by), pulisci(d.get("panchina"), rosa_by)
     for k in ("avversario", "competizione", "ora", "campo", "allenatore"):
@@ -101,29 +108,35 @@ def applica(m, d, rosa):
         ruolo = lambda p: ORDINE.get((rosa_by.get(slug(p["nome"])) or {}).get("ruolo"), 2)
         gk = [p for p in tit if ruolo(p) == 0][:1] or [next((p for p in tit if p["numero"] == "1"), tit[0])]
         resto = sorted([p for p in tit if p is not gk[0]], key=ruolo)
-        m["titolari"] = gk + resto
-        m["panchina"] = pan
+        m["titolari"] = [{"nome": p["nome"], "capitano": bool(p.get("capitano"))} for p in gk + resto]
+        m["panchina"] = [p["nome"] for p in pan]
         mod = str(d.get("modulo") or "").strip()
         if not re.fullmatch(r"\d(-\d){1,3}", mod) or sum(map(int, mod.split("-"))) != len(resto):
             conta = [sum(1 for p in resto if ruolo(p) == k) for k in (1, 2, 3)]
             mod = "-".join(str(c) for c in conta if c)
         m["modulo"] = mod
-        m["convocati"] = m["titolari"] + pan if not m.get("convocati") else m["convocati"]
+        if not m.get("convocati"): m["convocati"] = [p["nome"] for p in gk + resto + pan]
         if m.get("auto_pubblica", True): m["pubblica_formazione"] = True
-        return f"formazione: {len(tit)} titolari, {len(pan)} in panchina, modulo {mod}"
+        return f"formazione: {len(tit)} titolari, {len(pan)} in panchina, modulo {mod}" + fuori()
     lista = conv or (tit + pan)
-    if not lista: raise ValueError("nessun giocatore riconosciuto nella foto")
-    m["convocati"] = lista
+    if not lista: raise ValueError("nessun giocatore della rosa riconosciuto nella foto" + fuori())
+    m["convocati"] = [p["nome"] for p in lista]
     if m.get("auto_pubblica", True): m["pubblica_convocati"] = True
-    return f"convocati: {len(lista)} giocatori"
+    return f"convocati: {len(lista)} giocatori" + fuori()
+
+def fuori():
+    return f" · NON in rosa: {', '.join(FUORI)}. Aggiungili in Calciatori e la foto verrà riletta da sola" if FUORI else ""
 
 def main():
     m = json.loads(PARTITA.read_text())
     foto = [f for f in (m.get("distinta") or []) if f]
     if isinstance(m.get("distinta"), str): foto = [m["distinta"]]
     if not foto: print("nessuna distinta"); return
-    impronta = hashlib.sha256("|".join(sorted(foto)).encode() + str(m.get("tipo_distinta")).encode()).hexdigest()
     reg = json.loads(REG.read_text()) if REG.exists() else {}
+    base = "|".join(sorted(foto)) + str(m.get("tipo_distinta"))
+    # se all'ultima lettura c'erano giocatori fuori rosa, un cambio della rosa fa rileggere la foto
+    if reg.get("fuori"): base += hashlib.sha256(ROSA.read_bytes()).hexdigest()
+    impronta = hashlib.sha256(base.encode()).hexdigest()
     if reg.get("ultima") == impronta and not os.environ.get("FORZA"): print("distinta già letta"); return
     rosa = [r for r in json.loads(ROSA.read_text()) if isinstance(r, dict) and r.get("nome")]
     ora = datetime.now(timezone(timedelta(hours=1))).strftime("%d/%m alle %H:%M")
@@ -135,6 +148,7 @@ def main():
         m["esito_lettura"] = f"✖ Lettura non riuscita il {ora}: {e}. Riprova con una foto più nitida o compila a mano."
         print("errore:", e, file=sys.stderr)
     reg["ultima"] = impronta
+    reg["fuori"] = list(FUORI)
     PARTITA.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n")
     REG.write_text(json.dumps(reg) + "\n")
     print(m["esito_lettura"])

@@ -567,9 +567,10 @@
       const num = (p) => String(p.numero || find(p.nome)?.numero || '').trim();
       const link = (p, inner, cls) => (find(p.nome) ? `<a class="${cls}" href="${scheda('calciatori', find(p.nome))}">${inner}</a>` : `<div class="${cls}">${inner}</div>`);
       const cognome = (n) => { const parts = String(n).trim().split(/\s+/); return parts.length > 1 ? parts.slice(1).join(' ') : parts[0]; };
-      const conv = arr(m.convocati).filter((x) => x && x.nome);
-      const tit = arr(m.titolari).filter((x) => x && x.nome);
-      const pan = arr(m.panchina).filter((x) => x && x.nome);
+      const norm = (l) => arr(l).map((x) => (typeof x === 'string' ? { nome: x } : x)).filter((x) => x && x.nome);
+      const conv = norm(m.convocati);
+      const tit = norm(m.titolari);
+      const pan = norm(m.panchina);
       const showConv = m.pubblica_convocati === true && conv.length > 0;
       const showForm = m.pubblica_formazione === true && tit.length > 0;
       // la partita è passata da più di un giorno? allora non mostriamo più l'avviso in Home
