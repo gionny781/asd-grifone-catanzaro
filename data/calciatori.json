@@ -1,23 +1,112 @@
 [
   {
-    "nome": "Gianmarco Aiello ",
+    "nome": "Gianmarco Aiello",
     "numero": "1",
     "ruolo": "Portiere"
   },
   {
-    "nome": "Francesco Nocera ",
+    "nome": "Francesco Nocera",
     "numero": "12",
     "ruolo": "Portiere"
   },
   {
-    "nome": "Gabriel Paonessa ",
+    "nome": "Gabriel Paonessa",
     "numero": "11",
     "ruolo": "Attaccante",
-    "anno_nascita": "2007"
+    "anno_nascita": "29/07/2007"
   },
   {
     "nome": "Giovanni Pace",
     "ruolo": "Centrocampista",
-    "anno_nascita": "1995"
+    "anno_nascita": "27/06/1995",
+    "numero": "22"
+  },
+  {
+    "nome": "Nicola Bifaro",
+    "ruolo": "Centrocampista"
+  },
+  {
+    "nome": "Matteo Brescia",
+    "ruolo": "Centrocampista",
+    "numero": "19",
+    "anno_nascita": "29/07/2000"
+  },
+  {
+    "nome": "Alessio Burlato",
+    "ruolo": "Difensore"
+  },
+  {
+    "nome": "Bernardo Ceravolo",
+    "ruolo": "Difensore"
+  },
+  {
+    "nome": "Idriss Darhourhi",
+    "ruolo": "Centrocampista"
+  },
+  {
+    "nome": "Generoso Di Martino",
+    "ruolo": "Centrocampista"
+  },
+  {
+    "nome": "Achraf Halafi"
+  },
+  {
+    "nome": "Antonio Leuzzi",
+    "ruolo": "Attaccante",
+    "anno_nascita": "23/06/1976"
+  },
+  {
+    "nome": "Domenico Longo",
+    "ruolo": "Difensore"
+  },
+  {
+    "nome": "Vincenzo Maretta",
+    "ruolo": "Centrocampista"
+  },
+  {
+    "nome": "Yacouba Mariko",
+    "ruolo": "Attaccante"
+  },
+  {
+    "nome": "Giovanni Masi",
+    "ruolo": "Attaccante",
+    "anno_nascita": "24/08/2006"
+  },
+  {
+    "nome": "Luca Mastrorillo",
+    "ruolo": "Attaccante"
+  },
+  {
+    "nome": "Yassine Mohib",
+    "ruolo": "Centrocampista"
+  },
+  {
+    "nome": "Giuseppe Nistico",
+    "ruolo": "Difensore"
+  },
+  {
+    "nome": "Michael Nistico",
+    "ruolo": "Centrocampista"
+  },
+  {
+    "nome": "Cristian Petitto",
+    "ruolo": "Difensore"
+  },
+  {
+    "nome": "Riccardo Pristera",
+    "ruolo": "Centrocampista",
+    "anno_nascita": "10/08/1995"
+  },
+  {
+    "nome": "Mouhamed Samb",
+    "ruolo": "Difensore"
+  },
+  {
+    "nome": "Komolmoudou Tanapo",
+    "ruolo": "Attaccante"
+  },
+  {
+    "nome": "Hassan Traorè",
+    "ruolo": "Centrocampista"
   }
 ]
