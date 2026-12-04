@@ -81,6 +81,8 @@ content:
         label: Francesco Nocera – POR 12
       - value: Alessio Burlato
         label: Alessio Burlato – DIF
+      - value: Bernardo Ceravolo
+        label: Bernardo Ceravolo – DIF
       - value: Andrea Mangiavillano
         label: Andrea Mangiavillano – DIF
       - value: Davide Mercurio
@@ -95,8 +97,6 @@ content:
         label: Matteo Brescia – CEN 19
       - value: Daouda Vieux Camara
         label: Daouda Vieux Camara – CEN
-      - value: Bernardo Ceravolo
-        label: Bernardo Ceravolo – CEN
       - value: Achraf Halafi
         label: Achraf Halafi – CEN
       - value: Giuseppe Manfreda
