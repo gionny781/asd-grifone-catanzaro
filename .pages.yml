@@ -75,16 +75,16 @@ content:
       values: &id001
       - value: Gianmarco Aiello
         label: Gianmarco Aiello – POR 1
+      - value: Vittorio Giosuè Montesano
+        label: Vittorio Giosuè Montesano – POR
       - value: Francesco Nocera
         label: Francesco Nocera – POR 12
       - value: Alessio Burlato
         label: Alessio Burlato – DIF
-      - value: Bernardo Ceravolo
-        label: Bernardo Ceravolo – DIF
-      - value: Domenico Longo
-        label: Domenico Longo – DIF
-      - value: Giuseppe Nistico
-        label: Giuseppe Nistico – DIF
+      - value: Andrea Mangiavillano
+        label: Andrea Mangiavillano – DIF
+      - value: Davide Mercurio
+        label: Davide Mercurio – DIF
       - value: Cristian Petitto
         label: Cristian Petitto – DIF
       - value: Mouhamed Samb
@@ -93,8 +93,14 @@ content:
         label: Nicola Bifaro – CEN
       - value: Matteo Brescia
         label: Matteo Brescia – CEN 19
-      - value: Idriss Darhourhi
-        label: Idriss Darhourhi – CEN
+      - value: Daouda Vieux Camara
+        label: Daouda Vieux Camara – CEN
+      - value: Bernardo Ceravolo
+        label: Bernardo Ceravolo – CEN
+      - value: Achraf Halafi
+        label: Achraf Halafi – CEN
+      - value: Giuseppe Manfreda
+        label: Giuseppe Manfreda – CEN
       - value: Vincenzo Maretta
         label: Vincenzo Maretta – CEN
       - value: Generoso Di Martino
@@ -105,10 +111,10 @@ content:
         label: Michael Nisticò – CEN
       - value: Giovanni Pace
         label: Giovanni Pace – CEN 22
+      - value: Gabriel Paonessa
+        label: Gabriel Paonessa – CEN 11
       - value: Riccardo Pristerà
         label: Riccardo Pristerà – CEN
-      - value: Hassan Traorè
-        label: Hassan Traorè – CEN
       - value: Antonio Leuzzi
         label: Antonio Leuzzi – ATT 11
       - value: Yacouba Mariko
@@ -117,12 +123,10 @@ content:
         label: Giovanni Masi – ATT
       - value: Luca Mastrorillo
         label: Luca Mastrorillo – ATT
-      - value: Gabriel Paonessa
-        label: Gabriel Paonessa – ATT 11
       - value: Komolmoudou Tanapo
         label: Komolmoudou Tanapo – ATT
-      - value: Achraf Halafi
-        label: Achraf Halafi – ?
+      - value: Lassana Traorè
+        label: Lassana Traorè – ATT
       multiple: true
       placeholder: Scegli dalla rosa…
   - name: pubblica_formazione

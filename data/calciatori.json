@@ -2,28 +2,13 @@
   {
     "nome": "Gianmarco Aiello",
     "numero": "1",
-    "ruolo": "Portiere"
-  },
-  {
-    "nome": "Francesco Nocera",
-    "numero": "12",
-    "ruolo": "Portiere"
-  },
-  {
-    "nome": "Gabriel Paonessa",
-    "numero": "11",
-    "ruolo": "Attaccante",
-    "anno_nascita": "29/07/2007"
-  },
-  {
-    "nome": "Giovanni Pace",
-    "numero": "22",
-    "ruolo": "Centrocampista",
-    "anno_nascita": "27/06/1995"
+    "ruolo": "Portiere",
+    "anno_nascita": "1998"
   },
   {
     "nome": "Nicola Bifaro",
-    "ruolo": "Centrocampista"
+    "ruolo": "Centrocampista",
+    "anno_nascita": "2003"
   },
   {
     "nome": "Matteo Brescia",
@@ -33,22 +18,28 @@
   },
   {
     "nome": "Alessio Burlato",
-    "ruolo": "Difensore"
+    "ruolo": "Difensore",
+    "anno_nascita": "2001"
+  },
+  {
+    "nome": "Daouda Vieux Camara",
+    "ruolo": "Centrocampista",
+    "anno_nascita": "2008"
   },
   {
     "nome": "Bernardo Ceravolo",
-    "ruolo": "Difensore"
-  },
-  {
-    "nome": "Idriss Darhourhi",
-    "ruolo": "Centrocampista"
+    "ruolo": "Centrocampista",
+    "anno_nascita": "1997"
   },
   {
     "nome": "Generoso Di Martino",
-    "ruolo": "Centrocampista"
+    "ruolo": "Centrocampista",
+    "anno_nascita": "2000"
   },
   {
-    "nome": "Achraf Halafi"
+    "nome": "Achraf Halafi",
+    "ruolo": "Centrocampista",
+    "anno_nascita": "2005"
   },
   {
     "nome": "Antonio Leuzzi",
@@ -57,16 +48,24 @@
     "anno_nascita": "23/06/1976"
   },
   {
-    "nome": "Domenico Longo",
-    "ruolo": "Difensore"
+    "nome": "Giuseppe Manfreda",
+    "ruolo": "Centrocampista",
+    "anno_nascita": "1989"
+  },
+  {
+    "nome": "Andrea Mangiavillano",
+    "ruolo": "Difensore",
+    "anno_nascita": "1999"
   },
   {
     "nome": "Vincenzo Maretta",
-    "ruolo": "Centrocampista"
+    "ruolo": "Centrocampista",
+    "anno_nascita": "1997"
   },
   {
     "nome": "Yacouba Mariko",
-    "ruolo": "Attaccante"
+    "ruolo": "Attaccante",
+    "anno_nascita": "2006"
   },
   {
     "nome": "Giovanni Masi",
@@ -75,23 +74,51 @@
   },
   {
     "nome": "Luca Mastrorillo",
-    "ruolo": "Attaccante"
+    "ruolo": "Attaccante",
+    "anno_nascita": "2004"
+  },
+  {
+    "nome": "Davide Mercurio",
+    "ruolo": "Difensore",
+    "anno_nascita": "1990"
   },
   {
     "nome": "Yassine Mohib",
-    "ruolo": "Centrocampista"
+    "ruolo": "Centrocampista",
+    "anno_nascita": "2004"
   },
   {
-    "nome": "Giuseppe Nistico",
-    "ruolo": "Difensore"
+    "nome": "Vittorio Giosuè Montesano",
+    "ruolo": "Portiere",
+    "anno_nascita": "2000"
   },
   {
     "nome": "Michael Nisticò",
-    "ruolo": "Centrocampista"
+    "ruolo": "Centrocampista",
+    "anno_nascita": "2002"
+  },
+  {
+    "nome": "Francesco Nocera",
+    "numero": "12",
+    "ruolo": "Portiere",
+    "anno_nascita": "1997"
+  },
+  {
+    "nome": "Giovanni Pace",
+    "numero": "22",
+    "ruolo": "Centrocampista",
+    "anno_nascita": "27/06/1995"
+  },
+  {
+    "nome": "Gabriel Paonessa",
+    "numero": "11",
+    "ruolo": "Centrocampista",
+    "anno_nascita": "29/07/2007"
   },
   {
     "nome": "Cristian Petitto",
-    "ruolo": "Difensore"
+    "ruolo": "Difensore",
+    "anno_nascita": "2000"
   },
   {
     "nome": "Riccardo Pristerà",
@@ -100,14 +127,17 @@
   },
   {
     "nome": "Mouhamed Samb",
-    "ruolo": "Difensore"
+    "ruolo": "Difensore",
+    "anno_nascita": "2001"
   },
   {
     "nome": "Komolmoudou Tanapo",
-    "ruolo": "Attaccante"
+    "ruolo": "Attaccante",
+    "anno_nascita": "1996"
   },
   {
-    "nome": "Hassan Traorè",
-    "ruolo": "Centrocampista"
+    "nome": "Lassana Traorè",
+    "ruolo": "Attaccante",
+    "anno_nascita": "1998"
   }
 ]

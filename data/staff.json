@@ -18,6 +18,55 @@
     "nome": "Vincenzo Pecorella",
     "ruolo": "Allenatore",
     "area": "Staff tecnico",
-    "foto": "images/uploads/Pecorella-2.jpg"
+    "foto": "images/uploads/Pecorella-2.jpg",
+    "ordine": "10"
+  },
+  {
+    "ordine": "30",
+    "nome": "Angelo Mazzeo",
+    "ruolo": "Vicepresidente e Direttore generale",
+    "area": "Dirigenza"
+  },
+  {
+    "ordine": "40",
+    "nome": "Filippo Forti",
+    "ruolo": "Segretario e tesoriere",
+    "area": "Dirigenza"
+  },
+  {
+    "ordine": "50",
+    "nome": "Teodoro Dattola",
+    "ruolo": "Dirigente",
+    "area": "Dirigenza"
+  },
+  {
+    "ordine": "60",
+    "nome": "Corrado Marchisello",
+    "ruolo": "Dirigente",
+    "area": "Dirigenza"
+  },
+  {
+    "ordine": "70",
+    "nome": "Francesco Seminerio",
+    "ruolo": "Dirigente",
+    "area": "Dirigenza"
+  },
+  {
+    "ordine": "80",
+    "nome": "Giovanni Arzente",
+    "ruolo": "Web master",
+    "area": "Dirigenza"
+  },
+  {
+    "ordine": "90",
+    "nome": "Andrea Masi",
+    "ruolo": "Collaboratore",
+    "area": "Dirigenza"
+  },
+  {
+    "ordine": "100",
+    "nome": "Marco Mancuso",
+    "ruolo": "Collaboratore",
+    "area": "Dirigenza"
   }
 ]
