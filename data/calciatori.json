@@ -8,5 +8,11 @@
     "nome": "Francesco Nocera ",
     "numero": "12",
     "ruolo": "Portiere"
+  },
+  {
+    "nome": "Gabriel Paonessa ",
+    "numero": "11",
+    "ruolo": "Attaccante",
+    "anno_nascita": "2007"
   }
 ]
