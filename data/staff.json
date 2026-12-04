@@ -1,17 +1,23 @@
 [
   {
+    "ordine": "10",
     "nome": "Domenico GRIMALDI",
     "ruolo": "PRESIDENTE ONORARIO",
     "area": "Dirigenza",
-    "foto": "images/uploads/Icona Grigone.png",
-    "ordine": "10"
+    "foto": "images/uploads/Icona Grigone.png"
   },
   {
+    "ordine": "20",
     "nome": "Marco Tarantino",
     "ruolo": "Presidente",
     "area": "Dirigenza",
     "foto": "images/uploads/Foto Presidente.jpeg",
-    "foto_scheda": "images/uploads/Presidente.jpg",
-    "ordine": "20"
+    "foto_scheda": "images/uploads/Presidente.jpg"
+  },
+  {
+    "nome": "Vincenzo Pecorella",
+    "ruolo": "Allenatore",
+    "area": "Staff tecnico",
+    "foto": "images/uploads/Pecorella.jpg"
   }
 ]
