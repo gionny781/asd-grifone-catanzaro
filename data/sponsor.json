@@ -122,5 +122,10 @@
   {
     "nome": "Lavanderia La Candor",
     "logo": "images/uploads/sponsor/sponsor-lavanderia-la-candor.webp"
+  },
+  {
+    "nome": "Oculista Catalano",
+    "logo": "images/uploads/sponsor/sponsor-oculista-catalano.webp",
+    "link": ""
   }
 ]
