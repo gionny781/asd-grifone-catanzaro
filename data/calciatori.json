@@ -14,5 +14,10 @@
     "numero": "11",
     "ruolo": "Attaccante",
     "anno_nascita": "2007"
+  },
+  {
+    "nome": "Giovanni Pace",
+    "ruolo": "Centrocampista",
+    "anno_nascita": "1995"
   }
 ]
