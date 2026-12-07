@@ -1,6 +1,38 @@
 [
   {
+    "nome": "ALMDC New Team",
+    "logo": "images/uploads/squadre/almdc-new-team.webp"
+  },
+  {
+    "nome": "Botricello Sportiva",
+    "logo": "images/uploads/squadre/botricello-sportiva.webp"
+  },
+  {
+    "nome": "Carlopoli",
+    "logo": "images/uploads/squadre/carlopoli.webp"
+  },
+  {
+    "nome": "Catanzaro Social Club",
+    "logo": "images/uploads/squadre/catanzaro-social-club.webp"
+  },
+  {
+    "nome": "Centro Storico Catanzaro",
+    "logo": "images/uploads/squadre/centro-storico-catanzaro.webp"
+  },
+  {
+    "nome": "Cerva Calcio 1982",
+    "logo": "images/uploads/squadre/cerva-calcio-1982.webp"
+  },
+  {
+    "nome": "Città Di Gimigliano",
+    "logo": "images/uploads/squadre/citta-di-gimigliano.webp"
+  },
+  {
     "nome": "Presilana",
     "logo": "images/uploads/squadre/presilana.webp"
+  },
+  {
+    "nome": "San Pietro Apostolo 1963",
+    "logo": "images/uploads/squadre/san-pietro-apostolo-1963.webp"
   }
 ]

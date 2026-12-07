@@ -52,8 +52,24 @@ content:
     type: select
     options:
       values:
+      - value: ALMDC New Team
+        label: ALMDC New Team
+      - value: Botricello Sportiva
+        label: Botricello Sportiva
+      - value: Carlopoli
+        label: Carlopoli
+      - value: Catanzaro Social Club
+        label: Catanzaro Social Club
+      - value: Centro Storico Catanzaro
+        label: Centro Storico Catanzaro
+      - value: Cerva Calcio 1982
+        label: Cerva Calcio 1982
+      - value: Città Di Gimigliano
+        label: Città Di Gimigliano
       - value: Presilana
         label: Presilana
+      - value: San Pietro Apostolo 1963
+        label: San Pietro Apostolo 1963
       placeholder: Scegli la squadra…
   - name: competizione
     label: Competizione / giornata (es. Terza Categoria – 5ª giornata)
