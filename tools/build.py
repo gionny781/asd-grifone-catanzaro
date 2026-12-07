@@ -121,6 +121,7 @@ def layout(file, title, desc, body):
   <div class="cookie-b"><button type="button" data-c="no">Rifiuta</button><button type="button" data-c="si">Accetta</button></div>
 </div>
 <script src="js/main.js"></script>
+<script data-goatcounter="https://grifonecz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
@@ -359,6 +360,9 @@ PAGES["privacy.html"] = ("Privacy e cookie", "Informativa privacy e cookie del s
 <p>Solo se premi <b>Accetta</b> attiviamo Google Analytics 4, fornito da Google Ireland Ltd, per sapere in forma aggregata quante persone visitano il sito, quali pagine leggono e da quale dispositivo. Google Analytics 4 non registra né conserva gli indirizzi IP. I cookie usati (<code>_ga</code>, <code>_ga_*</code>) durano al massimo 2 anni. I dati possono essere trattati da Google anche negli Stati Uniti, nell'ambito dell'EU-U.S. Data Privacy Framework. Non usiamo i dati per pubblicità o profilazione e non li incrociamo con altri dati.</p>
 <p>Se premi <b>Rifiuta</b>, Google Analytics non viene caricato. Puoi cambiare idea in qualsiasi momento con il pulsante qui sotto o con "Preferenze cookie" in fondo a ogni pagina.</p>
 <p><button type="button" class="btn g cookie-pref">Modifica le preferenze cookie</button></p>
+
+<h2>Statistiche anonime (GoatCounter)</h2>
+<p>Per contare le visite usiamo anche <b>GoatCounter</b>, un servizio europeo di statistiche che non usa cookie, non salva l'indirizzo IP e non crea profili: registra solo in forma anonima e aggregata la pagina visitata, il sito di provenienza, il tipo di dispositivo e la nazione. Non permettendo di identificare i visitatori, è attivo per tutti e non richiede il consenso.</p>
 
 <h2>Contenuti di altri siti</h2>
 <p>Alcune pagine mostrano contenuti di terze parti: risultati e classifiche di <b>Tuttocampo</b>, mappe di <b>Google Maps</b> e collegamenti a <b>YouTube</b>, <b>Facebook</b>, <b>Instagram</b>, <b>TikTok</b> e <b>Telegram</b>. Questi servizi possono usare propri cookie secondo le loro informative, che ti invitiamo a consultare.</p>
