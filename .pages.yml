@@ -48,8 +48,13 @@ content:
     label: Esito della lettura automatica (lo scrive il sito, ricarica la pagina dopo 1-2 minuti)
     type: string
   - name: avversario
-    label: Avversario
-    type: string
+    label: Avversario (se manca, aggiungilo prima in 🛡️ Squadre avversarie)
+    type: select
+    options:
+      values:
+      - value: Presilana
+        label: Presilana
+      placeholder: Scegli la squadra…
   - name: competizione
     label: Competizione / giornata (es. Terza Categoria – 5ª giornata)
     type: string
@@ -163,6 +168,20 @@ content:
   - name: note
     label: Note (facoltative)
     type: text
+- name: squadre
+  label: 🛡️ Squadre avversarie (stemmi)
+  type: file
+  path: data/squadre.json
+  format: json
+  list: true
+  fields:
+  - name: nome
+    label: Nome squadra (come su Tuttocampo)
+    type: string
+    required: true
+  - name: logo
+    label: Stemma
+    type: image
 - name: fotosquadra
   label: Foto della squadra attuale
   type: file

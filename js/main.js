@@ -560,8 +560,46 @@
   /* ---------- MATCHDAY: convocati e formazione ---------- */
   const mdPage = $('#pitch');
   const mdHome = $('#md-home');
+  const nextCard = $('#next-card');
+  // stemmi: il nostro fisso, gli avversari da data/squadre.json
+  const stemma = (nome, squadre) => {
+    if (nome === 'Grifone Catanzaro') return 'images/logo.png';
+    const s = arr(squadre).find((x) => x && x.nome && slug(x.nome) === slug(nome));
+    return s && s.logo ? img(s.logo) : '';
+  };
+  const crest = (nome, squadre, cls = 'crest') => {
+    const src = stemma(nome, squadre);
+    const sigla = String(nome).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    return src ? `<span class="${cls}"><img src="${esc(src)}" alt="Stemma ${esc(nome)}"></span>` : `<span class="${cls} none"><b>${esc(sigla)}</b></span>`;
+  };
+  if (nextCard) {
+    Promise.all([load('partita'), load('squadre')]).then(([m, squadre]) => {
+      m = m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+      if (!m.avversario || !m.data) return; // niente dati: resta il widget di Tuttocampo
+      const fine = new Date(`${m.data}T23:59:59`).getTime();
+      if (fine < Date.now()) return; // partita già giocata: resta il widget
+      const noi = 'Grifone Catanzaro';
+      const casa = m.casa !== false;
+      const [a, b] = casa ? [noi, m.avversario] : [m.avversario, noi];
+      const d = new Date(`${m.data}T12:00:00`);
+      const oggi = new Date(); oggi.setHours(12, 0, 0, 0);
+      const gg = Math.round((d - oggi) / 86400000);
+      const quando = gg === 0 ? 'Oggi' : gg === 1 ? 'Domani' : `Tra ${gg} giorni`;
+      const giorno = d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+      nextCard.innerHTML = `
+        <div class="nm-teams">
+          <div class="nm-t">${crest(a, squadre)}<span class="nm-n">${esc(a)}</span></div>
+          <div class="nm-mid"><span class="nm-vs">VS</span><span class="nm-when">${quando}</span></div>
+          <div class="nm-t">${crest(b, squadre)}<span class="nm-n">${esc(b)}</span></div>
+        </div>
+        <div class="nm-info"><b>${esc(giorno)}${m.ora ? ' · ore ' + esc(m.ora) : ''}</b>
+          <span>${esc([m.campo, m.competizione].filter(Boolean).join(' · '))}</span></div>`;
+      nextCard.hidden = false;
+      $('#next-w').hidden = true;
+    });
+  }
   if (mdPage || mdHome) {
-    Promise.all([load('partita'), load('calciatori')]).then(([m, rosa]) => {
+    Promise.all([load('partita'), load('calciatori'), load('squadre')]).then(([m, rosa, squadre]) => {
       m = m && typeof m === 'object' && !Array.isArray(m) ? m : {};
       const roster = arr(rosa).filter((x) => x && x.nome);
       const find = (nome) => roster.find((r) => slug(r.nome) === slug(nome));
@@ -589,7 +627,8 @@
       if (!mdPage) return;
 
       if (m.avversario) {
-        const a = `<span class="team">${esc(casa ? noi : m.avversario)}</span><span class="vs">VS</span><span class="team">${esc(casa ? m.avversario : noi)}</span>`;
+        const t = (n) => `<span class="team">${crest(n, squadre, 'crest md')}<span>${esc(n)}</span></span>`;
+        const a = `${t(casa ? noi : m.avversario)}<span class="vs">VS</span>${t(casa ? m.avversario : noi)}`;
         $('#md-head').innerHTML = a + `<span class="info">${esc([m.competizione, quando].filter(Boolean).join(' · '))}</span>`;
         $('#md-head').hidden = false;
       }

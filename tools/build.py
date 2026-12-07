@@ -155,7 +155,8 @@ PAGES["index.html"] = ("Home", "Sito ufficiale dell'A.S.D. Grifone Catanzaro: pr
   <div class="grid2">
     <div class="card gy reveal">
       <div class="card-h"><h2>Prossima partita</h2></div>
-      {widget("ProssimaPartita", "Prossima partita del Grifone", 350, mini=True)}
+      <a class="nm-card" id="next-card" href="partita.html" hidden></a>
+      <div id="next-w">{widget("ProssimaPartita", "Prossima partita del Grifone", 350, mini=True)}</div>
     </div>
     <div class="card gr reveal">
       <div class="card-h"><h2>Ultimo risultato</h2></div>

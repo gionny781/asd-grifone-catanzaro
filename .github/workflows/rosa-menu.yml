@@ -1,10 +1,11 @@
-name: Aggiorna le tendine della rosa nel pannello
+name: Aggiorna le tendine del pannello (rosa e avversari)
 
 on:
   push:
     branches: [main]
     paths:
       - "data/calciatori.json"
+      - "data/squadre.json"
   workflow_dispatch:
 
 permissions:
