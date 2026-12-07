@@ -103,7 +103,7 @@ def layout(file, title, desc, body):
       {social.replace(chr(10) + "    ", chr(10) + "      ")}
     </div>
   </div>
-  <div class="wrap copy">© <span id="anno">2026</span> A.S.D. Grifone Catanzaro · Dati partite: Tuttocampo.it</div>
+  <div class="wrap copy">© <span id="anno">2026</span> A.S.D. Grifone Catanzaro · Dati partite: Tuttocampo.it · <a href="privacy.html">Privacy e cookie</a> · <button type="button" class="cookie-pref">Preferenze cookie</button></div>
 </footer>
 
 <a class="totop" href="#top" aria-label="Torna su"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -116,6 +116,10 @@ def layout(file, title, desc, body):
   </div>
 </div>
 
+<div class="cookie" id="cookie" role="dialog" aria-label="Consenso ai cookie" hidden>
+  <p><b>Cookie statistici</b> Usiamo Google Analytics per contare le visite in forma aggregata e migliorare il sito. Lo attiviamo solo se accetti. <a href="privacy.html">Privacy e cookie</a></p>
+  <div class="cookie-b"><button type="button" data-c="no">Rifiuta</button><button type="button" data-c="si">Accetta</button></div>
+</div>
 <script src="js/main.js"></script>
 </body>
 </html>
@@ -338,6 +342,30 @@ PAGES["partita.html"] = ("Partita", "Convocati e formazione della prossima parti
   </div>
   <p class="md-note" id="md-note" hidden></p>
   <div class="empty" id="md-empty" hidden>Convocati e formazione saranno pubblicati prima della partita.</div>
+</div></section>''')
+
+PAGES["privacy.html"] = ("Privacy e cookie", "Informativa privacy e cookie del sito dell'A.S.D. Grifone Catanzaro.", page_head("Privacy e cookie", "Come trattiamo i dati di chi visita questo sito.") + '''
+<section class="blk pb"><div class="wrap prose legal reveal">
+<h2>Titolare del trattamento</h2>
+<p>A.S.D. Grifone Catanzaro – email: <span class="f-email">comunicazioni@asdgrifonecz.it</span>.</p>
+
+<h2>Quali dati raccogliamo</h2>
+<p>Il sito non ha aree riservate né moduli: non raccogliamo nome, email o altri dati personali dei visitatori. Se ci scrivi via email, useremo il tuo indirizzo solo per risponderti.</p>
+
+<h2>Cookie tecnici</h2>
+<p>Il sito salva nel tuo browser solo la scelta che fai sul banner dei cookie. Non serve il consenso ed è indispensabile per ricordare la tua scelta.</p>
+
+<h2>Cookie statistici (Google Analytics 4)</h2>
+<p>Solo se premi <b>Accetta</b> attiviamo Google Analytics 4, fornito da Google Ireland Ltd, per sapere in forma aggregata quante persone visitano il sito, quali pagine leggono e da quale dispositivo. Google Analytics 4 non registra né conserva gli indirizzi IP. I cookie usati (<code>_ga</code>, <code>_ga_*</code>) durano al massimo 2 anni. I dati possono essere trattati da Google anche negli Stati Uniti, nell'ambito dell'EU-U.S. Data Privacy Framework. Non usiamo i dati per pubblicità o profilazione e non li incrociamo con altri dati.</p>
+<p>Se premi <b>Rifiuta</b>, Google Analytics non viene caricato. Puoi cambiare idea in qualsiasi momento con il pulsante qui sotto o con "Preferenze cookie" in fondo a ogni pagina.</p>
+<p><button type="button" class="btn g cookie-pref">Modifica le preferenze cookie</button></p>
+
+<h2>Contenuti di altri siti</h2>
+<p>Alcune pagine mostrano contenuti di terze parti: risultati e classifiche di <b>Tuttocampo</b>, mappe di <b>Google Maps</b> e collegamenti a <b>YouTube</b>, <b>Facebook</b>, <b>Instagram</b>, <b>TikTok</b> e <b>Telegram</b>. Questi servizi possono usare propri cookie secondo le loro informative, che ti invitiamo a consultare.</p>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi chiederci accesso, rettifica, cancellazione o limitazione dei tuoi dati e opporti al trattamento (artt. 15-22 GDPR) scrivendo all'email indicata sopra. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+<p><small>Ultimo aggiornamento: dicembre 2026.</small></p>
 </div></section>''')
 
 for f, (title, desc, body) in PAGES.items():

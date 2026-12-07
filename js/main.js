@@ -22,6 +22,46 @@
 
   $('#anno').textContent = new Date().getFullYear();
 
+  /* ---------- COOKIE E GOOGLE ANALYTICS ----------
+     Analytics parte solo se il visitatore preme "Accetta". La scelta resta nel browser. */
+  const GA = 'G-6QMFZE4225';
+  const CK = 'grifone-cookie';
+  const leggi = () => { try { return localStorage.getItem(CK); } catch (e) { return null; } };
+  const salva = (v) => { try { localStorage.setItem(CK, v); } catch (e) { /* niente */ } };
+  const avviaGA = () => {
+    if (window.gtag || !GA) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA);
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = `https://www.googletagmanager.com/gtag/js?id=${GA}`;
+    document.head.appendChild(sc);
+  };
+  const togliCookieGA = () => {
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+      const dom = location.hostname.replace(/^www\./, '');
+      [`; domain=.${dom}`, `; domain=${location.hostname}`, ''].forEach((d) => { document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`; });
+    });
+  };
+  const banner = $('#cookie');
+  if (banner) {
+    const scelta = leggi();
+    if (scelta === 'si') avviaGA();
+    else if (scelta !== 'no') banner.hidden = false;
+    banner.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-c]');
+      if (!b) return;
+      const prima = leggi();
+      salva(b.dataset.c);
+      banner.hidden = true;
+      if (b.dataset.c === 'si') avviaGA();
+      else if (prima === 'si') { togliCookieGA(); location.reload(); }
+    });
+    document.querySelectorAll('.cookie-pref').forEach((b) => b.addEventListener('click', () => { banner.hidden = false; $('button[data-c="si"]', banner).focus(); }));
+  }
+
   /* ---------- MODALITÀ MANUTENZIONE ----------
      Si attiva dal pannello (voce "Modalità manutenzione").
      Per vedere comunque il sito mentre è in pausa: aggiungi ?anteprima all'indirizzo (es. www.asdgrifonecz.it/?anteprima).
