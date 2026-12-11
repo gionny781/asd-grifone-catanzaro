@@ -1,4 +1,9 @@
 {
+  "distinta": [
+    "images/uploads/4cc4f34e-a550-4e29-a71d-18ebceb90469.jpeg"
+  ],
+  "tipo_distinta": "Automatico",
+  "auto_pubblica": true,
   "avversario": "Presilana",
   "competizione": "Terza Categoria Catanzaro – Girone D",
   "data": "2026-12-12",
@@ -6,15 +11,8 @@
   "campo": "Stadio Comunale, Albi (CZ)",
   "casa": false,
   "pubblica_convocati": false,
-  "convocati": [],
   "pubblica_formazione": false,
   "modulo": "4-4-2",
-  "titolari": [],
-  "panchina": [],
-  "allenatore": "",
-  "note": "",
-  "distinta": [],
-  "tipo_distinta": "Automatico",
-  "auto_pubblica": true,
-  "esito_lettura": ""
+  "convocati": [],
+  "panchina": []
 }
