@@ -2,7 +2,7 @@
 """Legge la foto della distinta (caricata dal pannello) con l'IA di GitHub Models
 e compila da solo convocati / formazione in data/partita.json.
 La lancia GitHub (vedi .github/workflows/distinta.yml) quando salvi la voce "Partita" con una foto nuova."""
-import base64, hashlib, io, json, os, re, sys, unicodedata, urllib.request
+import base64, hashlib, io, json, os, re, sys, unicodedata, urllib.error, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -51,15 +51,33 @@ Rispondi SOLO con un oggetto JSON, senza testo prima o dopo, con questa forma:
 Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
     content = [{"type": "text", "text": istr}] + [
         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img_b64(f)}"}} for f in foto]
-    body = json.dumps({"model": MODEL, "temperature": 0, "response_format": {"type": "json_object"},
-                       "messages": [{"role": "user", "content": content}]}).encode()
-    req = urllib.request.Request(URL, data=body, headers={
-        "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        out = json.load(r)
-    txt = out["choices"][0]["message"]["content"]
-    m = re.search(r"\{.*\}", txt, re.S)
-    return json.loads(m.group(0) if m else txt)
+    errori = []
+    # più tentativi: se un modello risponde vuoto o non in JSON si passa al successivo
+    for modello in [MODEL, "openai/gpt-4o", "openai/gpt-4.1-mini"]:
+        for formato in (True, False):
+            corpo = {"model": modello, "temperature": 0, "max_tokens": 4000,
+                     "messages": [{"role": "user", "content": content}]}
+            if formato: corpo["response_format"] = {"type": "json_object"}
+            req = urllib.request.Request(URL, data=json.dumps(corpo).encode(), headers={
+                "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    out = json.load(r)
+                scelta = (out.get("choices") or [{}])[0]
+                msg = scelta.get("message") or {}
+                txt = (msg.get("content") or "").strip()
+                if not txt:
+                    raise ValueError(f"risposta vuota (fine: {scelta.get('finish_reason')}, rifiuto: {msg.get('refusal')}, filtri: {str(scelta.get('content_filter_results'))[:200]})")
+                txt = re.sub(r"^```(?:json)?|```$", "", txt).strip()
+                mm = re.search(r"\{.*\}", txt, re.S)
+                return json.loads(mm.group(0) if mm else txt)
+            except urllib.error.HTTPError as e:
+                err = f"{modello}: HTTP {e.code} {e.read()[:300]!r}"
+            except Exception as e:
+                err = f"{modello}{' json' if formato else ''}: {e}"
+            print("tentativo fallito –", err, file=sys.stderr)
+            errori.append(err)
+    raise RuntimeError("l'intelligenza artificiale non ha risposto (" + errori[-1][:160] + ")")
 
 def trova(nome, rosa):
     """Trova il giocatore in rosa anche se nella foto è scritto 'Cognome Nome', 'Cognome N.' o solo il cognome."""
@@ -144,10 +162,11 @@ def main():
         d = chiedi_ia(foto, rosa, m.get("tipo_distinta") or "Automatico")
         esito = applica(m, d, rosa)
         m["esito_lettura"] = f"✔ Letta il {ora} – {esito}"
+        reg["ultima"] = impronta
     except Exception as e:
-        m["esito_lettura"] = f"✖ Lettura non riuscita il {ora}: {e}. Riprova con una foto più nitida o compila a mano."
+        # non segno la foto come letta: al prossimo salvataggio ci riprova
+        m["esito_lettura"] = f"✖ Lettura non riuscita il {ora}: {e}. Risalva per riprovare, oppure compila a mano."
         print("errore:", e, file=sys.stderr)
-    reg["ultima"] = impronta
     reg["fuori"] = list(FUORI)
     PARTITA.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n")
     REG.write_text(json.dumps(reg) + "\n")
