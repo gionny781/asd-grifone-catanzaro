@@ -21,6 +21,11 @@
   const show = (id, yes) => { const el = $(id); if (el) el.hidden = !yes; };
 
   $('#anno').textContent = new Date().getFullYear();
+  // indirizzo della sede in testata e piè di pagina: preso da Contatti nel pannello
+  load('contatti').then((c) => {
+    const sede = c && typeof c === 'object' ? String(c.sede_indirizzo || '').trim() : '';
+    if (sede) document.querySelectorAll('.f-sede').forEach((el) => { el.textContent = sede.replace(/,\s*(?=[^,]*$)/, ' – '); });
+  });
 
   /* ---------- COOKIE E GOOGLE ANALYTICS ----------
      Analytics parte solo se il visitatore preme "Accetta". La scelta resta nel browser. */
@@ -189,7 +194,7 @@
       const facts = [
         ['Fondazione', s.fondazione],
         ['Campo di gioco', s.campo],
-        ['Sede', 'Via Magna Grecia, 51/B – Catanzaro'],
+        ['Sede', $('.f-sede') ? $('.f-sede').textContent : ''],
         ['Colori sociali', s.colori || 'Giallo e verde'],
         ['Email', s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : ''],
       ].filter(([, v]) => v);

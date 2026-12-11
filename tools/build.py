@@ -68,7 +68,7 @@ def layout(file, title, desc, body):
 <body data-page="{file.replace(".html", "")}">
 
 <div class="topbar"><div class="wrap">
-  <span>Via Magna Grecia, 51/B – Catanzaro</span>
+  <span class="f-sede">Via Ventotto Ottobre snc – Catanzaro</span>
   <nav class="social" aria-label="Social">
     {social}
   </nav>
@@ -95,7 +95,7 @@ def layout(file, title, desc, body):
       <img src="images/logo.png" alt="Stemma A.S.D. Grifone Catanzaro">
       <div><div class="ftitle">A.S.D. Grifone Catanzaro</div><div class="fsub">Omnia pro tibi, nihil sine te</div></div>
     </div>
-    <div class="fcol"><span class="h">Dove siamo</span><span>Via Magna Grecia, 51/B</span><span>Catanzaro</span><span class="f-email"></span></div>
+    <div class="fcol"><span class="h">Dove siamo</span><span class="f-sede">Via Ventotto Ottobre snc – Catanzaro</span><span class="f-email"></span></div>
     <div class="fcol"><span class="h">Il sito</span>
       {fmenu}
     </div>
