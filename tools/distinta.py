@@ -58,9 +58,8 @@ Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
                         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}).encode()
     errori = []
     # più modelli: se uno non è disponibile o è al limite si passa al successivo
-    # chiavi di AI Studio (AIza…) → Gemini API; chiavi "AQ." → provo anche Vertex AI (modalità express)
+    # prima la Gemini API di AI Studio, poi Vertex AI (modalità express) come riserva
     basi = [URL, "https://aiplatform.googleapis.com/v1/publishers/google/models"]
-    if chiave.startswith("AQ."): basi.reverse()
     for base, modello in [(b, m) for b in basi for m in MODELLI]:
         req = urllib.request.Request(f"{base}/{modello}:generateContent", data=corpo, headers={
             "Content-Type": "application/json", "x-goog-api-key": chiave})
