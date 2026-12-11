@@ -607,40 +607,154 @@
   const mdHome = $('#md-home');
   const nextCard = $('#next-card');
   // stemmi: il nostro fisso, gli avversari da data/squadre.json
+  // stemmi: il nostro fisso, gli avversari da data/squadre.json, altrimenti quelli presi da Tuttocampo
+  const tcLoghi = {};
   const stemma = (nome, squadre) => {
-    if (nome === 'Grifone Catanzaro') return 'images/logo.png';
+    if (slug(nome) === 'grifone-catanzaro') return 'images/logo.png';
     const s = arr(squadre).find((x) => x && x.nome && slug(x.nome) === slug(nome));
-    return s && s.logo ? img(s.logo) : '';
+    return s && s.logo ? img(s.logo) : tcLoghi[slug(nome)] || '';
   };
   const crest = (nome, squadre, cls = 'crest') => {
     const src = stemma(nome, squadre);
     const sigla = String(nome).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-    return src ? `<span class="${cls}"><img src="${esc(src)}" alt="Stemma ${esc(nome)}"></span>` : `<span class="${cls} none"><b>${esc(sigla)}</b></span>`;
+    return src ? `<span class="${cls}"><img src="${esc(src)}" alt="Stemma ${esc(nome)}" loading="lazy"></span>` : `<span class="${cls} none"><b>${esc(sigla)}</b></span>`;
   };
-  if (nextCard) {
-    Promise.all([load('partita'), load('squadre')]).then(([m, squadre]) => {
-      m = m && typeof m === 'object' && !Array.isArray(m) ? m : {};
-      if (!m.avversario || !m.data) return; // niente dati: resta il widget di Tuttocampo
-      const fine = new Date(`${m.data}T23:59:59`).getTime();
-      if (fine < Date.now()) return; // partita già giocata: resta il widget
-      const noi = 'Grifone Catanzaro';
-      const casa = m.casa !== false;
-      const [a, b] = casa ? [noi, m.avversario] : [m.avversario, noi];
-      const d = new Date(`${m.data}T12:00:00`);
-      const oggi = new Date(); oggi.setHours(12, 0, 0, 0);
-      const gg = Math.round((d - oggi) / 86400000);
-      const quando = gg === 0 ? 'Oggi' : gg === 1 ? 'Domani' : `Tra ${gg} giorni`;
-      const giorno = d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
-      nextCard.innerHTML = `
+
+  /* ---------- DATI TUTTOCAMPO con la grafica del sito ----------
+     data/tuttocampo.json lo aggiorna GitHub ogni poche ore; se manca o è vecchio restano i widget. */
+  const tcBoxes = [...document.querySelectorAll('[data-tc]')];
+  const NOI = 'Grifone Catanzaro';
+  const giorno = (iso, opt = { weekday: 'short', day: 'numeric', month: 'short' }) => (iso ? new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('it-IT', opt) : '');
+  const traGiorni = (iso) => {
+    const d = new Date(`${iso.slice(0, 10)}T12:00:00`); const oggi = new Date(); oggi.setHours(12, 0, 0, 0);
+    const gg = Math.round((d - oggi) / 86400000);
+    return gg === 0 ? 'Oggi' : gg === 1 ? 'Domani' : gg > 1 ? `Tra ${gg} giorni` : '';
+  };
+  const prossimaHtml = (x, squadre) => `
         <div class="nm-teams">
-          <div class="nm-t">${crest(a, squadre)}<span class="nm-n">${esc(a)}</span></div>
-          <div class="nm-mid"><span class="nm-vs">VS</span><span class="nm-when">${quando}</span></div>
-          <div class="nm-t">${crest(b, squadre)}<span class="nm-n">${esc(b)}</span></div>
+          <div class="nm-t">${crest(x.a, squadre)}<span class="nm-n">${esc(x.a)}</span></div>
+          <div class="nm-mid"><span class="nm-vs">VS</span><span class="nm-when">${esc(traGiorni(x.data))}</span></div>
+          <div class="nm-t">${crest(x.b, squadre)}<span class="nm-n">${esc(x.b)}</span></div>
         </div>
-        <div class="nm-info"><b>${esc(giorno)}${m.ora ? ' · ore ' + esc(m.ora) : ''}</b>
-          <span>${esc([m.campo, m.competizione].filter(Boolean).join(' · '))}</span></div>`;
-      nextCard.hidden = false;
-      $('#next-w').hidden = true;
+        <div class="nm-info"><b>${esc(giorno(x.data))}${x.ora ? ' · ore ' + esc(x.ora) : ''}</b>
+          <span>${esc(x.sotto || '')}</span></div>`;
+  const esitoNoi = (u) => {
+    const gc = parseInt(u.gol_casa, 10); const go = parseInt(u.gol_ospite, 10);
+    if (Number.isNaN(gc) || Number.isNaN(go)) return null;
+    const noi = u.casa.noi ? gc - go : go - gc;
+    return noi > 0 ? ['Vittoria', 'w'] : noi < 0 ? ['Sconfitta', 'l'] : ['Pareggio', 'd'];
+  };
+  const ultimaHtml = (u, squadre) => {
+    const es = esitoNoi(u);
+    const lista = (l) => (arr(l).length ? `<ul>${l.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : '<ul><li class="nessuno">—</li></ul>');
+    return `<div class="nm-card res">
+        <div class="nm-teams">
+          <div class="nm-t">${crest(u.casa.nome, squadre)}<span class="nm-n">${esc(u.casa.nome)}</span></div>
+          <div class="nm-mid"><span class="nm-score">${esc(u.gol_casa || '-')}<i>–</i>${esc(u.gol_ospite || '-')}</span>${es ? `<span class="nm-esito ${es[1]}">${es[0]}</span>` : `<span class="nm-when">${esc(u.stato || '')}</span>`}</div>
+          <div class="nm-t">${crest(u.ospite.nome, squadre)}<span class="nm-n">${esc(u.ospite.nome)}</span></div>
+        </div>
+        ${(arr(u.marcatori_casa).length || arr(u.marcatori_ospite).length) ? `<div class="nm-gol">${lista(u.marcatori_casa)}<span class="ball" aria-label="Marcatori">⚽</span>${lista(u.marcatori_ospite)}</div>` : ''}
+        <div class="nm-info"><b>${esc(giorno(u.data))}</b><span>${esc(u.stato || '')}</span></div>
+      </div>`;
+  };
+  const ZONE = { promotion: 'Promozione', playoff: 'Play-off', playout: 'Play-out', relegation: 'Retrocessione' };
+  const classificaHtml = (t) => {
+    const zone = [...new Set(t.classifica.map((r) => r.zona).filter(Boolean))];
+    return `<div class="tc-tab-wrap"><table class="tc-class">
+      <thead><tr><th class="pos">#</th><th class="sq">Squadra</th><th>PT</th><th>G</th><th class="x">V</th><th class="x">N</th><th class="x">P</th><th class="x">GF</th><th class="x">GS</th><th>DR</th></tr></thead>
+      <tbody>${t.classifica.map((r) => `<tr class="${r.noi ? 'noi ' : ''}${r.zona ? 'z-' + r.zona : ''}">
+        <td class="pos"><span>${r.pos}</span></td>
+        <td class="sq">${crest(r.nome, [], 'mini-crest')}<span>${esc(r.nome)}</span></td>
+        <td class="pt">${r.pt}</td><td>${r.g}</td><td class="x">${r.v}</td><td class="x">${r.n}</td><td class="x">${r.p}</td><td class="x">${r.f}</td><td class="x">${r.s}</td><td>${r.dr > 0 ? '+' : ''}${r.dr}</td>
+      </tr>`).join('')}</tbody></table></div>
+      ${zone.length ? `<p class="tc-legenda">${zone.map((z) => `<span class="z-${z}"><i></i>${ZONE[z] || z}</span>`).join('')}</p>` : ''}`;
+  };
+  const risultatiHtml = (t, n) => {
+    const g = t.giornate.find((x) => x.n === n) || t.giornate[0];
+    let gruppo = '';
+    const righe = g.partite.map((p) => {
+      const testa = p.giorno !== gruppo ? `<li class="tc-day">${esc(p.giorno)}</li>` : '';
+      gruppo = p.giorno;
+      const giocata = p.gol_casa !== '' && p.gol_ospite !== '';
+      const noi = p.casa.noi || p.ospite.noi;
+      return `${testa}<li class="tc-m${noi ? ' noi' : ''}">
+        <span class="h">${esc(p.casa.nome)}${crest(p.casa.nome, [], 'mini-crest')}</span>
+        <span class="sc${giocata ? '' : ' ora'}">${giocata ? `${esc(p.gol_casa)}<i>-</i>${esc(p.gol_ospite)}` : esc(p.ora || '–')}</span>
+        <span class="a">${crest(p.ospite.nome, [], 'mini-crest')}${esc(p.ospite.nome)}</span></li>`;
+    }).join('');
+    return `<div class="tc-days" role="tablist" aria-label="Giornate">${t.giornate.map((x) => `<button type="button" role="tab" aria-selected="${x.n === g.n}" data-g="${x.n}">${x.n}</button>`).join('')}</div>
+      <h3 class="tc-gt">Giornata ${g.n}</h3><ul class="tc-res">${righe}</ul>`;
+  };
+  const marcatoriHtml = (t, soloNoi, rosa, tutti = false) => {
+    const tuttiL = t.marcatori.filter((m) => !soloNoi || m.noi);
+    const l = soloNoi || tutti ? tuttiL : tuttiL.slice(0, 10);
+    const nostro = (nome) => arr(rosa).find((r) => r && r.nome && slug(r.nome).split('-').sort().join() === slug(nome).split('-').sort().join());
+    let pos = 0; let prev = null;
+    return `<div class="tc-switch"><button type="button" data-f="tutti" aria-pressed="${!soloNoi}">Girone</button><button type="button" data-f="noi" aria-pressed="${soloNoi}">Solo Grifone</button></div>
+      <ol class="tc-marc">${l.map((m, i) => {
+        if (m.gol !== prev) { pos = i + 1; prev = m.gol; }
+        const r = m.noi ? nostro(m.nome) : null;
+        const nome = r ? `<a href="${scheda('calciatori', r)}">${esc(r.nome)}</a>` : esc(m.nome);
+        const foto = r && r.foto ? `<img class="ph" src="${esc(img(r.foto))}" alt="" loading="lazy">` : crest(m.squadra, [], 'mini-crest');
+        return `<li class="${m.noi ? 'noi' : ''}"><span class="pos">${pos}</span>${foto}<span class="nm">${nome}<small>${esc(m.squadra)}</small></span><span class="g">${m.gol}${m.rigori ? `<small>${m.rigori} rig.</small>` : ''}</span></li>`;
+      }).join('') || '<li class="vuoto">Nessun marcatore</li>'}</ol>
+      ${l.length < tuttiL.length ? `<button type="button" class="tc-more" data-f="tuttiall">Mostra tutti i ${tuttiL.length} marcatori</button>` : ''}`;
+  };
+  if (nextCard || tcBoxes.length) {
+    Promise.all([load('tuttocampo'), load('partita'), load('squadre'), load('calciatori')]).then(([t, m, squadre, rosa]) => {
+      const fresco = t && t.aggiornato && Date.now() - new Date(t.aggiornato).getTime() < 10 * 86400000;
+      if (fresco) [...arr(t.classifica), ...arr(t.giornate).flatMap((g) => g.partite.flatMap((p) => [p.casa, p.ospite]))].forEach((x) => { if (x && x.logo) tcLoghi[slug(x.nome)] = img(x.logo); });
+      // prossima partita: prima quella del pannello (Partita), poi quella di Tuttocampo
+      m = m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+      let pross = null;
+      if (m.avversario && m.data && new Date(`${m.data}T23:59:59`) >= new Date()) {
+        const casa = m.casa !== false;
+        pross = { a: casa ? NOI : m.avversario, b: casa ? m.avversario : NOI, data: m.data, ora: m.ora, sotto: [m.campo, m.competizione].filter(Boolean).join(' · ') };
+      } else if (fresco && t.prossima && t.prossima.data && new Date(`${t.prossima.data.slice(0, 10)}T23:59:59`) >= new Date()) {
+        const g = arr(t.giornate).find((x) => x.partite.some((p) => (p.casa.noi || p.ospite.noi) && p.data === t.prossima.data));
+        pross = { a: t.prossima.casa.nome, b: t.prossima.ospite.nome, data: t.prossima.data, ora: t.prossima.data.slice(11, 16), sotto: `Terza Categoria – Girone D${g ? ` · ${g.n}ª giornata` : ''}` };
+      }
+      if (nextCard && pross) {
+        nextCard.innerHTML = prossimaHtml(pross, squadre);
+        nextCard.hidden = false;
+        $('#next-w').hidden = true;
+      }
+      tcBoxes.forEach((box) => {
+        const k = box.dataset.tc;
+        const own = $('.tc-own', box);
+        let html = '';
+        if (k === 'prossima' && pross) html = `<a class="nm-card" href="partita.html">${prossimaHtml(pross, squadre)}</a>`;
+        if (!fresco) return;
+        if (k === 'ultima' && t.ultima && t.ultima.casa) html = ultimaHtml(t.ultima, squadre);
+        if (k === 'classifica' && arr(t.classifica).length) html = classificaHtml(t);
+        if (k === 'marcatori' && t.marcatori) html = marcatoriHtml(t, false, rosa);
+        if (k === 'risultati' && arr(t.giornate).length) {
+          // si parte dall'ultima giornata con risultati, oppure da quella in corso
+          const giocate = t.giornate.filter((g) => g.partite.some((p) => p.gol_casa !== ''));
+          const g0 = t.giornate.find((g) => g.n === t.giornata_corrente);
+          const parte = g0 && g0.partite.some((p) => p.gol_casa !== '') ? g0.n : giocate.length ? giocate[giocate.length - 1].n : t.giornata_corrente;
+          html = risultatiHtml(t, parte);
+          own.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-g]');
+            if (b) { own.innerHTML = risultatiHtml(t, +b.dataset.g) + fonte; centra(); }
+          });
+        }
+        if (k === 'marcatori') {
+          own.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-f]');
+            if (b) own.innerHTML = marcatoriHtml(t, b.dataset.f === 'noi', rosa, b.dataset.f === 'tuttiall') + fonte;
+          });
+        }
+        if (!html) return;
+        const ora = new Date(t.aggiornato).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const fonte = `<p class="tc-fonte">Dati: <a href="https://www.tuttocampo.it" target="_blank" rel="noopener">Tuttocampo.it</a> · aggiornati ${esc(ora)}</p>`;
+        const centra = () => { const sel = $('.tc-days [aria-selected="true"]', own); if (sel) sel.parentElement.scrollLeft = sel.offsetLeft - sel.parentElement.clientWidth / 2 + sel.clientWidth / 2; };
+        own.innerHTML = html + (k === 'prossima' ? '' : fonte);
+        own.hidden = false;
+        const w = $('.widget', box);
+        if (w) w.hidden = true;
+        centra();
+      });
     });
   }
   if (mdPage || mdHome) {

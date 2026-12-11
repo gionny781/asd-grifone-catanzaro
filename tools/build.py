@@ -27,6 +27,11 @@ MENU = [
 ]
 
 
+def tc(chiave, html):
+    """Riquadro dati Tuttocampo: il sito lo riempie con la sua grafica, il widget resta di riserva."""
+    return f'<div class="tcbox" data-tc="{chiave}"><div class="tc-own" hidden></div>{html}</div>'
+
+
 def widget(kind, title, h, pad=False, mini=False):
     if mini:  # versione rimpicciolita (Home): l'iframe resta 500px e viene scalato
         return (f'<div class="widget mini"><div class="wscale" style="--h:{h}px"><iframe title="{title}" '
@@ -165,7 +170,7 @@ PAGES["index.html"] = ("Home", "Sito ufficiale dell'A.S.D. Grifone Catanzaro: pr
     </div>
     <div class="card gr reveal">
       <div class="card-h"><h2>Ultimo risultato</h2></div>
-      {widget("Partita", "Ultimo risultato del Grifone", 350, mini=True)}
+      {tc("ultima", widget("Partita", "Ultimo risultato del Grifone", 350, mini=True))}
     </div>
   </div>
 </div>
@@ -213,11 +218,11 @@ PAGES["classifica.html"] = ("Classifica", "Classifica, risultati e marcatori del
   <div class="grid2">
     <div class="card gy reveal">
       <div class="card-h"><h2>Prossima partita</h2></div>
-      {widget("ProssimaPartita", "Prossima partita del Grifone", 350)}
+      {tc("prossima", widget("ProssimaPartita", "Prossima partita del Grifone", 350))}
     </div>
     <div class="card gr reveal">
       <div class="card-h"><h2>Ultimo risultato</h2></div>
-      {widget("Partita", "Ultimo risultato del Grifone", 350)}
+      {tc("ultima", widget("Partita", "Ultimo risultato del Grifone", 350))}
     </div>
   </div>
 </div></section>
@@ -225,12 +230,12 @@ PAGES["classifica.html"] = ("Classifica", "Classifica, risultati e marcatori del
   <div class="grid2">
     <div class="card reveal">
       <div class="card-h dark"><h2>Classifica</h2></div>
-      {widget("Classifica", "Classifica del campionato", 800, True)}
+      {tc("classifica", widget("Classifica", "Classifica del campionato", 800, True))}
     </div>
     <div class="stack2">
       <div class="card gr reveal">
         <div class="card-h"><h2>Risultati</h2></div>
-        {widget("Risultati", "Risultati del campionato", 600)}
+        {tc("risultati", widget("Risultati", "Risultati del campionato", 600))}
       </div>
     </div>
   </div>
@@ -238,7 +243,7 @@ PAGES["classifica.html"] = ("Classifica", "Classifica, risultati e marcatori del
 <section class="blk pb"><div class="wrap">
   <div class="card gy reveal narrow">
     <div class="card-h"><h2>Classifica marcatori</h2></div>
-    {widget("Marcatori", "Classifica marcatori", 700)}
+    {tc("marcatori", widget("Marcatori", "Classifica marcatori", 700))}
   </div>
 </div></section>''')
 
