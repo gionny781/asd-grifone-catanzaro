@@ -123,7 +123,8 @@
     "nome": "Vittorio Giosuè Montesano",
     "ruolo": "Portiere",
     "capitano": false,
-    "anno_nascita": "2000"
+    "anno_nascita": "2000",
+    "foto": "images/uploads/calciatori/vittorio-giosue-montesano.jpg"
   },
   {
     "nome": "Michael Nisticò",
