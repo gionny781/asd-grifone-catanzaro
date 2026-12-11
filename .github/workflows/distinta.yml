@@ -16,7 +16,6 @@ on:
 permissions:
   contents: write
   pages: write
-  models: read
 
 concurrency:
   group: distinta
@@ -33,7 +32,7 @@ jobs:
       - run: pip install pillow
       - name: Leggi la foto con l'IA
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORZA: ${{ inputs.forza && '1' || '' }}
         run: python tools/distinta.py
       - name: Salva convocati / formazione

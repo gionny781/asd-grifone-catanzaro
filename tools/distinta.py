@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PARTITA = ROOT / "data" / "partita.json"
 ROSA = ROOT / "data" / "calciatori.json"
 REG = ROOT / "data" / ".distinta.json"
-MODEL = os.environ.get("MODEL", "openai/gpt-4.1")
-URL = "https://models.github.ai/inference/chat/completions"
+# Google Gemini (chiave gratuita da aistudio.google.com, salvata nei Secrets come GEMINI_API_KEY)
+MODELLI = [m for m in [os.environ.get("GEMINI_MODEL", ""), "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"] if m]
+URL = "https://generativelanguage.googleapis.com/v1beta/models"
 ORDINE = {"Portiere": 0, "Difensore": 1, "Centrocampista": 2, "Attaccante": 3}
 
 def slug(t):
@@ -49,41 +50,34 @@ Rispondi SOLO con un oggetto JSON, senza testo prima o dopo, con questa forma:
  "panchina": [{{"nome": "", "numero": ""}}],
  "modulo": "", "allenatore": ""}}
 Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
-    content = [{"type": "text", "text": istr}] + [
-        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img_b64(f)}"}} for f in foto]
+    chiave = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not chiave:
+        raise RuntimeError("manca la chiave GEMINI_API_KEY nei Secrets di GitHub")
+    parti = [{"text": istr}] + [{"inline_data": {"mime_type": "image/jpeg", "data": img_b64(f)}} for f in foto]
+    corpo = json.dumps({"contents": [{"role": "user", "parts": parti}],
+                        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}).encode()
     errori = []
-    # più tentativi: se un modello risponde vuoto o non in JSON si passa al successivo
-    for modello in [MODEL, "openai/gpt-4o", "openai/gpt-4.1-mini"]:
-        for formato in (True, False):
-            corpo = {"model": modello, "temperature": 0, "max_tokens": 4000,
-                     "messages": [{"role": "user", "content": content}]}
-            if formato: corpo["response_format"] = {"type": "json_object"}
-            req = urllib.request.Request(URL, data=json.dumps(corpo).encode(), headers={
-                "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
-            try:
-                with urllib.request.urlopen(req, timeout=180) as r:
-                    grezzo = r.read()
-                    if not grezzo.strip():
-                        raise ValueError(f"il servizio ha risposto vuoto (HTTP {r.status}, {r.headers.get('content-type')})")
-                    try:
-                        out = json.loads(grezzo)
-                    except ValueError:
-                        raise ValueError(f"risposta non valida (HTTP {r.status}): {grezzo[:200]!r}")
-                scelta = (out.get("choices") or [{}])[0]
-                msg = scelta.get("message") or {}
-                txt = (msg.get("content") or "").strip()
-                if not txt:
-                    raise ValueError(f"risposta vuota (fine: {scelta.get('finish_reason')}, rifiuto: {msg.get('refusal')}, filtri: {str(scelta.get('content_filter_results'))[:200]})")
-                txt = re.sub(r"^```(?:json)?|```$", "", txt).strip()
-                mm = re.search(r"\{.*\}", txt, re.S)
-                return json.loads(mm.group(0) if mm else txt)
-            except urllib.error.HTTPError as e:
-                err = f"{modello}: HTTP {e.code} {e.read()[:300]!r}"
-            except Exception as e:
-                err = f"{modello}{' json' if formato else ''}: {e}"
-            print("tentativo fallito –", err, file=sys.stderr)
-            errori.append(err)
-    raise RuntimeError("l'intelligenza artificiale non ha risposto (" + errori[-1][:160] + ")")
+    # più modelli: se uno non è disponibile o è al limite si passa al successivo
+    for modello in MODELLI:
+        req = urllib.request.Request(f"{URL}/{modello}:generateContent", data=corpo, headers={
+            "Content-Type": "application/json", "x-goog-api-key": chiave})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                out = json.loads(r.read())
+            cand = (out.get("candidates") or [{}])[0]
+            txt = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", [])).strip()
+            if not txt:
+                raise ValueError(f"risposta vuota (motivo: {cand.get('finishReason') or out.get('promptFeedback')})")
+            txt = re.sub(r"^```(?:json)?|```$", "", txt).strip()
+            mm = re.search(r"\{.*\}", txt, re.S)
+            return json.loads(mm.group(0) if mm else txt)
+        except urllib.error.HTTPError as e:
+            err = f"{modello}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
+        except Exception as e:
+            err = f"{modello}: {e}"
+        print("tentativo fallito –", err, file=sys.stderr)
+        errori.append(err)
+    raise RuntimeError("l'intelligenza artificiale non ha risposto (" + errori[-1][:200] + ")")
 
 def trova(nome, rosa):
     """Trova il giocatore in rosa anche se nella foto è scritto 'Cognome Nome', 'Cognome N.' o solo il cognome."""
