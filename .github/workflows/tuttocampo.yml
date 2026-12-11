@@ -1,0 +1,51 @@
+name: Aggiorna i dati da Tuttocampo
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"          # ogni 3 ore
+    - cron: "*/30 13-18 * * 6,0"    # sabato e domenica pomeriggio ogni 30 minuti (orari UTC)
+    - cron: "41 2 * * *"            # di notte rilegge tutte le giornate
+  workflow_dispatch:
+    inputs:
+      tutte:
+        description: "Rileggi tutte le giornate"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: tuttocampo
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install beautifulsoup4
+      - name: Leggi i widget
+        env:
+          TC_TUTTE: ${{ (inputs.tutte || github.event.schedule == '41 2 * * *') && '1' || '' }}
+        run: python tools/tuttocampo.py
+      - name: Salva
+        id: commit
+        run: |
+          git config user.name "grifone-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tuttocampo.json images/tc 2>/dev/null || git add data/tuttocampo.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Dati Tuttocampo aggiornati"
+          git pull --rebase origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Ripubblica il sito
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
