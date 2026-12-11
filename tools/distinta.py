@@ -58,8 +58,11 @@ Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
                         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}).encode()
     errori = []
     # più modelli: se uno non è disponibile o è al limite si passa al successivo
-    for modello in MODELLI:
-        req = urllib.request.Request(f"{URL}/{modello}:generateContent", data=corpo, headers={
+    # chiavi di AI Studio (AIza…) → Gemini API; chiavi "AQ." → provo anche Vertex AI (modalità express)
+    basi = [URL, "https://aiplatform.googleapis.com/v1/publishers/google/models"]
+    if chiave.startswith("AQ."): basi.reverse()
+    for base, modello in [(b, m) for b in basi for m in MODELLI]:
+        req = urllib.request.Request(f"{base}/{modello}:generateContent", data=corpo, headers={
             "Content-Type": "application/json", "x-goog-api-key": chiave})
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
@@ -72,9 +75,9 @@ Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
             mm = re.search(r"\{.*\}", txt, re.S)
             return json.loads(mm.group(0) if mm else txt)
         except urllib.error.HTTPError as e:
-            err = f"{modello}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
+            err = f"{base.split('/')[2]} {modello}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
         except Exception as e:
-            err = f"{modello}: {e}"
+            err = f"{base.split('/')[2]} {modello}: {e}"
         print("tentativo fallito –", err, file=sys.stderr)
         errori.append(err)
     raise RuntimeError("l'intelligenza artificiale non ha risposto (" + errori[-1][:200] + ")")
