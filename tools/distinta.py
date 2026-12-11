@@ -62,7 +62,13 @@ Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
                 "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:
-                    out = json.load(r)
+                    grezzo = r.read()
+                    if not grezzo.strip():
+                        raise ValueError(f"il servizio ha risposto vuoto (HTTP {r.status}, {r.headers.get('content-type')})")
+                    try:
+                        out = json.loads(grezzo)
+                    except ValueError:
+                        raise ValueError(f"risposta non valida (HTTP {r.status}): {grezzo[:200]!r}")
                 scelta = (out.get("choices") or [{}])[0]
                 msg = scelta.get("message") or {}
                 txt = (msg.get("content") or "").strip()
