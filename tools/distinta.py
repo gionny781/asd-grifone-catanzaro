@@ -114,15 +114,32 @@ def pulisci(lista, rosa_by):
         res.append(e)
     return res
 
+def squadra(nome):
+    """Riporta il nome letto ('A.S.D. Presilana') a quello del menu Squadre avversarie ('Presilana')."""
+    via = {"a", "s", "d", "asd", "ssd", "us", "usd", "fc", "ac", "calcio", "polisportiva", "sportiva"}
+    chiave = lambda t: {x for x in slug(t).split("-") if x and x not in via and not x.isdigit()}
+    letto = chiave(nome)
+    if not letto: return ""
+    f = ROOT / "data" / "squadre.json"
+    for s in (json.loads(f.read_text()) if f.exists() else []):
+        n = str(s.get("nome", ""))
+        if chiave(n) and (chiave(n) <= letto or letto <= chiave(n)): return n
+    return ""
+
 def applica(m, d, rosa):
     rosa_by = {slug(r["nome"]): r for r in rosa}
     FUORI.clear()
     tipo = str(d.get("tipo", "")).lower()
     conv, tit, pan = pulisci(d.get("convocati"), rosa_by), pulisci(d.get("titolari"), rosa_by), pulisci(d.get("panchina"), rosa_by)
-    for k in ("avversario", "competizione", "ora", "campo", "allenatore"):
-        if str(d.get(k) or "").strip(): m[k] = str(d[k]).strip()
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d.get("data") or "")): m["data"] = d["data"]
-    if isinstance(d.get("casa"), bool): m["casa"] = d["casa"]
+    # i dati della partita li prendo dalla foto solo se nel pannello sono ancora vuoti
+    vuoto = lambda k: not str(m.get(k) or "").strip()
+    for k in ("competizione", "ora", "campo", "allenatore"):
+        if vuoto(k) and str(d.get(k) or "").strip(): m[k] = str(d[k]).strip()
+    if vuoto("avversario"):
+        sq = squadra(d.get("avversario"))
+        if sq: m["avversario"] = sq
+    if vuoto("data") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d.get("data") or "")): m["data"] = d["data"]
+    if m.get("casa") is None and isinstance(d.get("casa"), bool): m["casa"] = d["casa"]
     if tipo == "formazione" and tit:
         # ordine sul campo: portiere, difensori, centrocampisti, attaccanti (ruoli presi dalla rosa)
         ruolo = lambda p: ORDINE.get((rosa_by.get(slug(p["nome"])) or {}).get("ruolo"), 2)
