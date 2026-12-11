@@ -1,0 +1,1522 @@
+{
+ "fonte": "Tuttocampo.it",
+ "prossima": {
+  "quando": "Sab. 12 dicembre 14:30",
+  "data": "2026-12-12T14:30",
+  "stato": "Partita da giocare",
+  "casa": {
+   "nome": "Presilana",
+   "id": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false
+  },
+  "ospite": {
+   "nome": "Grifone Catanzaro",
+   "id": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true
+  },
+  "gol_casa": "",
+  "gol_ospite": "",
+  "marcatori_casa": [],
+  "marcatori_ospite": []
+ },
+ "ultima": {
+  "quando": "Dom. 29 novembre 14:30",
+  "data": "2026-11-29T14:30",
+  "stato": "Partita terminata",
+  "casa": {
+   "nome": "Grifone Catanzaro",
+   "id": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true
+  },
+  "ospite": {
+   "nome": "Botricello Sportiva",
+   "id": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false
+  },
+  "gol_casa": "1",
+  "gol_ospite": "1",
+  "marcatori_casa": [
+   "B. Ceravolo"
+  ],
+  "marcatori_ospite": [
+   "G. Ortolini (Rig.)"
+  ]
+ },
+ "classifica": [
+  {
+   "pos": 1,
+   "nome": "Catanzaro Social Club",
+   "id": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "pt": 10,
+   "g": 4,
+   "v": 3,
+   "n": 1,
+   "p": 0,
+   "f": 15,
+   "s": 5,
+   "dr": 10,
+   "zona": "promotion"
+  },
+  {
+   "pos": 2,
+   "nome": "San Pietro Apostolo 1963",
+   "id": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "pt": 10,
+   "g": 4,
+   "v": 3,
+   "n": 1,
+   "p": 0,
+   "f": 10,
+   "s": 3,
+   "dr": 7,
+   "zona": "playoff"
+  },
+  {
+   "pos": 3,
+   "nome": "Botricello Sportiva",
+   "id": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "pt": 8,
+   "g": 4,
+   "v": 2,
+   "n": 2,
+   "p": 0,
+   "f": 6,
+   "s": 3,
+   "dr": 3,
+   "zona": "playoff"
+  },
+  {
+   "pos": 4,
+   "nome": "Presilana",
+   "id": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "pt": 7,
+   "g": 4,
+   "v": 2,
+   "n": 1,
+   "p": 1,
+   "f": 8,
+   "s": 3,
+   "dr": 5,
+   "zona": "playoff"
+  },
+  {
+   "pos": 5,
+   "nome": "Carlopoli",
+   "id": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "pt": 5,
+   "g": 4,
+   "v": 1,
+   "n": 2,
+   "p": 1,
+   "f": 6,
+   "s": 6,
+   "dr": 0,
+   "zona": ""
+  },
+  {
+   "pos": 6,
+   "nome": "Cerva Calcio 1982",
+   "id": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "pt": 5,
+   "g": 4,
+   "v": 1,
+   "n": 2,
+   "p": 1,
+   "f": 6,
+   "s": 6,
+   "dr": 0,
+   "zona": ""
+  },
+  {
+   "pos": 7,
+   "nome": "Grifone Catanzaro",
+   "id": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true,
+   "pt": 4,
+   "g": 4,
+   "v": 1,
+   "n": 1,
+   "p": 2,
+   "f": 9,
+   "s": 9,
+   "dr": 0,
+   "zona": ""
+  },
+  {
+   "pos": 8,
+   "nome": "Centro Storico Catanzaro",
+   "id": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "pt": 4,
+   "g": 4,
+   "v": 1,
+   "n": 1,
+   "p": 2,
+   "f": 6,
+   "s": 9,
+   "dr": -3,
+   "zona": ""
+  },
+  {
+   "pos": 9,
+   "nome": "Città Di Gimigliano",
+   "id": "1239335",
+   "logo": "images/tc/1239335.png",
+   "noi": false,
+   "pt": 1,
+   "g": 4,
+   "v": 0,
+   "n": 1,
+   "p": 3,
+   "f": 2,
+   "s": 9,
+   "dr": -7,
+   "zona": ""
+  },
+  {
+   "pos": 10,
+   "nome": "ALMDC New Team",
+   "id": "1334956",
+   "logo": "images/tc/1334956.png",
+   "noi": false,
+   "pt": 0,
+   "g": 4,
+   "v": 0,
+   "n": 0,
+   "p": 4,
+   "f": 3,
+   "s": 18,
+   "dr": -15,
+   "zona": ""
+  }
+ ],
+ "marcatori": [
+  {
+   "nome": "Fazio Marco",
+   "squadra": "San Pietro Apostolo 1963",
+   "id_squadra": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "gol": 7,
+   "rigori": 0
+  },
+  {
+   "nome": "Sallah haruna",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 5,
+   "rigori": 0
+  },
+  {
+   "nome": "Ortolini Giovanni",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 5,
+   "rigori": 3
+  },
+  {
+   "nome": "Costa Giuseppe",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 4,
+   "rigori": 0
+  },
+  {
+   "nome": "Morelli Benedetto",
+   "squadra": "Carlopoli",
+   "id_squadra": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Mellace Marco",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Tanapo Komolmoudou",
+   "squadra": "Grifone Catanzaro",
+   "id_squadra": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Carbone Mattia",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Schipani Michele",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Tallarico Amedeo",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Pristera Riccardo",
+   "squadra": "Grifone Catanzaro",
+   "id_squadra": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true,
+   "gol": 2,
+   "rigori": 1
+  },
+  {
+   "nome": "Traorè Hassan",
+   "squadra": "Grifone Catanzaro",
+   "id_squadra": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Tozzo Salvatore",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 2
+  },
+  {
+   "nome": "Romagnino Manuel",
+   "squadra": "Città Di Gimigliano",
+   "id_squadra": "1239335",
+   "logo": "images/tc/1239335.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 1
+  },
+  {
+   "nome": "Frustaci Alessio",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Lanata Loredano",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "De Santis Carlo",
+   "squadra": "Carlopoli",
+   "id_squadra": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Mancuso Ruben",
+   "squadra": "Carlopoli",
+   "id_squadra": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Nomoko Sama",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Amelio Luigiandrea",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Centola Giuseppe",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Viscomi Fausto",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Folino Raffaele",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Paone Vincenzo",
+   "squadra": "San Pietro Apostolo 1963",
+   "id_squadra": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Banora Lamin",
+   "squadra": "San Pietro Apostolo 1963",
+   "id_squadra": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Longo Francesco",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Arabia Romeo",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Caracciolo Daniele",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Defina Paolo",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Ciambrone Salvatore",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Rotella Davide",
+   "squadra": "San Pietro Apostolo 1963",
+   "id_squadra": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Fabiano Alessandro",
+   "squadra": "Carlopoli",
+   "id_squadra": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Petitto Cristian",
+   "squadra": "Grifone Catanzaro",
+   "id_squadra": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Masi Giovanni",
+   "squadra": "Grifone Catanzaro",
+   "id_squadra": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Gentile Mattia",
+   "squadra": "Carlopoli",
+   "id_squadra": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Gigliotti Antonio",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Viapiana Carmelo",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Ceravolo Bernardo",
+   "squadra": "Grifone Catanzaro",
+   "id_squadra": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Corea Nicolò",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Galli Mirko",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 1
+  }
+ ],
+ "giornata_corrente": 5,
+ "giornate": [
+  {
+   "n": 1,
+   "partite": [
+    {
+     "giorno": "Ven. 6 novembre",
+     "data": "2026-11-06T20:30",
+     "ora": "20:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "gol_casa": "1",
+     "gol_ospite": "6"
+    },
+    {
+     "giorno": "Sab. 7 novembre",
+     "data": "2026-11-07T17:30",
+     "ora": "17:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "gol_casa": "5",
+     "gol_ospite": "1"
+    },
+    {
+     "giorno": "Dom. 8 novembre",
+     "data": "2026-11-08T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "gol_casa": "2",
+     "gol_ospite": "0"
+    },
+    {
+     "giorno": "Dom. 8 novembre",
+     "data": "2026-11-08T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "gol_casa": "3",
+     "gol_ospite": "2"
+    },
+    {
+     "giorno": "Dom. 8 novembre",
+     "data": "2026-11-08T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "gol_casa": "0",
+     "gol_ospite": "4"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "partite": [
+    {
+     "giorno": "Sab. 14 novembre",
+     "data": "2026-11-14T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "gol_casa": "1",
+     "gol_ospite": "6"
+    },
+    {
+     "giorno": "Sab. 14 novembre",
+     "data": "2026-11-14T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "gol_casa": "0",
+     "gol_ospite": "0"
+    },
+    {
+     "giorno": "Dom. 15 novembre",
+     "data": "2026-11-15T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "gol_casa": "2",
+     "gol_ospite": "0"
+    },
+    {
+     "giorno": "Dom. 15 novembre",
+     "data": "2026-11-15T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "ospite": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "gol_casa": "0",
+     "gol_ospite": "3"
+    },
+    {
+     "giorno": "Dom. 15 novembre",
+     "data": "2026-11-15T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "gol_casa": "2",
+     "gol_ospite": "2"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "partite": [
+    {
+     "giorno": "Sab. 21 novembre",
+     "data": "2026-11-21T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "gol_casa": "0",
+     "gol_ospite": "7"
+    },
+    {
+     "giorno": "Sab. 21 novembre",
+     "data": "2026-11-21T17:30",
+     "ora": "17:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "gol_casa": "3",
+     "gol_ospite": "2"
+    },
+    {
+     "giorno": "Dom. 22 novembre",
+     "data": "2026-11-22T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "gol_casa": "1",
+     "gol_ospite": "0"
+    },
+    {
+     "giorno": "Dom. 22 novembre",
+     "data": "2026-11-22T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "gol_casa": "3",
+     "gol_ospite": "3"
+    },
+    {
+     "giorno": "Dom. 22 novembre",
+     "data": "2026-11-22T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "gol_casa": "0",
+     "gol_ospite": "1"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "partite": [
+    {
+     "giorno": "Ven. 27 novembre",
+     "data": "2026-11-27T20:30",
+     "ora": "20:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "gol_casa": "2",
+     "gol_ospite": "2"
+    },
+    {
+     "giorno": "Sab. 28 novembre",
+     "data": "2026-11-28T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "gol_casa": "2",
+     "gol_ospite": "0"
+    },
+    {
+     "giorno": "Dom. 29 novembre",
+     "data": "2026-11-29T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "gol_casa": "1",
+     "gol_ospite": "1"
+    },
+    {
+     "giorno": "Dom. 29 novembre",
+     "data": "2026-11-29T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "ospite": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "gol_casa": "1",
+     "gol_ospite": "1"
+    },
+    {
+     "giorno": "Dom. 29 novembre",
+     "data": "2026-11-29T14:30",
+     "ora": "14:30",
+     "stato": "Partita terminata",
+     "casa": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "gol_casa": "1",
+     "gol_ospite": "0"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "partite": [
+    {
+     "giorno": "Sab. 12 dicembre",
+     "data": "2026-12-12T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Sab. 12 dicembre",
+     "data": "2026-12-12T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Sab. 12 dicembre",
+     "data": "2026-12-12T17:30",
+     "ora": "17:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 13 dicembre",
+     "data": "2026-12-13T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 13 dicembre",
+     "data": "2026-12-13T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "partite": [
+    {
+     "giorno": "Ven. 18 dicembre",
+     "data": "2026-12-18T20:30",
+     "ora": "20:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 20 dicembre",
+     "data": "2026-12-20T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 20 dicembre",
+     "data": "2026-12-20T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 20 dicembre",
+     "data": "2026-12-20T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "ospite": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 20 dicembre",
+     "data": "2026-12-20T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "partite": [
+    {
+     "giorno": "Ven. 8 gennaio",
+     "data": "2027-01-08T20:30",
+     "ora": "20:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Sab. 9 gennaio",
+     "data": "2027-01-09T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Sab. 9 gennaio",
+     "data": "2027-01-09T17:30",
+     "ora": "17:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 10 gennaio",
+     "data": "2027-01-10T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 10 gennaio",
+     "data": "2027-01-10T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "partite": [
+    {
+     "giorno": "Ven. 15 gennaio",
+     "data": "2027-01-15T20:30",
+     "ora": "20:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 17 gennaio",
+     "data": "2027-01-17T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 17 gennaio",
+     "data": "2027-01-17T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 17 gennaio",
+     "data": "2027-01-17T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 17 gennaio",
+     "data": "2027-01-17T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "partite": [
+    {
+     "giorno": "Ven. 22 gennaio",
+     "data": "2027-01-22T20:30",
+     "ora": "20:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Sab. 23 gennaio",
+     "data": "2027-01-23T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Sab. 23 gennaio",
+     "data": "2027-01-23T17:30",
+     "ora": "17:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 24 gennaio",
+     "data": "2027-01-24T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 24 gennaio",
+     "data": "2027-01-24T14:30",
+     "ora": "14:30",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "ospite": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    }
+   ]
+  }
+ ],
+ "aggiornato": "2026-12-11T20:47:53Z"
+}
