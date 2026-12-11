@@ -14,5 +14,6 @@
   "pubblica_formazione": false,
   "modulo": "4-4-2",
   "convocati": [],
-  "panchina": []
+  "panchina": [],
+  "esito_lettura": "✖ Lettura non riuscita il 11/12 alle 20:05: Expecting value: line 1 column 1 (char 0). Riprova con una foto più nitida o compila a mano."
 }
