@@ -106,6 +106,8 @@ content:
         label: Bernardo Ceravolo – DIF
       - value: Andrea Mangiavillano
         label: Andrea Mangiavillano – DIF
+      - value: Giovanni Masi
+        label: Giovanni Masi – DIF 3
       - value: Davide Mercurio
         label: Davide Mercurio – DIF
       - value: Cristian Petitto
@@ -140,8 +142,6 @@ content:
         label: Antonio Leuzzi – ATT 11
       - value: Yacouba Mariko
         label: Yacouba Mariko – ATT
-      - value: Giovanni Masi
-        label: Giovanni Masi – ATT
       - value: Luca Mastrorillo
         label: Luca Mastrorillo – ATT
       - value: Komolmoudou Tanapo
@@ -292,6 +292,9 @@ content:
       - Difensore
       - Centrocampista
       - Attaccante
+  - name: dettaglio
+    label: Ruolo specifico (facoltativo, es. Terzino, Mediano, Esterno)
+    type: string
   - name: capitano
     label: Capitano (mostra la «C»)
     type: boolean

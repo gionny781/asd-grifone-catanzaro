@@ -503,7 +503,7 @@
     <a class="pc reveal stagger" href="${scheda(tipo, p)}">
       <div class="pimg">${p.foto ? `<img src="${esc(img(p.foto))}" alt="${esc(p.nome)}" loading="lazy">` : '<img class="logo" src="images/logo.png" alt="">'}
         ${numero ? `<span class="num">${esc(numero)}</span>` : ''}${p.capitano ? '<span class="capt" title="Capitano">C</span>' : ''}</div>
-      <div class="info"><span class="nome">${esc(p.nome)}</span><span class="ruo">${esc(p.ruolo || '')}${p.anno_nascita ? ' · ' + esc(p.anno_nascita) : ''}</span></div>
+      <div class="info"><span class="nome">${esc(p.nome)}</span><span class="ruo">${esc(p.dettaglio || p.ruolo || '')}${p.anno_nascita ? ' · ' + esc(p.anno_nascita) : ''}</span></div>
     </a>`;
 
   const rosa = $('#rosa');
@@ -572,7 +572,7 @@
       const dir = !giocatore && isDir(p);
       back.href = dir ? 'societa.html' : 'squadra.html';
       back.textContent = dir ? '← Torna all\'organigramma' : giocatore ? '← Torna alla rosa' : '← Torna allo staff';
-      const ruolo = p.ruolo || (giocatore ? 'Calciatore' : 'Staff');
+      const ruolo = [p.ruolo || (giocatore ? 'Calciatore' : 'Staff'), giocatore && p.dettaglio && p.dettaglio !== p.ruolo ? p.dettaglio : ''].filter(Boolean).join(' · ');
       $('#p-ruolo').textContent = ruolo;
       $('#p-nome-h').textContent = p.nome;
       document.title = `${p.nome} – ${ruolo} – A.S.D. Grifone Catanzaro`;
@@ -683,7 +683,7 @@
 
       if (showConv) {
         $('#md-count').textContent = `${conv.length} giocatori`;
-        $('#conv-list').innerHTML = conv.map((p) => link(p, `<span class="n">${esc(num(p)) || '–'}</span><span>${esc(p.nome)}${find(p.nome)?.ruolo ? `<small>${esc(find(p.nome).ruolo)}</small>` : ''}</span>`, 'cv reveal stagger')).join('');
+        $('#conv-list').innerHTML = conv.map((p) => link(p, `<span class="n">${esc(num(p)) || '–'}</span><span>${esc(p.nome)}${find(p.nome)?.ruolo ? `<small>${esc(find(p.nome).dettaglio || find(p.nome).ruolo)}</small>` : ''}</span>`, 'cv reveal stagger')).join('');
         $('#coach-conv').textContent = mister ? `Allenatore: ${mister}` : '';
         $('#coach-conv').hidden = !mister;
       }

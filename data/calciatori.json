@@ -93,10 +93,12 @@
   },
   {
     "nome": "Giovanni Masi",
-    "ruolo": "Attaccante",
+    "numero": "3",
+    "ruolo": "Difensore",
     "capitano": false,
     "anno_nascita": "24/08/2006",
-    "foto": "images/uploads/Masi.jpg"
+    "foto": "images/uploads/Masi.jpg",
+    "dettaglio": "Terzino"
   },
   {
     "nome": "Luca Mastrorillo",
