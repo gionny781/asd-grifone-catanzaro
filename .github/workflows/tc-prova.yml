@@ -1,0 +1,33 @@
+name: Prova lettura widget Tuttocampo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica i widget
+        run: |
+          mkdir -p tc-raw
+          TT=fb7bef38-b96a-496d-a2a6-3963b61bf1c1
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for k in ProssimaPartita Partita Classifica Risultati Marcatori; do
+            code=$(curl -sL -A "$UA" -H "Referer: https://www.asdgrifonecz.it/" -o "tc-raw/$k.html" -w "%{http_code}" "https://www.tuttocampo.it/WidgetV2/$k/$TT")
+            echo "$k -> HTTP $code, $(wc -c < tc-raw/$k.html) byte"
+          done
+          # risorse collegate (script/json) per capire se i dati arrivano dopo, via JavaScript
+          grep -hoE '(src|href)="[^"]+"' tc-raw/*.html | sort -u > tc-raw/_risorse.txt || true
+      - name: Salva su un ramo di prova
+        run: |
+          git config user.name "grifone-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan tc-debug
+          git rm -rfq --cached . 
+          git add tc-raw
+          git commit -qm "Widget Tuttocampo grezzi"
+          git push -f origin tc-debug
