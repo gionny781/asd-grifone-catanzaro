@@ -4,7 +4,7 @@
   ],
   "tipo_distinta": "Automatico",
   "auto_pubblica": true,
-  "esito_lettura": "✖ Lettura non riuscita il 11/12 alle 20:05: Expecting value: line 1 column 1 (char 0). Riprova con una foto più nitida o compila a mano.",
+  "esito_lettura": "✖ Lettura non riuscita il 11/12 alle 20:13: l'intelligenza artificiale non ha risposto (openai/gpt-4.1-mini: Expecting value: line 1 column 1 (char 0)). Risalva per riprovare, oppure compila a mano.",
   "avversario": "Presilana",
   "competizione": "Terza Categoria Catanzaro – Girone D",
   "data": "2026-12-12",
