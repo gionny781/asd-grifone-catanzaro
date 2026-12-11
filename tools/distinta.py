@@ -133,7 +133,7 @@ def applica(m, d, rosa):
     conv, tit, pan = pulisci(d.get("convocati"), rosa_by), pulisci(d.get("titolari"), rosa_by), pulisci(d.get("panchina"), rosa_by)
     # i dati della partita li prendo dalla foto solo se nel pannello sono ancora vuoti
     vuoto = lambda k: not str(m.get(k) or "").strip()
-    for k in ("competizione", "ora", "campo", "allenatore"):
+    for k in ("competizione", "ora", "campo"):
         if vuoto(k) and str(d.get(k) or "").strip(): m[k] = str(d[k]).strip()
     if vuoto("avversario"):
         sq = squadra(d.get("avversario"))

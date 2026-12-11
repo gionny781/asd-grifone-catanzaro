@@ -179,7 +179,7 @@ content:
       multiple: true
       placeholder: Scegli dalla rosa…
   - name: allenatore
-    label: Allenatore
+    label: 'Cambia allenatore (lascia vuoto: c''è già quello dello Staff in automatico)'
     type: string
   - name: note
     label: Note (facoltative)

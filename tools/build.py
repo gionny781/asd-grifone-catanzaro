@@ -333,6 +333,7 @@ PAGES["partita.html"] = ("Partita", "Convocati e formazione della prossima parti
   <div id="md-convocati" hidden>
     <div class="sec-h reveal"><h2>Convocati</h2><span class="md-count" id="md-count"></span></div>
     <div class="conv" id="conv-list"></div>
+    <p class="coach" id="coach-conv" hidden></p>
   </div>
   <div id="md-formazione" hidden>
     <div class="sec-h reveal"><h2>Formazione</h2><span class="md-count" id="md-modulo"></span></div>

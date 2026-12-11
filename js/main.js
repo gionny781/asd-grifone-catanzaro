@@ -639,8 +639,10 @@
     });
   }
   if (mdPage || mdHome) {
-    Promise.all([load('partita'), load('calciatori'), load('squadre')]).then(([m, rosa, squadre]) => {
+    Promise.all([load('partita'), load('calciatori'), load('squadre'), load('staff')]).then(([m, rosa, squadre, staff]) => {
       m = m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+      // allenatore: quello scritto nella partita, altrimenti quello dello staff
+      const mister = String(m.allenatore || '').trim() || (arr(staff).find((x) => x && /^allenatore$/i.test(String(x.ruolo || '').trim())) || arr(staff).find((x) => x && /allenatore/i.test(String(x.ruolo || '')) && !/vice|portieri/i.test(x.ruolo)) || {}).nome || '';
       const roster = arr(rosa).filter((x) => x && x.nome);
       const find = (nome) => roster.find((r) => slug(r.nome) === slug(nome));
       const num = (p) => String(p.numero || find(p.nome)?.numero || '').trim();
@@ -677,6 +679,8 @@
       if (showConv) {
         $('#md-count').textContent = `${conv.length} giocatori`;
         $('#conv-list').innerHTML = conv.map((p) => link(p, `<span class="n">${esc(num(p)) || '–'}</span><span>${esc(p.nome)}${find(p.nome)?.ruolo ? `<small>${esc(find(p.nome).ruolo)}</small>` : ''}</span>`, 'cv reveal stagger')).join('');
+        $('#coach-conv').textContent = mister ? `Allenatore: ${mister}` : '';
+        $('#coach-conv').hidden = !mister;
       }
       if (showForm) {
         // righe dal modulo: 4-4-2 -> [1 portiere, 4, 4, 2]; se il modulo non torna, righe da 4
@@ -710,8 +714,8 @@
         $('#pitch').innerHTML = html;
         $('#pitch').setAttribute('aria-label', `Formazione: ${tit.map((p) => p.nome).join(', ')}`);
         $('#bench-list').innerHTML = pan.length ? pan.map((p) => `<li><b>${esc(num(p)) || '–'}</b>${find(p.nome) ? `<a href="${scheda('calciatori', find(p.nome))}">${esc(p.nome)}</a>` : esc(p.nome)}</li>`).join('') : '<li>—</li>';
-        $('#coach').textContent = m.allenatore ? `Allenatore: ${m.allenatore}` : '';
-        $('#coach').hidden = !m.allenatore;
+        $('#coach').textContent = mister ? `Allenatore: ${mister}` : '';
+        $('#coach').hidden = !mister;
       }
       // schede: se ci sono entrambe, si sceglie quale vedere (parte la formazione)
       const tabs = $('#md-tabs');
