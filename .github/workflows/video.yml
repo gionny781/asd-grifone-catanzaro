@@ -1,0 +1,34 @@
+name: Copertine dei video TikTok
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/video.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  copertine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/video_meta.py
+      - name: Salva
+        id: commit
+        run: |
+          git config user.name "grifone-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/.video.json images/video 2>/dev/null || true
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Copertine video TikTok"
+          git pull --rebase origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Ripubblica il sito
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

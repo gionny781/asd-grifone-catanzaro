@@ -429,6 +429,8 @@
   const galList = $('#gal-list');
   const videoList = $('#video-list');
   const ytId = (u) => { const m = String(u || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
+  const isTT = (u) => /tiktok\.com/i.test(String(u || ''));
+  let vmeta = {};
   const SENZA = 'Altre foto';
   if (galList || videoList) {
     let gals = [];
@@ -453,12 +455,19 @@
       const vh = $('#video-h');
       if (vh) vh.hidden = album !== null && !l.length;
       videoList.hidden = album !== null && !l.length;
-      videoList.innerHTML = l.length ? l.map((x) => `
-        <a class="vc reveal stagger" href="https://www.youtube.com/watch?v=${ytId(x.youtube)}" target="_blank" rel="noopener">
-          <img src="https://img.youtube.com/vi/${ytId(x.youtube)}/hqdefault.jpg" alt="" loading="lazy">
+      videoList.innerHTML = l.length ? l.map((x) => {
+        const tt = isTT(x.youtube);
+        const mt = tt ? vmeta[String(x.youtube).trim()] || {} : {};
+        const href = tt ? (mt.url || x.youtube) : `https://www.youtube.com/watch?v=${ytId(x.youtube)}`;
+        const cop = tt ? (mt.copertina ? img(mt.copertina) : '') : `https://img.youtube.com/vi/${ytId(x.youtube)}/hqdefault.jpg`;
+        return `
+        <a class="vc reveal stagger${tt ? ' tt' : ''}" href="${esc(href)}" target="_blank" rel="noopener">
+          ${cop ? `<img src="${esc(cop)}" alt="" loading="lazy">` : '<span class="tt-ph"><img src="images/logo.png" alt=""></span>'}
+          ${tt ? '<span class="src-tt">TikTok</span>' : ''}
           <span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0B1F14"/></svg></span>
           <span class="vt">${esc(x.titolo)}</span>
-        </a>`).join('') : '<div class="empty" style="grid-column:1/-1">I video arriveranno presto.</div>';
+        </a>`;
+      }).join('') : '<div class="empty" style="grid-column:1/-1">I video arriveranno presto.</div>';
       watch(videoList);
     };
     const setAlbum = (a) => {
@@ -473,9 +482,10 @@
       renderGals();
       renderVideos();
     };
-    Promise.all([galList ? load('gallery') : null, videoList ? load('video') : null]).then(([g, v]) => {
+    Promise.all([galList ? load('gallery') : null, videoList ? load('video') : null, videoList ? load('.video') : null]).then(([g, v, vm]) => {
+      vmeta = vm && typeof vm === 'object' ? vm : {};
       gals = normGal(g);
-      videos = arr(v).filter((x) => x && ytId(x.youtube)).sort(byDate);
+      videos = arr(v).filter((x) => x && (ytId(x.youtube) || isTT(x.youtube))).sort(byDate);
       // album dal più recente; "Altre foto" in fondo
       const latest = {};
       [...gals, ...videos].forEach((x) => {

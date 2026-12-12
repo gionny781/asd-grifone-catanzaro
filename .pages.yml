@@ -440,7 +440,7 @@ content:
     label: Secondi tra una foto e l'altra (0 = non scorre da solo)
     type: string
 - name: video
-  label: Video
+  label: Video (YouTube e TikTok)
   type: file
   path: data/video.json
   format: json
@@ -451,7 +451,7 @@ content:
     type: string
     required: true
   - name: youtube
-    label: Link YouTube
+    label: 'Link del video (YouTube o TikTok: va bene anche il link "Condividi → Copia link")'
     type: string
     required: true
   - name: album

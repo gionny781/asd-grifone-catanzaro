@@ -585,3 +585,8 @@ html.chk body{visibility:hidden}
 
 .nm-live{font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 10px;background:#C8372D;color:#fff;animation:lampeggia 1.6s ease-in-out infinite}
 @keyframes lampeggia{50%{opacity:.55}}
+
+.vc.tt img{object-fit:cover;object-position:center 30%}
+.tt-ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#178A45,#0B5A2C 55%,#06301A)}
+.tt-ph img{width:34%!important;height:auto!important;position:static!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.src-tt{position:absolute;top:10px;left:10px;z-index:2;background:#000;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;letter-spacing:.04em;border-left:3px solid #25F4EE;border-right:3px solid #FE2C55}
