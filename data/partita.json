@@ -4,7 +4,7 @@
   ],
   "tipo_distinta": "Formazione",
   "auto_pubblica": true,
-  "esito_lettura": "✔ Letta il 11/12 alle 21:16 – convocati: 18 giocatori",
+  "esito_lettura": "✔ Letta il 12/12 alle 14:41 – formazione: 11 titolari, 4 in panchina, modulo 4-4-2",
   "avversario": "Presilana",
   "competizione": "Terza Categoria Catanzaro – Girone D",
   "data": "2026-12-12",
@@ -34,5 +34,56 @@
   ],
   "pubblica_formazione": true,
   "modulo": "4-4-2",
-  "panchina": []
+  "panchina": [
+    "Yacouba Mariko",
+    "Giovanni Pace",
+    "Komolmoudou Tanapo",
+    "Daouda Vieux Camara"
+  ],
+  "titolari": [
+    {
+      "nome": "Gianmarco Aiello",
+      "capitano": false
+    },
+    {
+      "nome": "Andrea Mangiavillano",
+      "capitano": false
+    },
+    {
+      "nome": "Giovanni Masi",
+      "capitano": false
+    },
+    {
+      "nome": "Davide Mercurio",
+      "capitano": false
+    },
+    {
+      "nome": "Bernardo Ceravolo",
+      "capitano": false
+    },
+    {
+      "nome": "Michael Nisticò",
+      "capitano": false
+    },
+    {
+      "nome": "Matteo Brescia",
+      "capitano": false
+    },
+    {
+      "nome": "Riccardo Pristerà",
+      "capitano": true
+    },
+    {
+      "nome": "Vincenzo Maretta",
+      "capitano": false
+    },
+    {
+      "nome": "Antonio Leuzzi",
+      "capitano": false
+    },
+    {
+      "nome": "Lassana Traorè",
+      "capitano": false
+    }
+  ]
 }
