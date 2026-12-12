@@ -1,9 +1,30 @@
 {
  "fonte": "Tuttocampo.it",
  "prossima": {
+  "quando": "Dom. 20 dicembre 14:30",
+  "data": "2026-12-20T14:30",
+  "stato": "Partita da giocare",
+  "casa": {
+   "nome": "Grifone Catanzaro",
+   "id": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true
+  },
+  "ospite": {
+   "nome": "Città Di Gimigliano",
+   "id": "1239335",
+   "logo": "images/tc/1239335.png",
+   "noi": false
+  },
+  "gol_casa": "",
+  "gol_ospite": "",
+  "marcatori_casa": [],
+  "marcatori_ospite": []
+ },
+ "ultima": {
   "quando": "Sab. 12 dicembre 14:30",
   "data": "2026-12-12T14:30",
-  "stato": "Partita da giocare",
+  "stato": "Partita in corso (18')",
   "casa": {
    "nome": "Presilana",
    "id": "1253254",
@@ -16,35 +37,10 @@
    "logo": "images/tc/1174994.png",
    "noi": true
   },
-  "gol_casa": "",
-  "gol_ospite": "",
+  "gol_casa": "1",
+  "gol_ospite": "0",
   "marcatori_casa": [],
   "marcatori_ospite": []
- },
- "ultima": {
-  "quando": "Dom. 29 novembre 14:30",
-  "data": "2026-11-29T14:30",
-  "stato": "Partita terminata",
-  "casa": {
-   "nome": "Grifone Catanzaro",
-   "id": "1174994",
-   "logo": "images/tc/1174994.png",
-   "noi": true
-  },
-  "ospite": {
-   "nome": "Botricello Sportiva",
-   "id": "1295410",
-   "logo": "images/tc/1295410.png",
-   "noi": false
-  },
-  "gol_casa": "1",
-  "gol_ospite": "1",
-  "marcatori_casa": [
-   "B. Ceravolo"
-  ],
-  "marcatori_ospite": [
-   "G. Ortolini (Rig.)"
-  ]
  },
  "classifica": [
   {
@@ -81,6 +77,22 @@
   },
   {
    "pos": 3,
+   "nome": "Presilana",
+   "id": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "pt": 10,
+   "g": 5,
+   "v": 3,
+   "n": 1,
+   "p": 1,
+   "f": 9,
+   "s": 3,
+   "dr": 6,
+   "zona": "playoff"
+  },
+  {
+   "pos": 4,
    "nome": "Botricello Sportiva",
    "id": "1295410",
    "logo": "images/tc/1295410.png",
@@ -93,22 +105,6 @@
    "f": 6,
    "s": 3,
    "dr": 3,
-   "zona": "playoff"
-  },
-  {
-   "pos": 4,
-   "nome": "Presilana",
-   "id": "1253254",
-   "logo": "images/tc/1253254.png",
-   "noi": false,
-   "pt": 7,
-   "g": 4,
-   "v": 2,
-   "n": 1,
-   "p": 1,
-   "f": 8,
-   "s": 3,
-   "dr": 5,
    "zona": "playoff"
   },
   {
@@ -150,13 +146,13 @@
    "logo": "images/tc/1174994.png",
    "noi": true,
    "pt": 4,
-   "g": 4,
+   "g": 5,
    "v": 1,
    "n": 1,
-   "p": 2,
+   "p": 3,
    "f": 9,
-   "s": 9,
-   "dr": 0,
+   "s": 10,
+   "dr": -1,
    "zona": ""
   },
   {
@@ -1019,7 +1015,7 @@
      "giorno": "Sab. 12 dicembre",
      "data": "2026-12-12T14:30",
      "ora": "14:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita in corso (20')",
      "casa": {
       "nome": "Presilana",
       "id": "1253254",
@@ -1032,8 +1028,8 @@
       "logo": "images/tc/1174994.png",
       "noi": true
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "1",
+     "gol_ospite": "0"
     },
     {
      "giorno": "Sab. 12 dicembre",
@@ -1518,5 +1514,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-11T20:47:53Z"
+ "aggiornato": "2026-12-12T13:51:54Z"
 }
