@@ -568,3 +568,6 @@ html.chk body{visibility:hidden}
 .tc-own>.nm-card{flex:1}
 .tc-more{margin:12px 20px 0;padding:10px;border:0;background:#EEF1EF;color:var(--verde);font-weight:700;cursor:pointer}
 .tc-more:hover{background:#E1E8E3}
+
+.capt.vc{font-size:13px;letter-spacing:-.5px}
+.capt.big.vc{font-size:20px}

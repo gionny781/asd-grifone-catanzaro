@@ -60,7 +60,7 @@
     "nome": "Antonio Leuzzi",
     "numero": "11",
     "ruolo": "Attaccante",
-    "capitano": true,
+    "capitano": false,
     "anno_nascita": "23/06/1976",
     "foto": "images/uploads/LEUZZI Antonio, attaccante.jpg"
   },
@@ -98,7 +98,8 @@
     "capitano": false,
     "anno_nascita": "24/08/2006",
     "foto": "images/uploads/Masi.jpg",
-    "dettaglio": "Terzino"
+    "dettaglio": "Terzino",
+    "vicecapitano": true
   },
   {
     "nome": "Luca Mastrorillo",

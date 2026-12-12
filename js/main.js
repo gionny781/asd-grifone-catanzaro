@@ -502,7 +502,7 @@
   const card = (p, numero, tipo = 'staff') => `
     <a class="pc reveal stagger" href="${scheda(tipo, p)}">
       <div class="pimg">${p.foto ? `<img src="${esc(img(p.foto))}" alt="${esc(p.nome)}" loading="lazy">` : '<img class="logo" src="images/logo.png" alt="">'}
-        ${numero ? `<span class="num">${esc(numero)}</span>` : ''}${p.capitano ? '<span class="capt" title="Capitano">C</span>' : ''}</div>
+        ${numero ? `<span class="num">${esc(numero)}</span>` : ''}${p.capitano ? '<span class="capt" title="Capitano">C</span>' : p.vicecapitano ? '<span class="capt vc" title="Vice capitano">VC</span>' : ''}</div>
       <div class="info"><span class="nome">${esc(p.nome)}</span><span class="ruo">${esc(p.dettaglio || p.ruolo || '')}${p.anno_nascita ? ' · ' + esc(p.anno_nascita) : ''}</span></div>
     </a>`;
 
@@ -580,13 +580,13 @@
         ['Nome e cognome', p.nome],
         ['Ruolo', ruolo],
         giocatore ? ['Numero di maglia', p.numero] : null,
-        giocatore && p.capitano ? ['Fascia', 'Capitano'] : null,
+        giocatore && (p.capitano || p.vicecapitano) ? ['Fascia', p.capitano ? 'Capitano' : 'Vice capitano'] : null,
         [giocatore ? 'Nascita' : 'Data di nascita', giocatore ? p.anno_nascita : p.data_nascita],
         !giocatore ? ['Area', dir ? 'Dirigenza' : 'Staff tecnico'] : null,
       ].filter((x) => x && x[1]);
       schedaEl.innerHTML = `
         <div class="s-foto reveal">${p.foto_scheda || p.foto ? `<img src="${esc(img(p.foto_scheda || p.foto))}" alt="${esc(p.nome)}">` : '<div class="s-nofoto"><img src="images/logo.png" alt=""></div>'}
-          ${giocatore && p.numero ? `<span class="s-num">${esc(p.numero)}</span>` : ''}${giocatore && p.capitano ? '<span class="capt big" title="Capitano">C</span>' : ''}</div>
+          ${giocatore && p.numero ? `<span class="s-num">${esc(p.numero)}</span>` : ''}${giocatore && p.capitano ? '<span class="capt big" title="Capitano">C</span>' : giocatore && p.vicecapitano ? '<span class="capt big vc" title="Vice capitano">VC</span>' : ''}</div>
         <div class="s-dati reveal">
           <h2>Dati anagrafici</h2>
           <dl>${dati.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -810,7 +810,8 @@
         }
         $('#md-modulo').textContent = m.modulo ? `Modulo ${m.modulo}` : '';
         if (!tit.some((p) => p.capitano)) {
-          const cap = tit.find((p) => find(p.nome)?.capitano);
+          // in campo la fascia va al capitano; se non gioca, al vice
+          const cap = tit.find((p) => find(p.nome)?.capitano) || tit.find((p) => find(p.nome)?.vicecapitano);
           if (cap) cap.capitano = true;
         }
         const linee = [[tit[0]]];
