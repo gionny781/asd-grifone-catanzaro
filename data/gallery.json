@@ -14,12 +14,20 @@
       },
       {
         "immagine": "images/uploads/WhatsApp Image 2023-02-18 at 14.51.17.jpeg"
-      },
+      }
+    ],
+    "home": true
+  },
+  {
+    "titolo": "Foto della Stagione 2026 - 2027",
+    "album": " Stagione 2026 - 2027",
+    "data": "2026-12-12",
+    "foto_didascalia": [
       {
         "immagine": "images/uploads/36ccfe70-92dc-4925-9c32-00f8a3e306cc.jpeg",
         "didascalia": "Presilana - A.S.D. Grifone Catanzaro 12/12/2026"
       }
     ],
-    "home": true
+    "home": false
   }
 ]
