@@ -12,7 +12,6 @@ SOCIAL = [
     ("Facebook", "https://www.facebook.com/profile.php?id=100087152842746"),
     ("Instagram", "https://instagram.com/asdgrifonecz"),
     ("TikTok", "https://www.tiktok.com/@a.s.d.grifone.cat"),
-    ("Telegram", "https://t.me/asdgrifonecatanzaro"),
     ("YouTube", "https://www.youtube.com/@asdgrifonecatanzaro6020"),
 ]
 MENU = [
@@ -378,7 +377,7 @@ PAGES["privacy.html"] = ("Privacy e cookie", "Informativa privacy e cookie del s
 <p>Per contare le visite usiamo anche <b>GoatCounter</b>, un servizio di statistiche che non usa cookie, non salva l'indirizzo IP e non crea profili: registra solo in forma anonima e aggregata la pagina visitata, il sito di provenienza, il tipo di dispositivo e la nazione. Non permettendo di identificare i visitatori, è attivo per tutti e non richiede il consenso.</p>
 
 <h2>Contenuti di altri siti</h2>
-<p>Alcune pagine mostrano contenuti di terze parti: risultati e classifiche di <b>Tuttocampo</b>, mappe di <b>Google Maps</b> e collegamenti a <b>YouTube</b>, <b>Facebook</b>, <b>Instagram</b>, <b>TikTok</b> e <b>Telegram</b>. Questi servizi possono usare propri cookie secondo le loro informative, che ti invitiamo a consultare.</p>
+<p>Alcune pagine mostrano contenuti di terze parti: risultati e classifiche di <b>Tuttocampo</b>, mappe di <b>Google Maps</b> e collegamenti a <b>WhatsApp</b>, <b>YouTube</b>, <b>Facebook</b>, <b>Instagram</b> e <b>TikTok</b>. Questi servizi possono usare propri cookie secondo le loro informative, che ti invitiamo a consultare.</p>
 
 <h2>I tuoi diritti</h2>
 <p>Puoi chiederci accesso, rettifica, cancellazione o limitazione dei tuoi dati e opporti al trattamento (artt. 15-22 GDPR) scrivendo all'email indicata sopra. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
