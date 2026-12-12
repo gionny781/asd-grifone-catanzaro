@@ -1,4 +1,4 @@
-name: Copertine dei video TikTok
+name: Video (copertine TikTok e compressione dei video caricati)
 
 on:
   push:
@@ -15,15 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - run: python3 tools/video_meta.py
       - name: Salva
         id: commit
         run: |
           git config user.name "grifone-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/.video.json images/video 2>/dev/null || true
+          git add -A data/video.json data/.video.json images/video images/uploads 2>/dev/null || true
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -m "Copertine video TikTok"
+          git commit -m "Video sistemati per il sito"
           git pull --rebase origin main
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

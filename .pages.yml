@@ -440,7 +440,7 @@ content:
     label: Secondi tra una foto e l'altra (0 = non scorre da solo)
     type: string
 - name: video
-  label: Video (YouTube e TikTok)
+  label: Video (social o caricati dal telefono)
   type: file
   path: data/video.json
   format: json
@@ -451,9 +451,14 @@ content:
     type: string
     required: true
   - name: youtube
-    label: 'Link del video (YouTube o TikTok: va bene anche il link "Condividi → Copia link")'
+    label: Link del video su YouTube, TikTok, Instagram o Facebook (Condividi → Copia link)
     type: string
-    required: true
+  - name: file
+    label: …oppure carica il video dal telefono (meglio brevi, fino a ~1 minuto)
+    type: file
+  - name: copertina
+    label: 'Copertina (facoltativa: per Instagram/Facebook o se vuoi sceglierla tu)'
+    type: image
   - name: album
     label: Album / stagione (es. Stagione 2022 - 2023)
     type: string

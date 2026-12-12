@@ -430,6 +430,15 @@
   const videoList = $('#video-list');
   const ytId = (u) => { const m = String(u || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
   const isTT = (u) => /tiktok\.com/i.test(String(u || ''));
+  const fonte = (x) => {
+    const u = String(x.youtube || '');
+    if (String(x.file || '').trim()) return 'file';
+    if (ytId(u)) return 'yt';
+    if (isTT(u)) return 'tt';
+    if (/instagram\.com/i.test(u)) return 'ig';
+    if (/facebook\.com|fb\.watch/i.test(u)) return 'fb';
+    return '';
+  };
   let vmeta = {};
   const SENZA = 'Altre foto';
   if (galList || videoList) {
@@ -455,19 +464,32 @@
       const vh = $('#video-h');
       if (vh) vh.hidden = album !== null && !l.length;
       videoList.hidden = album !== null && !l.length;
-      videoList.innerHTML = l.length ? l.map((x) => {
-        const tt = isTT(x.youtube);
-        const mt = tt ? vmeta[String(x.youtube).trim()] || {} : {};
-        const href = tt ? (mt.url || x.youtube) : `https://www.youtube.com/watch?v=${ytId(x.youtube)}`;
-        const cop = tt ? (mt.copertina ? img(mt.copertina) : '') : `https://img.youtube.com/vi/${ytId(x.youtube)}/hqdefault.jpg`;
+      videoList.innerHTML = l.length ? l.map((x, k) => {
+        const u = String(x.youtube || '').trim();
+        const f = String(x.file || '').trim().replace(/^\//, '');
+        const tipo = fonte(x);
+        const mt = vmeta[f] || vmeta[u] || {};
+        const href = tipo === 'yt' ? `https://www.youtube.com/watch?v=${ytId(u)}` : tipo === 'tt' ? (mt.url || u) : tipo === 'file' ? img(f) : u;
+        const cop = x.copertina ? img(x.copertina) : mt.copertina ? img(mt.copertina) : tipo === 'yt' ? `https://img.youtube.com/vi/${ytId(u)}/hqdefault.jpg` : '';
+        const etichetta = { tt: 'TikTok', ig: 'Instagram', fb: 'Facebook', file: '' }[tipo] || '';
         return `
-        <a class="vc reveal stagger${tt ? ' tt' : ''}" href="${esc(href)}" target="_blank" rel="noopener">
+        <a class="vc reveal stagger v-${tipo}" href="${esc(href)}" ${tipo === 'file' ? `data-v="${k}"` : 'target="_blank" rel="noopener"'}>
           ${cop ? `<img src="${esc(cop)}" alt="" loading="lazy">` : '<span class="tt-ph"><img src="images/logo.png" alt=""></span>'}
-          ${tt ? '<span class="src-tt">TikTok</span>' : ''}
+          ${etichetta ? `<span class="src-tag">${etichetta}</span>` : ''}
           <span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0B1F14"/></svg></span>
           <span class="vt">${esc(x.titolo)}</span>
         </a>`;
       }).join('') : '<div class="empty" style="grid-column:1/-1">I video arriveranno presto.</div>';
+      videoList.onclick = (e) => {
+        const a = e.target.closest('[data-v]');
+        if (!a) return;
+        e.preventDefault();
+        const x = l[+a.dataset.v];
+        const f = String(x.file || '').replace(/^\//, '');
+        const mt = vmeta[f] || {};
+        const poster = x.copertina ? img(x.copertina) : mt.copertina ? img(mt.copertina) : '';
+        open(`<figure class="vplayer"><video src="${esc(img(f))}" ${poster ? `poster="${esc(poster)}"` : ''} controls autoplay playsinline></video><figcaption>${esc(x.titolo)}</figcaption></figure>`, true);
+      };
       watch(videoList);
     };
     const setAlbum = (a) => {
@@ -485,7 +507,7 @@
     Promise.all([galList ? load('gallery') : null, videoList ? load('video') : null, videoList ? load('.video') : null]).then(([g, v, vm]) => {
       vmeta = vm && typeof vm === 'object' ? vm : {};
       gals = normGal(g);
-      videos = arr(v).filter((x) => x && (ytId(x.youtube) || isTT(x.youtube))).sort(byDate);
+      videos = arr(v).filter((x) => x && fonte(x)).sort(byDate);
       // album dal più recente; "Altre foto" in fondo
       const latest = {};
       [...gals, ...videos].forEach((x) => {
