@@ -645,12 +645,14 @@
     return noi > 0 ? ['Vittoria', 'w'] : noi < 0 ? ['Sconfitta', 'l'] : ['Pareggio', 'd'];
   };
   const ultimaHtml = (u, squadre) => {
-    const es = esitoNoi(u);
+    const finita = /terminat|finit/i.test(u.stato || '');
+    const live = !finita && /corso|'|intervallo/i.test(u.stato || '');
+    const es = finita ? esitoNoi(u) : null;
     const lista = (l) => (arr(l).length ? `<ul>${l.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : '<ul><li class="nessuno">—</li></ul>');
     return `<div class="nm-card res">
         <div class="nm-teams">
           <div class="nm-t">${crest(u.casa.nome, squadre)}<span class="nm-n">${esc(u.casa.nome)}</span></div>
-          <div class="nm-mid"><span class="nm-score">${esc(u.gol_casa || '-')}<i>–</i>${esc(u.gol_ospite || '-')}</span>${es ? `<span class="nm-esito ${es[1]}">${es[0]}</span>` : `<span class="nm-when">${esc(u.stato || '')}</span>`}</div>
+          <div class="nm-mid"><span class="nm-score">${esc(u.gol_casa || '-')}<i>–</i>${esc(u.gol_ospite || '-')}</span>${es ? `<span class="nm-esito ${es[1]}">${es[0]}</span>` : live ? `<span class="nm-live">● LIVE ${esc((u.stato.match(/\d+'/) || [''])[0])}</span>` : `<span class="nm-when">${esc(u.stato || '')}</span>`}</div>
           <div class="nm-t">${crest(u.ospite.nome, squadre)}<span class="nm-n">${esc(u.ospite.nome)}</span></div>
         </div>
         ${(arr(u.marcatori_casa).length || arr(u.marcatori_ospite).length) ? `<div class="nm-gol">${lista(u.marcatori_casa)}<span class="ball" aria-label="Marcatori">⚽</span>${lista(u.marcatori_ospite)}</div>` : ''}

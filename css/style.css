@@ -582,3 +582,6 @@ html.chk body{visibility:hidden}
 .wa-t span{font-size:14px;color:var(--grigio)}
 .wa-btn{flex:none;background:#25D366;color:#fff;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:17px;padding:10px 20px}
 @media (max-width:560px){.wa-box{flex-wrap:wrap;gap:12px}.wa-btn{width:100%;text-align:center}.wa-ic{width:48px;height:48px}}
+
+.nm-live{font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 10px;background:#C8372D;color:#fff;animation:lampeggia 1.6s ease-in-out infinite}
+@keyframes lampeggia{50%{opacity:.55}}
