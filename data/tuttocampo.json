@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Sab. 12 dicembre 14:30",
   "data": "2026-12-12T14:30",
-  "stato": "Partita in corso (18')",
+  "stato": "Partita in corso (76')",
   "casa": {
    "nome": "Presilana",
    "id": "1253254",
@@ -37,10 +37,15 @@
    "logo": "images/tc/1174994.png",
    "noi": true
   },
-  "gol_casa": "1",
+  "gol_casa": "3",
   "gol_ospite": "0",
-  "marcatori_casa": [],
-  "marcatori_ospite": []
+  "marcatori_casa": [
+   "G. Centola",
+   "A. Frustaci"
+  ],
+  "marcatori_ospite": [
+   ""
+  ]
  },
  "classifica": [
   {
@@ -61,6 +66,22 @@
   },
   {
    "pos": 2,
+   "nome": "Presilana",
+   "id": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "pt": 10,
+   "g": 5,
+   "v": 3,
+   "n": 1,
+   "p": 1,
+   "f": 11,
+   "s": 3,
+   "dr": 8,
+   "zona": "playoff"
+  },
+  {
+   "pos": 3,
    "nome": "San Pietro Apostolo 1963",
    "id": "1212596",
    "logo": "images/tc/1212596.png",
@@ -73,22 +94,6 @@
    "f": 10,
    "s": 3,
    "dr": 7,
-   "zona": "playoff"
-  },
-  {
-   "pos": 3,
-   "nome": "Presilana",
-   "id": "1253254",
-   "logo": "images/tc/1253254.png",
-   "noi": false,
-   "pt": 10,
-   "g": 5,
-   "v": 3,
-   "n": 1,
-   "p": 1,
-   "f": 9,
-   "s": 3,
-   "dr": 6,
    "zona": "playoff"
   },
   {
@@ -109,25 +114,25 @@
   },
   {
    "pos": 5,
-   "nome": "Carlopoli",
-   "id": "1323563",
-   "logo": "images/tc/1323563.png",
+   "nome": "Cerva Calcio 1982",
+   "id": "1295409",
+   "logo": "images/tc/1295409.png",
    "noi": false,
-   "pt": 5,
-   "g": 4,
-   "v": 1,
+   "pt": 8,
+   "g": 5,
+   "v": 2,
    "n": 2,
    "p": 1,
-   "f": 6,
-   "s": 6,
-   "dr": 0,
+   "f": 8,
+   "s": 7,
+   "dr": 1,
    "zona": ""
   },
   {
    "pos": 6,
-   "nome": "Cerva Calcio 1982",
-   "id": "1295409",
-   "logo": "images/tc/1295409.png",
+   "nome": "Carlopoli",
+   "id": "1323563",
+   "logo": "images/tc/1323563.png",
    "noi": false,
    "pt": 5,
    "g": 4,
@@ -151,8 +156,8 @@
    "n": 1,
    "p": 3,
    "f": 9,
-   "s": 10,
-   "dr": -1,
+   "s": 12,
+   "dr": -3,
    "zona": ""
   },
   {
@@ -194,13 +199,13 @@
    "logo": "images/tc/1334956.png",
    "noi": false,
    "pt": 0,
-   "g": 4,
+   "g": 5,
    "v": 0,
    "n": 0,
-   "p": 4,
-   "f": 3,
-   "s": 18,
-   "dr": -15,
+   "p": 5,
+   "f": 4,
+   "s": 20,
+   "dr": -16,
    "zona": ""
   }
  ],
@@ -242,6 +247,15 @@
    "rigori": 0
   },
   {
+   "nome": "Frustaci Alessio",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 3,
+   "rigori": 0
+  },
+  {
    "nome": "Morelli Benedetto",
    "squadra": "Carlopoli",
    "id_squadra": "1323563",
@@ -265,6 +279,15 @@
    "id_squadra": "1174994",
    "logo": "images/tc/1174994.png",
    "noi": true,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
+   "nome": "Centola Giuseppe",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
    "gol": 2,
    "rigori": 0
   },
@@ -332,15 +355,6 @@
    "rigori": 1
   },
   {
-   "nome": "Frustaci Alessio",
-   "squadra": "Presilana",
-   "id_squadra": "1253254",
-   "logo": "images/tc/1253254.png",
-   "noi": false,
-   "gol": 2,
-   "rigori": 0
-  },
-  {
    "nome": "Lanata Loredano",
    "squadra": "Botricello Sportiva",
    "id_squadra": "1295410",
@@ -378,15 +392,6 @@
   },
   {
    "nome": "Amelio Luigiandrea",
-   "squadra": "Presilana",
-   "id_squadra": "1253254",
-   "logo": "images/tc/1253254.png",
-   "noi": false,
-   "gol": 1,
-   "rigori": 0
-  },
-  {
-   "nome": "Centola Giuseppe",
    "squadra": "Presilana",
    "id_squadra": "1253254",
    "logo": "images/tc/1253254.png",
@@ -995,7 +1000,7 @@
      "giorno": "Sab. 12 dicembre",
      "data": "2026-12-12T14:30",
      "ora": "14:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita in corso (78')",
      "casa": {
       "nome": "ALMDC New Team",
       "id": "1334956",
@@ -1008,14 +1013,14 @@
       "logo": "images/tc/1295409.png",
       "noi": false
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "1",
+     "gol_ospite": "2"
     },
     {
      "giorno": "Sab. 12 dicembre",
      "data": "2026-12-12T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (20')",
+     "stato": "Partita in corso (78')",
      "casa": {
       "nome": "Presilana",
       "id": "1253254",
@@ -1028,7 +1033,7 @@
       "logo": "images/tc/1174994.png",
       "noi": true
      },
-     "gol_casa": "1",
+     "gol_casa": "3",
      "gol_ospite": "0"
     },
     {
@@ -1514,5 +1519,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-12T13:51:54Z"
+ "aggiornato": "2026-12-12T15:07:03Z"
 }
