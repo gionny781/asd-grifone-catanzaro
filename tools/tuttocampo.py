@@ -27,10 +27,16 @@ def scarica(percorso):
         f = Path(LOCALE) / (percorso.split("/")[2] + ".html")
         return f.read_text() if f.exists() else ""
     req = urllib.request.Request(BASE + percorso, headers={"User-Agent": UA, "Referer": "https://www.asdgrifonecz.it/"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        testo = r.read().decode("utf-8", "replace")
-    time.sleep(1)  # con calma, per non pesare su Tuttocampo
-    return testo
+    for tentativo in range(4):  # nel weekend Tuttocampo è spesso lento: riprovo con calma
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                testo = r.read().decode("utf-8", "replace")
+            time.sleep(1)  # con calma, per non pesare su Tuttocampo
+            return testo
+        except Exception as e:
+            print(f"{percorso}: tentativo {tentativo + 1} fallito ({e})", file=sys.stderr)
+            time.sleep(5 * (tentativo + 1))
+    return ""  # pagina non letta: il resto dei dati resta quello precedente
 
 
 def pulito(t):
