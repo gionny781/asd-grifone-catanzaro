@@ -97,7 +97,7 @@ def partita(html):
         return None
     quando = pulito(det.select_one(".match-info .date").get_text()) if det.select_one(".match-info .date") else ""
     gol = lambda c: pulito(det.select_one(f".match-goal .{c}").get_text()) if det.select_one(f".match-goal .{c}") else ""
-    marc = lambda c: [pulito(li.get_text()) for li in det.select(f".match-scorers ul.{c} li")]
+    marc = lambda c: [t for t in (pulito(li.get_text()) for li in det.select(f".match-scorers ul.{c} li")) if t]
     return {
         "quando": quando,
         "data": data_iso(quando),
