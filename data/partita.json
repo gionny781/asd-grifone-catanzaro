@@ -1,8 +1,8 @@
 {
   "distinta": [
-    "images/uploads/4cc4f34e-a550-4e29-a71d-18ebceb90469.jpeg"
+    "images/uploads/65307c36-46c2-4bba-85d7-ebc999517f61.jpeg"
   ],
-  "tipo_distinta": "Automatico",
+  "tipo_distinta": "Formazione",
   "auto_pubblica": true,
   "esito_lettura": "✔ Letta il 11/12 alle 21:16 – convocati: 18 giocatori",
   "avversario": "Presilana",
@@ -12,8 +12,6 @@
   "campo": "Stadio Comunale, Albi (CZ)",
   "casa": false,
   "pubblica_convocati": true,
-  "pubblica_formazione": true,
-  "modulo": "4-4-2",
   "convocati": [
     "Gianmarco Aiello",
     "Matteo Brescia",
@@ -34,5 +32,7 @@
     "Komolmoudou Tanapo",
     "Lassana Traorè"
   ],
+  "pubblica_formazione": true,
+  "modulo": "4-4-2",
   "panchina": []
 }
