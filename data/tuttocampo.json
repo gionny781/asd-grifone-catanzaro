@@ -138,8 +138,8 @@
    "v": 2,
    "n": 1,
    "p": 2,
-   "f": 7,
-   "s": 9,
+   "f": 8,
+   "s": 10,
    "dr": -2,
    "zona": ""
   },
@@ -154,8 +154,8 @@
    "v": 1,
    "n": 2,
    "p": 2,
-   "f": 6,
-   "s": 7,
+   "f": 7,
+   "s": 8,
    "dr": -1,
    "zona": ""
   },
@@ -610,6 +610,15 @@
    "squadra": "Botricello Sportiva",
    "id_squadra": "1295410",
    "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Gravino Matteo",
+   "squadra": "Carlopoli",
+   "id_squadra": "1323563",
+   "logo": "images/tc/1323563.png",
    "noi": false,
    "gol": 1,
    "rigori": 0
@@ -1140,7 +1149,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (68')",
+     "stato": "Partita in corso (78')",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1153,14 +1162,14 @@
       "logo": "images/tc/1295408.png",
       "noi": false
      },
-     "gol_casa": "0",
-     "gol_ospite": "1"
+     "gol_casa": "1",
+     "gol_ospite": "2"
     },
     {
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (68')",
+     "stato": "Partita in corso (78')",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1599,5 +1608,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T14:57:33Z"
+ "aggiornato": "2026-12-13T15:07:44Z"
 }
