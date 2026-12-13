@@ -74,9 +74,9 @@
    "v": 3,
    "n": 2,
    "p": 0,
-   "f": 12,
+   "f": 14,
    "s": 4,
-   "dr": 8,
+   "dr": 10,
    "zona": "playoff"
   },
   {
@@ -187,8 +187,8 @@
    "n": 1,
    "p": 4,
    "f": 3,
-   "s": 15,
-   "dr": -12,
+   "s": 17,
+   "dr": -14,
    "zona": ""
   },
   {
@@ -589,6 +589,24 @@
   },
   {
    "nome": "Gidari Saverio",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Tomaselli Emanuele",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Ferrarelli Francesco",
    "squadra": "Botricello Sportiva",
    "id_squadra": "1295410",
    "logo": "images/tc/1295410.png",
@@ -1122,7 +1140,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (58')",
+     "stato": "Partita in corso (68')",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1142,7 +1160,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (58')",
+     "stato": "Partita in corso (68')",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1156,7 +1174,7 @@
       "noi": false
      },
      "gol_casa": "1",
-     "gol_ospite": "6"
+     "gol_ospite": "8"
     }
    ]
   },
@@ -1581,5 +1599,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T14:47:22Z"
+ "aggiornato": "2026-12-13T14:57:33Z"
 }
