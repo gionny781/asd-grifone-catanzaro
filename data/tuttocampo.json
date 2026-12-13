@@ -74,8 +74,8 @@
    "v": 3,
    "n": 2,
    "p": 0,
-   "f": 11,
-   "s": 3,
+   "f": 12,
+   "s": 4,
    "dr": 8,
    "zona": "playoff"
   },
@@ -186,8 +186,8 @@
    "v": 0,
    "n": 1,
    "p": 4,
-   "f": 2,
-   "s": 14,
+   "f": 3,
+   "s": 15,
    "dr": -12,
    "zona": ""
   },
@@ -224,7 +224,7 @@
    "id_squadra": "1295410",
    "logo": "images/tc/1295410.png",
    "noi": false,
-   "gol": 7,
+   "gol": 8,
    "rigori": 3
   },
   {
@@ -271,6 +271,15 @@
    "noi": false,
    "gol": 3,
    "rigori": 0
+  },
+  {
+   "nome": "Romagnino Manuel",
+   "squadra": "Città Di Gimigliano",
+   "id_squadra": "1239335",
+   "logo": "images/tc/1239335.png",
+   "noi": false,
+   "gol": 3,
+   "rigori": 1
   },
   {
    "nome": "Morelli Benedetto",
@@ -343,15 +352,6 @@
    "noi": false,
    "gol": 2,
    "rigori": 2
-  },
-  {
-   "nome": "Romagnino Manuel",
-   "squadra": "Città Di Gimigliano",
-   "id_squadra": "1239335",
-   "logo": "images/tc/1239335.png",
-   "noi": false,
-   "gol": 2,
-   "rigori": 1
   },
   {
    "nome": "Lanata Loredano",
@@ -1122,7 +1122,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (48')",
+     "stato": "Partita in corso (58')",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1142,7 +1142,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (48')",
+     "stato": "Partita in corso (58')",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1155,8 +1155,8 @@
       "logo": "images/tc/1295410.png",
       "noi": false
      },
-     "gol_casa": "0",
-     "gol_ospite": "5"
+     "gol_casa": "1",
+     "gol_ospite": "6"
     }
    ]
   },
@@ -1581,5 +1581,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T14:37:11Z"
+ "aggiornato": "2026-12-13T14:47:22Z"
 }
