@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Sab. 12 dicembre 14:30",
   "data": "2026-12-12T14:30",
-  "stato": "Partita in corso (76')",
+  "stato": "Partita terminata",
   "casa": {
    "nome": "Presilana",
    "id": "1253254",
@@ -1020,7 +1020,7 @@
      "giorno": "Sab. 12 dicembre",
      "data": "2026-12-12T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (78')",
+     "stato": "Partita terminata",
      "casa": {
       "nome": "Presilana",
       "id": "1253254",
