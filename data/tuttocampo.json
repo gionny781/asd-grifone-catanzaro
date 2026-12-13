@@ -129,25 +129,25 @@
   },
   {
    "pos": 6,
-   "nome": "Carlopoli",
-   "id": "1323563",
-   "logo": "images/tc/1323563.png",
+   "nome": "Centro Storico Catanzaro",
+   "id": "1295408",
+   "logo": "images/tc/1295408.png",
    "noi": false,
-   "pt": 6,
+   "pt": 7,
    "g": 5,
-   "v": 1,
-   "n": 3,
-   "p": 1,
-   "f": 6,
-   "s": 6,
-   "dr": 0,
+   "v": 2,
+   "n": 1,
+   "p": 2,
+   "f": 7,
+   "s": 9,
+   "dr": -2,
    "zona": ""
   },
   {
    "pos": 7,
-   "nome": "Centro Storico Catanzaro",
-   "id": "1295408",
-   "logo": "images/tc/1295408.png",
+   "nome": "Carlopoli",
+   "id": "1323563",
+   "logo": "images/tc/1323563.png",
    "noi": false,
    "pt": 5,
    "g": 5,
@@ -155,8 +155,8 @@
    "n": 2,
    "p": 2,
    "f": 6,
-   "s": 9,
-   "dr": -3,
+   "s": 7,
+   "dr": -1,
    "zona": ""
   },
   {
@@ -571,6 +571,15 @@
   },
   {
    "nome": "Scumaci Massimo",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Gemelli Vincenzo",
    "squadra": "Botricello Sportiva",
    "id_squadra": "1295410",
    "logo": "images/tc/1295410.png",
@@ -1104,7 +1113,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (45+')",
+     "stato": "Partita in corso (Int.)",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1118,13 +1127,13 @@
       "noi": false
      },
      "gol_casa": "0",
-     "gol_ospite": "0"
+     "gol_ospite": "1"
     },
     {
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (45+')",
+     "stato": "Partita in corso (Int.)",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1563,5 +1572,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T14:16:49Z"
+ "aggiornato": "2026-12-13T14:27:00Z"
 }
