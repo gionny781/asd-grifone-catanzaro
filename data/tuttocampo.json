@@ -74,9 +74,9 @@
    "v": 3,
    "n": 2,
    "p": 0,
-   "f": 8,
+   "f": 10,
    "s": 3,
-   "dr": 5,
+   "dr": 7,
    "zona": "playoff"
   },
   {
@@ -187,8 +187,8 @@
    "n": 1,
    "p": 4,
    "f": 2,
-   "s": 11,
-   "dr": -9,
+   "s": 13,
+   "dr": -11,
    "zona": ""
   },
   {
@@ -224,7 +224,7 @@
    "id_squadra": "1295410",
    "logo": "images/tc/1295410.png",
    "noi": false,
-   "gol": 6,
+   "gol": 7,
    "rigori": 3
   },
   {
@@ -568,6 +568,15 @@
    "noi": false,
    "gol": 1,
    "rigori": 1
+  },
+  {
+   "nome": "Scumaci Massimo",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
   },
   {
    "nome": "Voci Alessandro",
@@ -1095,7 +1104,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (36')",
+     "stato": "Partita in corso (45+')",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1115,7 +1124,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (36')",
+     "stato": "Partita in corso (45+')",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1129,7 +1138,7 @@
       "noi": false
      },
      "gol_casa": "0",
-     "gol_ospite": "2"
+     "gol_ospite": "4"
     }
    ]
   },
@@ -1554,5 +1563,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T14:06:38Z"
+ "aggiornato": "2026-12-13T14:16:49Z"
 }
