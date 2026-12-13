@@ -41,31 +41,46 @@
   "gol_ospite": "0",
   "marcatori_casa": [
    "G. Centola",
-   "A. Frustaci"
+   "A. Frustaci",
+   "T. Sciamanna"
   ],
-  "marcatori_ospite": [
-   ""
-  ]
+  "marcatori_ospite": []
  },
  "classifica": [
   {
    "pos": 1,
+   "nome": "San Pietro Apostolo 1963",
+   "id": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "pt": 13,
+   "g": 5,
+   "v": 4,
+   "n": 1,
+   "p": 0,
+   "f": 12,
+   "s": 4,
+   "dr": 8,
+   "zona": "promotion"
+  },
+  {
+   "pos": 2,
    "nome": "Catanzaro Social Club",
    "id": "1295407",
    "logo": "images/tc/1295407.png",
    "noi": false,
    "pt": 10,
-   "g": 4,
+   "g": 5,
    "v": 3,
    "n": 1,
-   "p": 0,
-   "f": 15,
-   "s": 5,
-   "dr": 10,
-   "zona": "promotion"
+   "p": 1,
+   "f": 16,
+   "s": 7,
+   "dr": 9,
+   "zona": "playoff"
   },
   {
-   "pos": 2,
+   "pos": 3,
    "nome": "Presilana",
    "id": "1253254",
    "logo": "images/tc/1253254.png",
@@ -78,22 +93,6 @@
    "f": 11,
    "s": 3,
    "dr": 8,
-   "zona": "playoff"
-  },
-  {
-   "pos": 3,
-   "nome": "San Pietro Apostolo 1963",
-   "id": "1212596",
-   "logo": "images/tc/1212596.png",
-   "noi": false,
-   "pt": 10,
-   "g": 4,
-   "v": 3,
-   "n": 1,
-   "p": 0,
-   "f": 10,
-   "s": 3,
-   "dr": 7,
    "zona": "playoff"
   },
   {
@@ -216,7 +215,7 @@
    "id_squadra": "1212596",
    "logo": "images/tc/1212596.png",
    "noi": false,
-   "gol": 7,
+   "gol": 8,
    "rigori": 0
   },
   {
@@ -244,6 +243,15 @@
    "logo": "images/tc/1295407.png",
    "noi": false,
    "gol": 4,
+   "rigori": 0
+  },
+  {
+   "nome": "Schipani Michele",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "gol": 3,
    "rigori": 0
   },
   {
@@ -296,15 +304,6 @@
    "squadra": "Centro Storico Catanzaro",
    "id_squadra": "1295408",
    "logo": "images/tc/1295408.png",
-   "noi": false,
-   "gol": 2,
-   "rigori": 0
-  },
-  {
-   "nome": "Schipani Michele",
-   "squadra": "Cerva Calcio 1982",
-   "id_squadra": "1295409",
-   "logo": "images/tc/1295409.png",
    "noi": false,
    "gol": 2,
    "rigori": 0
@@ -569,6 +568,42 @@
    "noi": false,
    "gol": 1,
    "rigori": 1
+  },
+  {
+   "nome": "Voci Alessandro",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Esposito Mattia",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Sciamanna Tommaso",
+   "squadra": "Presilana",
+   "id_squadra": "1253254",
+   "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Alassane Falahan",
+   "squadra": "San Pietro Apostolo 1963",
+   "id_squadra": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
   }
  ],
  "giornata_corrente": 5,
@@ -1000,7 +1035,7 @@
      "giorno": "Sab. 12 dicembre",
      "data": "2026-12-12T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (78')",
+     "stato": "Partita terminata",
      "casa": {
       "nome": "ALMDC New Team",
       "id": "1334956",
@@ -1040,7 +1075,7 @@
      "giorno": "Sab. 12 dicembre",
      "data": "2026-12-12T17:30",
      "ora": "17:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita terminata",
      "casa": {
       "nome": "Catanzaro Social Club",
       "id": "1295407",
@@ -1053,8 +1088,8 @@
       "logo": "images/tc/1212596.png",
       "noi": false
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "1",
+     "gol_ospite": "2"
     },
     {
      "giorno": "Dom. 13 dicembre",
@@ -1519,5 +1554,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-12T15:07:03Z"
+ "aggiornato": "2026-12-13T07:54:42Z"
 }
