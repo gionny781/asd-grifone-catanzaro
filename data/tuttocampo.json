@@ -65,6 +65,22 @@
   },
   {
    "pos": 2,
+   "nome": "Botricello Sportiva",
+   "id": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "pt": 11,
+   "g": 5,
+   "v": 3,
+   "n": 2,
+   "p": 0,
+   "f": 7,
+   "s": 3,
+   "dr": 4,
+   "zona": "playoff"
+  },
+  {
+   "pos": 3,
    "nome": "Catanzaro Social Club",
    "id": "1295407",
    "logo": "images/tc/1295407.png",
@@ -80,7 +96,7 @@
    "zona": "playoff"
   },
   {
-   "pos": 3,
+   "pos": 4,
    "nome": "Presilana",
    "id": "1253254",
    "logo": "images/tc/1253254.png",
@@ -93,22 +109,6 @@
    "f": 11,
    "s": 3,
    "dr": 8,
-   "zona": "playoff"
-  },
-  {
-   "pos": 4,
-   "nome": "Botricello Sportiva",
-   "id": "1295410",
-   "logo": "images/tc/1295410.png",
-   "noi": false,
-   "pt": 8,
-   "g": 4,
-   "v": 2,
-   "n": 2,
-   "p": 0,
-   "f": 6,
-   "s": 3,
-   "dr": 3,
    "zona": "playoff"
   },
   {
@@ -182,13 +182,13 @@
    "logo": "images/tc/1239335.png",
    "noi": false,
    "pt": 1,
-   "g": 4,
+   "g": 5,
    "v": 0,
    "n": 1,
-   "p": 3,
+   "p": 4,
    "f": 2,
-   "s": 9,
-   "dr": -7,
+   "s": 10,
+   "dr": -8,
    "zona": ""
   },
   {
@@ -1115,7 +1115,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita in corso (16')",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1128,8 +1128,8 @@
       "logo": "images/tc/1295410.png",
       "noi": false
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "0",
+     "gol_ospite": "1"
     }
    ]
   },
@@ -1554,5 +1554,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T07:54:42Z"
+ "aggiornato": "2026-12-13T13:46:16Z"
 }
