@@ -129,34 +129,34 @@
   },
   {
    "pos": 6,
-   "nome": "Centro Storico Catanzaro",
-   "id": "1295408",
-   "logo": "images/tc/1295408.png",
+   "nome": "Carlopoli",
+   "id": "1323563",
+   "logo": "images/tc/1323563.png",
    "noi": false,
-   "pt": 7,
+   "pt": 6,
    "g": 5,
-   "v": 2,
-   "n": 1,
-   "p": 2,
+   "v": 1,
+   "n": 3,
+   "p": 1,
    "f": 8,
-   "s": 10,
-   "dr": -2,
+   "s": 8,
+   "dr": 0,
    "zona": ""
   },
   {
    "pos": 7,
-   "nome": "Carlopoli",
-   "id": "1323563",
-   "logo": "images/tc/1323563.png",
+   "nome": "Centro Storico Catanzaro",
+   "id": "1295408",
+   "logo": "images/tc/1295408.png",
    "noi": false,
    "pt": 5,
    "g": 5,
    "v": 1,
    "n": 2,
    "p": 2,
-   "f": 7,
-   "s": 8,
-   "dr": -1,
+   "f": 8,
+   "s": 11,
+   "dr": -3,
    "zona": ""
   },
   {
@@ -1149,7 +1149,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (90+')",
+     "stato": "Partita terminata",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1162,7 +1162,7 @@
       "logo": "images/tc/1295408.png",
       "noi": false
      },
-     "gol_casa": "1",
+     "gol_casa": "2",
      "gol_ospite": "2"
     },
     {
@@ -1608,5 +1608,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T15:28:06Z"
+ "aggiornato": "2026-12-13T15:38:17Z"
 }
