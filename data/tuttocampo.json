@@ -658,6 +658,15 @@
    "noi": false,
    "gol": 1,
    "rigori": 0
+  },
+  {
+   "nome": "Cittadino Santino",
+   "squadra": "Carlopoli",
+   "id_squadra": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
   }
  ],
  "giornata_corrente": 5,
@@ -1608,5 +1617,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T15:38:17Z"
+ "aggiornato": "2026-12-13T15:48:28Z"
 }
