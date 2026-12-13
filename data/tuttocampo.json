@@ -1149,7 +1149,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (78')",
+     "stato": "Partita in corso (88')",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1169,7 +1169,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (78')",
+     "stato": "Partita terminata",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1608,5 +1608,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T15:07:44Z"
+ "aggiornato": "2026-12-13T15:17:55Z"
 }
