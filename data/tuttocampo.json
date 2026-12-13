@@ -74,9 +74,9 @@
    "v": 3,
    "n": 2,
    "p": 0,
-   "f": 10,
+   "f": 11,
    "s": 3,
-   "dr": 7,
+   "dr": 8,
    "zona": "playoff"
   },
   {
@@ -187,8 +187,8 @@
    "n": 1,
    "p": 4,
    "f": 2,
-   "s": 13,
-   "dr": -11,
+   "s": 14,
+   "dr": -12,
    "zona": ""
   },
   {
@@ -246,6 +246,15 @@
    "rigori": 0
   },
   {
+   "nome": "Carbone Mattia",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 3,
+   "rigori": 0
+  },
+  {
    "nome": "Schipani Michele",
    "squadra": "Cerva Calcio 1982",
    "id_squadra": "1295409",
@@ -295,15 +304,6 @@
    "squadra": "Presilana",
    "id_squadra": "1253254",
    "logo": "images/tc/1253254.png",
-   "noi": false,
-   "gol": 2,
-   "rigori": 0
-  },
-  {
-   "nome": "Carbone Mattia",
-   "squadra": "Centro Storico Catanzaro",
-   "id_squadra": "1295408",
-   "logo": "images/tc/1295408.png",
    "noi": false,
    "gol": 2,
    "rigori": 0
@@ -580,6 +580,15 @@
   },
   {
    "nome": "Gemelli Vincenzo",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Gidari Saverio",
    "squadra": "Botricello Sportiva",
    "id_squadra": "1295410",
    "logo": "images/tc/1295410.png",
@@ -1113,7 +1122,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (Int.)",
+     "stato": "Partita in corso (48')",
      "casa": {
       "nome": "Carlopoli",
       "id": "1323563",
@@ -1133,7 +1142,7 @@
      "giorno": "Dom. 13 dicembre",
      "data": "2026-12-13T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (Int.)",
+     "stato": "Partita in corso (48')",
      "casa": {
       "nome": "Città Di Gimigliano",
       "id": "1239335",
@@ -1147,7 +1156,7 @@
       "noi": false
      },
      "gol_casa": "0",
-     "gol_ospite": "4"
+     "gol_ospite": "5"
     }
    ]
   },
@@ -1572,5 +1581,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-13T14:27:00Z"
+ "aggiornato": "2026-12-13T14:37:11Z"
 }
