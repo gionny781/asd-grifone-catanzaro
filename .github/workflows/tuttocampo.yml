@@ -2,8 +2,7 @@ name: Aggiorna i dati da Tuttocampo
 
 on:
   schedule:
-    - cron: "17 */2 * * *"          # ogni 2 ore
-    - cron: "*/10 13-17 * * 6,0"    # sabato e domenica pomeriggio ogni 10 minuti (orari UTC)
+    - cron: "17 */6 * * *"          # ogni 6 ore (Tuttocampo limita le letture dai server di GitHub)
     - cron: "41 2 * * *"            # di notte rilegge tutte le giornate
   workflow_dispatch:
     inputs:

@@ -677,7 +677,9 @@
     return noi > 0 ? ['Vittoria', 'w'] : noi < 0 ? ['Sconfitta', 'l'] : ['Pareggio', 'd'];
   };
   const ultimaHtml = (u, squadre) => {
-    const finita = /terminat|finit/i.test(u.stato || '');
+    // se il dato "in corso" è vecchio (Tuttocampo non riletto), non lo spaccio per diretta
+    const vecchio = u.data && new Date(`${u.data.slice(0, 10)}T23:59:59`) < new Date();
+    const finita = /terminat|finit/i.test(u.stato || '') || vecchio;
     const live = !finita && /corso|'|intervallo/i.test(u.stato || '');
     const es = finita ? esitoNoi(u) : null;
     const lista = (l) => (arr(l).length ? `<ul>${l.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : '<ul><li class="nessuno">—</li></ul>');
@@ -688,7 +690,7 @@
           <div class="nm-t">${crest(u.ospite.nome, squadre)}<span class="nm-n">${esc(u.ospite.nome)}</span></div>
         </div>
         ${(arr(u.marcatori_casa).length || arr(u.marcatori_ospite).length) ? `<div class="nm-gol">${lista(u.marcatori_casa)}<span class="ball" aria-label="Marcatori">⚽</span>${lista(u.marcatori_ospite)}</div>` : ''}
-        <div class="nm-info"><b>${esc(giorno(u.data))}</b><span>${esc(u.stato || '')}</span></div>
+        <div class="nm-info"><b>${esc(giorno(u.data))}</b><span>${esc(vecchio && /corso/i.test(u.stato || '') ? 'Risultato in attesa di conferma' : u.stato || '')}</span></div>
       </div>`;
   };
   const ZONE = { promotion: 'Promozione', playoff: 'Play-off', playout: 'Play-out', relegation: 'Retrocessione' };
