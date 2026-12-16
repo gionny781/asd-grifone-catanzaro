@@ -669,7 +669,7 @@
    "rigori": 0
   }
  ],
- "giornata_corrente": 1,
+ "giornata_corrente": 6,
  "giornate": [
   {
    "n": 1,
@@ -1722,5 +1722,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-16T21:13:04Z"
+ "aggiornato": "2026-12-16T22:13:15Z"
 }
