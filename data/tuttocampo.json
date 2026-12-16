@@ -669,7 +669,7 @@
    "rigori": 0
   }
  ],
- "giornata_corrente": 1,
+ "giornata_corrente": 6,
  "giornate": [
   {
    "n": 1,
@@ -1615,7 +1615,112 @@
      "gol_ospite": ""
     }
    ]
+  },
+  {
+   "n": 10,
+   "partite": [
+    {
+     "giorno": "Sab. 6 febbraio",
+     "data": "2027-02-06T15:00",
+     "ora": "15:00",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "ALMDC New Team",
+      "id": "1334956",
+      "logo": "images/tc/1334956.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Carlopoli",
+      "id": "1323563",
+      "logo": "images/tc/1323563.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Sab. 6 febbraio",
+     "data": "2027-02-06T15:00",
+     "ora": "15:00",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Presilana",
+      "id": "1253254",
+      "logo": "images/tc/1253254.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Città Di Gimigliano",
+      "id": "1239335",
+      "logo": "images/tc/1239335.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 7 febbraio",
+     "data": "2027-02-07T15:00",
+     "ora": "15:00",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Cerva Calcio 1982",
+      "id": "1295409",
+      "logo": "images/tc/1295409.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Botricello Sportiva",
+      "id": "1295410",
+      "logo": "images/tc/1295410.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 7 febbraio",
+     "data": "2027-02-07T15:00",
+     "ora": "15:00",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "Grifone Catanzaro",
+      "id": "1174994",
+      "logo": "images/tc/1174994.png",
+      "noi": true
+     },
+     "ospite": {
+      "nome": "Catanzaro Social Club",
+      "id": "1295407",
+      "logo": "images/tc/1295407.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    },
+    {
+     "giorno": "Dom. 7 febbraio",
+     "data": "2027-02-07T15:00",
+     "ora": "15:00",
+     "stato": "Partita da giocare",
+     "casa": {
+      "nome": "San Pietro Apostolo 1963",
+      "id": "1212596",
+      "logo": "images/tc/1212596.png",
+      "noi": false
+     },
+     "ospite": {
+      "nome": "Centro Storico Catanzaro",
+      "id": "1295408",
+      "logo": "images/tc/1295408.png",
+      "noi": false
+     },
+     "gol_casa": "",
+     "gol_ospite": ""
+    }
+   ]
   }
  ],
- "aggiornato": "2026-12-16T01:09:41Z"
+ "aggiornato": "2026-12-16T02:09:59Z"
 }
