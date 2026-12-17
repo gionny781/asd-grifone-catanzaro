@@ -26,7 +26,8 @@
     "nome": "Alessio Burlato",
     "ruolo": "Difensore",
     "capitano": false,
-    "anno_nascita": "2001"
+    "anno_nascita": "2001",
+    "foto": "images/uploads/calciatori/alessio-burlato.jpg"
   },
   {
     "nome": "Daouda Vieux Camara",
@@ -68,7 +69,8 @@
     "nome": "Giuseppe Manfreda",
     "ruolo": "Centrocampista",
     "capitano": false,
-    "anno_nascita": "1989"
+    "anno_nascita": "1989",
+    "foto": "images/uploads/calciatori/giuseppe-manfreda.jpg"
   },
   {
     "nome": "Andrea Mangiavillano",
@@ -184,5 +186,12 @@
     "capitano": false,
     "anno_nascita": "1998",
     "foto": "images/uploads/calciatori/lassana-traore.jpg"
+  },
+  {
+    "nome": "Andrea Milazzo",
+    "ruolo": "Difensore",
+    "capitano": false,
+    "anno_nascita": "1999",
+    "foto": "images/uploads/calciatori/andrea-milazzo.jpg"
   }
 ]
