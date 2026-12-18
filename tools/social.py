@@ -2,7 +2,7 @@
 quando nel pannello (⚽ Partita) sono attive le spunte "social_locandina" / "social_convocati".
 Ogni grafica viene pubblicata una sola volta (registro in data/.social.json).
 Serve il secret META_PAGE_TOKEN (token permanente della Pagina ASD Grifone Catanzaro)."""
-import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
@@ -69,24 +69,60 @@ def ig_pubblica(ig, url, testo):
     return graph("POST", f"{ig}/media_publish", creation_id=c)["id"]
 
 
+FRASI = {
+    "locandina": [
+        "Il Grifone è pronto a spiccare il volo! 🦅",
+        "Novanta minuti col cuore giallo e verde. 💚💛",
+        "Ogni partita è una finale: venite a sostenerci! 🔥",
+        "Uniti si vince: il dodicesimo uomo siete voi! 📣",
+        "Testa, cuore e gambe: si torna in campo! ⚽",
+        "Fischio d'inizio in arrivo: non mancate! ⏱️",
+        "Il campo ci aspetta, voi pure! 🏟️",
+        "Omnia pro tibi, nihil sine te: tutto per te, niente senza di te. 🦅",
+    ],
+    "convocati": [
+        "Le scelte del mister sono fatte: ora parla il campo! 🦅",
+        "Ecco i grifoni pronti a lottare su ogni pallone. 💪",
+        "Pronti a dare tutto per questa maglia. 💚💛",
+        "Squadra fatta, testa alla gara! 🔥",
+        "Questi i nostri guerrieri per la prossima battaglia. ⚔️",
+        "Concentrazione massima: si gioca! ⚽",
+        "Il gruppo è pronto, forza ragazzi! 🦅",
+        "Uno per tutti, tutti per il Grifone! 💚💛",
+    ],
+}
+
+
+def tag(x):
+    (na, _), (nb, _) = x["a"], x["b"]
+    via = {"citta", "di", "asd", "ssd", "calcio", "sportiva", "a", "s", "d"}
+
+    def sigla(n):
+        if n == grafiche.NOI:
+            return "Grifone"
+        parole = [w for w in grafiche.slug(n).split("-") if w and w not in via and not w.isdigit()]
+        return "".join(w.capitalize() for w in parole)
+    return " ".join([f"#{sigla(na)}{sigla(nb)}", "#ForzaGrifone", TAG, "#matchday #calcio"])
+
+
 def testo(tipo, x):
     (na, _), (nb, _) = x["a"], x["b"]
     m = x["m"]
     d = x["d"]
     quando = f'📅 {grafiche.GIORNI[d.weekday()].capitalize()} {d.day} {grafiche.MESI[d.month - 1].lower()} · ore {m.get("ora", "")}'
-    dove = f'📍 {m.get("campo", "")}' if m.get("campo") else ""
+    dove = f'📍 {m.get("campo", "")}' if m.get("campo") else None
     g = f'{x["giornata"]}ª giornata · ' if x["giornata"] else ""
-    extra = str(m.get("testo_social") or "").strip()
+    lista = FRASI[tipo]
+    frase = lista[int(hashlib.md5(f'{tipo}{d}'.encode()).hexdigest(), 16) % len(lista)]  # cambia a ogni partita
+    extra = str(m.get("testo_social") or "").strip() or None
     if tipo == "locandina":
-        righe = [f"⚽ {g}Terza Categoria – Girone D", f"{na} 🆚 {nb}", quando, dove,
-                 "Ingresso libero, vi aspettiamo! 💚💛" if x["casa"] else "Forza Grifone! 💚💛"]
+        righe = [frase, "", f"⚽ {g}Terza Categoria – Girone D", f"🆚 {na} – {nb}", quando, dove,
+                 "🎟️ Ingresso libero, vi aspettiamo! 💚💛" if x["casa"] else "💚💛 Forza Grifone!"]
     else:
-        righe = [f"📋 I convocati per {na} – {nb}", quando, dove,
-                 f'Allenatore: {x["mister"]}' if x["mister"] else "", "Forza ragazzi! 💚💛"]
-    if extra:
-        righe.append(extra)
-    righe += ["", "📲 Seguici anche sul canale WhatsApp del Grifone e su www.asdgrifonecz.it", "", TAG]
-    return "\n".join(r for r in righe if r is not None and (r != "" or True)).replace("\n\n\n", "\n\n")
+        righe = [frase, "", f"📋 I convocati per {na} – {nb}", quando, dove,
+                 f'🧢 Allenatore: {x["mister"]}' if x["mister"] else None]
+    righe += [extra, "", "📲 Seguici anche sul canale WhatsApp del Grifone e su www.asdgrifonecz.it", "", tag(x)]
+    return "\n".join(r for r in righe if r is not None)
 
 
 def prova():
