@@ -13,5 +13,5 @@
   "social_convocati": false,
   "convocati": [],
   "panchina": [],
-  "esito_social": "✖ locandina: Command '['git', 'commit', '-qm', 'Grafiche per i social']' returned non-zero exit status 1."
+  "esito_social": "✔ locandina pubblicata il 18/12 08:46 su Facebook e Instagram"
 }
