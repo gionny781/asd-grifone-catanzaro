@@ -242,7 +242,7 @@
    "id_squadra": "1295407",
    "logo": "images/tc/1295407.png",
    "noi": false,
-   "gol": 4,
+   "gol": 5,
    "rigori": 0
   },
   {
@@ -363,6 +363,15 @@
    "rigori": 1
   },
   {
+   "nome": "Arabia Romeo",
+   "squadra": "Catanzaro Social Club",
+   "id_squadra": "1295407",
+   "logo": "images/tc/1295407.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
    "nome": "Lanata Loredano",
    "squadra": "Botricello Sportiva",
    "id_squadra": "1295410",
@@ -448,15 +457,6 @@
    "squadra": "Centro Storico Catanzaro",
    "id_squadra": "1295408",
    "logo": "images/tc/1295408.png",
-   "noi": false,
-   "gol": 1,
-   "rigori": 0
-  },
-  {
-   "nome": "Arabia Romeo",
-   "squadra": "Catanzaro Social Club",
-   "id_squadra": "1295407",
-   "logo": "images/tc/1295407.png",
    "noi": false,
    "gol": 1,
    "rigori": 0
@@ -1221,7 +1221,7 @@
      "giorno": "Ven. 18 dicembre",
      "data": "2026-12-18T20:30",
      "ora": "20:30",
-     "stato": "Partita in corso (90+')",
+     "stato": "Partita terminata",
      "casa": {
       "nome": "Centro Storico Catanzaro",
       "id": "1295408",
@@ -1740,5 +1740,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-18T21:21:19Z"
+ "aggiornato": "2026-12-18T22:21:30Z"
 }
