@@ -1,18 +1,28 @@
 [
-  {
-    "titolo": "Locandina Prossima Partita ",
-    "data": "2026-11-29",
-    "categoria": "Prossima partita",
-    "foto": "images/uploads/d45fd693-5a7c-4328-b0ed-6dd13b462e6e-1.jpeg",
-    "temporanea": false,
-    "scade_il": "2026-11-29"
-  },
-  {
-    "titolo": "Sponsor",
-    "data": "2026-11-29",
-    "categoria": "Prossima partita",
-    "foto": "images/uploads/ac1efe93-1048-4782-9d77-b2c895b6dcbd.jpeg",
-    "temporanea": false,
-    "scade_il": "2026-11-29"
-  }
+ {
+  "titolo": "Prossima partita: Grifone Catanzaro – Città Di Gimigliano",
+  "data": "2026-12-18",
+  "categoria": "Prossima partita",
+  "foto": "images/social/2026-12-20-citta-di-gimigliano-locandina-a4-102939.jpg",
+  "sommario": "Il Grifone è pronto a spiccare il volo! 🦅",
+  "testo": "Il Grifone è pronto a spiccare il volo! 🦅\n\n⚽ 6ª giornata · Terza Categoria – Girone D\n🆚 Grifone Catanzaro – Città Di Gimigliano\n📅 Domenica 20 dicembre · ore 14:30\n📍 Centro Sportivo Santa Maria - Catanzaro\n🎟️ Ingresso libero, vi aspettiamo! 💚💛",
+  "temporanea": false,
+  "scade_il": "2026-12-21"
+ },
+ {
+  "titolo": "Locandina Prossima Partita ",
+  "data": "2026-11-29",
+  "categoria": "Prossima partita",
+  "foto": "images/uploads/d45fd693-5a7c-4328-b0ed-6dd13b462e6e-1.jpeg",
+  "temporanea": false,
+  "scade_il": "2026-11-29"
+ },
+ {
+  "titolo": "Sponsor",
+  "data": "2026-11-29",
+  "categoria": "Prossima partita",
+  "foto": "images/uploads/ac1efe93-1048-4782-9d77-b2c895b6dcbd.jpeg",
+  "temporanea": false,
+  "scade_il": "2026-11-29"
+ }
 ]

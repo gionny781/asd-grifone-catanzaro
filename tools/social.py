@@ -126,6 +126,29 @@ def testo(tipo, x):
     return "\n".join(r for r in righe if r is not None)
 
 
+def aggiungi_news(tipo, x, foto, caption):
+    """Mette la grafica anche tra le news del sito; sparisce da sola il giorno dopo la partita."""
+    from datetime import timedelta
+    f = ROOT / "data" / "news.json"
+    news = json.loads(f.read_text()) if f.exists() else []
+    if any(isinstance(n, dict) and n.get("foto") == foto for n in news):
+        return
+    (na, _), (nb, _) = x["a"], x["b"]
+    righe = [r for r in caption.split("\n") if not r.startswith("#") and "Seguici anche" not in r]
+    corpo = "\n".join(righe).strip()
+    news.insert(0, {
+        "titolo": f"{'Convocati' if tipo == 'convocati' else 'Prossima partita'}: {na} – {nb}",
+        "data": date.today().isoformat(),
+        "categoria": "Prossima partita",
+        "foto": foto,
+        "sommario": righe[0] if righe else "",
+        "testo": corpo,
+        "temporanea": False,
+        "scade_il": (x["d"] + timedelta(days=1)).isoformat(),
+    })
+    f.write_text(json.dumps(news, ensure_ascii=False, indent=1) + "\n")
+
+
 def prova():
     """Solo grafiche, senza pubblicare: per controllare che tutto funzioni."""
     files = []
@@ -169,6 +192,7 @@ def main():
             fb = graph("POST", f'{pag["id"]}/photos', url=SITO + files["a4"], caption=caption)
             ig = ig_pubblica(pag["instagram_business_account"]["id"], SITO + files["q"], caption) \
                 if pag.get("instagram_business_account") else None
+            aggiungi_news(tipo, x, files["a4"], caption)
             reg[chiave] = {"quando": datetime.now().strftime("%d/%m %H:%M"), "facebook": fb.get("post_id") or fb.get("id"),
                            "instagram": ig, "a4": files["a4"], "quadrata": files["q"]}
             esiti.append(f'✔ {tipo} pubblicata il {reg[chiave]["quando"]} su Facebook{" e Instagram" if ig else ""}')
