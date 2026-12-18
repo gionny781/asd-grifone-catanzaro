@@ -1,8 +1,6 @@
 {
-  "distinta": [],
   "tipo_distinta": "Automatico",
   "auto_pubblica": true,
-  "esito_lettura": "",
   "avversario": "Città Di Gimigliano",
   "competizione": "Terza Categoria Catanzaro – Girone D",
   "data": "2026-12-20",
@@ -10,13 +8,9 @@
   "campo": "Centro Sportivo Santa Maria - Catanzaro",
   "casa": true,
   "pubblica_convocati": false,
-  "convocati": [],
   "pubblica_formazione": false,
-  "panchina": [],
-  "titolari": [],
-  "allenatore": "",
-  "social_locandina": false,
+  "social_locandina": true,
   "social_convocati": false,
-  "testo_social": "",
-  "esito_social": ""
+  "convocati": [],
+  "panchina": []
 }
