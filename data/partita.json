@@ -12,5 +12,6 @@
   "social_locandina": true,
   "social_convocati": false,
   "convocati": [],
-  "panchina": []
+  "panchina": [],
+  "esito_social": "✖ locandina: Command '['git', 'commit', '-qm', 'Grafiche per i social']' returned non-zero exit status 1."
 }
