@@ -39,9 +39,10 @@ def git(*a):
 def pubblica_file(files):
     """Mette online le immagini sul sito e aspetta che siano raggiungibili (servono a Instagram)."""
     git("add", *files)
-    git("commit", "-qm", "Grafiche per i social")
-    git("pull", "-q", "--rebase", "origin", "main")
-    git("push", "-q")
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:  # c'è qualcosa di nuovo
+        git("commit", "-qm", "Grafiche per i social")
+        git("pull", "-q", "--rebase", "origin", "main")
+        git("push", "-q")
     if os.environ.get("GH_TOKEN"):
         subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ.get('GITHUB_REPOSITORY')}/pages/builds"], cwd=ROOT)
     for f in files:
