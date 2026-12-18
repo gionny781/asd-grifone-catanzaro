@@ -59,6 +59,7 @@ jobs:
         if: steps.serve.outputs.serve == 'si'
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          TZ: Europe/Rome
           GH_TOKEN: ${{ github.token }}
           SOLO_PROVA: ${{ inputs.prova && '1' || '' }}
         run: |
