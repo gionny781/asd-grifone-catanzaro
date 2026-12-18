@@ -1,87 +1,22 @@
 {
-  "distinta": [
-    "images/uploads/65307c36-46c2-4bba-85d7-ebc999517f61.jpeg"
-  ],
+  "distinta": [],
   "tipo_distinta": "Formazione",
   "auto_pubblica": true,
-  "esito_lettura": "✔ Letta il 12/12 alle 14:41 – formazione: 11 titolari, 4 in panchina, modulo 4-4-2",
-  "avversario": "Presilana",
+  "esito_lettura": "",
+  "avversario": "Città Di Gimigliano",
   "competizione": "Terza Categoria Catanzaro – Girone D",
-  "data": "2026-12-12",
+  "data": "2026-12-20",
   "ora": "14:30",
-  "campo": "Stadio Comunale, Albi (CZ)",
-  "casa": false,
-  "pubblica_convocati": true,
-  "convocati": [
-    "Gianmarco Aiello",
-    "Matteo Brescia",
-    "Daouda Vieux Camara",
-    "Bernardo Ceravolo",
-    "Antonio Leuzzi",
-    "Andrea Mangiavillano",
-    "Vincenzo Maretta",
-    "Yacouba Mariko",
-    "Giovanni Masi",
-    "Davide Mercurio",
-    "Vittorio Giosuè Montesano",
-    "Michael Nisticò",
-    "Cristian Petitto",
-    "Riccardo Pristerà",
-    "Mouhamed Samb",
-    "Komolmoudou Tanapo",
-    "Lassana Traorè"
-  ],
-  "pubblica_formazione": true,
-  "modulo": "4-4-2",
-  "panchina": [
-    "Yacouba Mariko",
-    "Komolmoudou Tanapo",
-    "Daouda Vieux Camara"
-  ],
-  "titolari": [
-    {
-      "nome": "Gianmarco Aiello",
-      "capitano": false
-    },
-    {
-      "nome": "Andrea Mangiavillano",
-      "capitano": false
-    },
-    {
-      "nome": "Giovanni Masi",
-      "capitano": false
-    },
-    {
-      "nome": "Davide Mercurio",
-      "capitano": false
-    },
-    {
-      "nome": "Bernardo Ceravolo",
-      "capitano": false
-    },
-    {
-      "nome": "Michael Nisticò",
-      "capitano": false
-    },
-    {
-      "nome": "Matteo Brescia",
-      "capitano": false
-    },
-    {
-      "nome": "Riccardo Pristerà",
-      "capitano": true
-    },
-    {
-      "nome": "Vincenzo Maretta",
-      "capitano": false
-    },
-    {
-      "nome": "Antonio Leuzzi",
-      "capitano": false
-    },
-    {
-      "nome": "Lassana Traorè",
-      "capitano": false
-    }
-  ]
+  "campo": "Centro Sportivo Santa Maria - Catanzaro",
+  "casa": true,
+  "pubblica_convocati": false,
+  "convocati": [],
+  "pubblica_formazione": false,
+  "panchina": [],
+  "titolari": [],
+  "allenatore": "",
+  "social_locandina": false,
+  "social_convocati": false,
+  "testo_social": "",
+  "esito_social": ""
 }

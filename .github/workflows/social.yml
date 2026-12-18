@@ -1,0 +1,70 @@
+name: Pubblica su Facebook e Instagram
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/partita.json"]
+  workflow_run:
+    workflows: ["Leggi la distinta della partita"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Solo prova: crea le grafiche senza pubblicarle"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Serve pubblicare qualcosa?
+        id: serve
+        env:
+          PROVA: ${{ inputs.prova }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime
+          m = json.load(open("data/partita.json"))
+          try: reg = json.load(open("data/.social.json"))
+          except Exception: reg = {}
+          ok = m.get("avversario") and m.get("data") and str(m["data"])[:10] >= datetime.date.today().isoformat()
+          k = lambda t: f'{t}|{str(m.get("data"))[:10]}|{m.get("avversario")}'
+          todo = (m.get("social_locandina") and k("locandina") not in reg) or (m.get("social_convocati") and m.get("convocati") and k("convocati") not in reg)
+          import os
+          prova = os.environ.get("PROVA") == "true"
+          print("serve=" + ("si" if prova or (ok and todo) else "no"))
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.serve.outputs.serve == 'si'
+        with:
+          python-version: "3.12"
+      - name: Prepara il generatore di grafiche
+        if: steps.serve.outputs.serve == 'si'
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: Crea e pubblica
+        if: steps.serve.outputs.serve == 'si'
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          SOLO_PROVA: ${{ inputs.prova && '1' || '' }}
+        run: |
+          git config user.name "grifone-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/social.py
+          git add data/partita.json data/.social.json
+          git diff --cached --quiet || (git commit -qm "Esito pubblicazione social" && git pull -q --rebase origin main && git push -q)
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
