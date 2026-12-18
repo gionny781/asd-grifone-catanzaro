@@ -85,13 +85,13 @@
    "id": "1295407",
    "logo": "images/tc/1295407.png",
    "noi": false,
-   "pt": 10,
-   "g": 5,
+   "pt": 11,
+   "g": 6,
    "v": 3,
-   "n": 1,
+   "n": 2,
    "p": 1,
-   "f": 16,
-   "s": 7,
+   "f": 19,
+   "s": 10,
    "dr": 9,
    "zona": "playoff"
   },
@@ -149,13 +149,13 @@
    "id": "1295408",
    "logo": "images/tc/1295408.png",
    "noi": false,
-   "pt": 5,
-   "g": 5,
+   "pt": 6,
+   "g": 6,
    "v": 1,
-   "n": 2,
+   "n": 3,
    "p": 2,
-   "f": 8,
-   "s": 11,
+   "f": 11,
+   "s": 14,
    "dr": -3,
    "zona": ""
   },
@@ -251,7 +251,7 @@
    "id_squadra": "1295408",
    "logo": "images/tc/1295408.png",
    "noi": false,
-   "gol": 3,
+   "gol": 4,
    "rigori": 0
   },
   {
@@ -664,6 +664,24 @@
    "squadra": "Carlopoli",
    "id_squadra": "1323563",
    "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Caliò Giovanni",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Passalacqua Antonio",
+   "squadra": "Centro Storico Catanzaro",
+   "id_squadra": "1295408",
+   "logo": "images/tc/1295408.png",
    "noi": false,
    "gol": 1,
    "rigori": 0
@@ -1203,7 +1221,7 @@
      "giorno": "Ven. 18 dicembre",
      "data": "2026-12-18T20:30",
      "ora": "20:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita in corso (90+')",
      "casa": {
       "nome": "Centro Storico Catanzaro",
       "id": "1295408",
@@ -1216,8 +1234,8 @@
       "logo": "images/tc/1295407.png",
       "noi": false
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "3",
+     "gol_ospite": "3"
     },
     {
      "giorno": "Dom. 20 dicembre",
@@ -1722,5 +1740,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-18T19:20:58Z"
+ "aggiornato": "2026-12-18T21:21:19Z"
 }
