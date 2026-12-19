@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONF = ROOT / "data" / ".telegram.json"
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-TT_TAG = "#ForzaGrifone #GrifoneCatanzaro #calcio #terzacategoria #calciodilettantistico #catanzaro #calabria #perte #fyp"
+TT_TAG = ["#ForzaGrifone", "#calcio", "#terzacategoria", "#catanzaro", "#GrifoneCatanzaro"]  # TikTok: massimo 5 hashtag
 
 
 def _api(metodo, campi=None, files=None):
@@ -70,7 +70,7 @@ def testo_tiktok(caption):
         righe.append(r)
     while righe and not righe[-1].strip():
         righe.pop()
-    return "\n".join(righe) + "\n\n" + (partita + " " if partita else "") + TT_TAG
+    return "\n".join(righe) + "\n\n" + " ".join((([partita] if partita else []) + TT_TAG)[:5])
 
 
 def invia(foto, caption, titolo):
