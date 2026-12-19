@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import grafiche  # noqa: E402
+import telegram  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "data" / ".social.json"
@@ -365,7 +366,15 @@ def pubblica_galleria(reg, chiave, g, tc):
                     break
                 time.sleep(4)
             ig = graph("POST", f"{igid}/media_publish", creation_id=car)["id"]
-    return fb.get("id"), ig
+    return fb.get("id"), ig, caption, foto
+
+
+def manda_telegram(foto, caption, titolo):
+    try:
+        return telegram.invia(foto, caption, titolo)
+    except Exception as e:  # Telegram non deve mai bloccare i social
+        print("telegram:", e, file=sys.stderr)
+        return False
 
 
 def main():
@@ -387,8 +396,9 @@ def main():
         quando = datetime.now().strftime("%d/%m %H:%M")
         try:
             if tipo == "galleria":
-                fb, ig = pubblica_galleria(reg, chiave, gallery[idx], tc)
+                fb, ig, caption, foto = pubblica_galleria(reg, chiave, gallery[idx], tc)
                 reg[chiave] = {"quando": quando, "facebook": fb, "instagram": ig, "titolo": gallery[idx].get("titolo")}
+                reg[chiave]["telegram"] = manda_telegram(foto, caption, gallery[idx].get("titolo") or "foto")
                 esiti_gal[idx] = f'✔ Pubblicate il {quando} su Facebook{" e Instagram" if ig else ""}'
                 continue
             x = grafiche.dati_risultato() if tipo == "risultato" else grafiche.dati()
@@ -405,6 +415,7 @@ def main():
                 aggiungi_news(tipo, x, files["a4"], caption)
             reg[chiave] = {"quando": quando, "facebook": fb.get("post_id") or fb.get("id"),
                            "instagram": ig, "a4": files["a4"], "quadrata": files["q"]}
+            reg[chiave]["telegram"] = manda_telegram([files["a4"]], caption, tipo)
             esiti_partita.append(f'✔ {tipo} pubblicato il {quando} su Facebook{" e Instagram" if ig else ""}')
         except Exception as e:
             msg = f"✖ {tipo}: {e}"
