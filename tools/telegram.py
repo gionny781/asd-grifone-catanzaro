@@ -97,7 +97,8 @@ def prova():
     cid = chat_id()
     _api("sendMessage", {"chat_id": cid, "text": "✅ Bot del Grifone collegato! Da ora ti mando qui le grafiche per TikTok."})
     if ultima and (ROOT / ultima["a4"]).exists():
-        invia([ultima["a4"]], "Esempio di come arriveranno i post 👇\n\n#GrifoneEsempio", "prova")
+        import social, grafiche
+        invia([ultima["a4"]], social.testo("locandina", grafiche.dati()), "locandina (prova)")
     print("messaggio di prova inviato")
 
 
