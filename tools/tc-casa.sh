@@ -16,5 +16,12 @@ while true; do
     git commit -qm "Dati Tuttocampo aggiornati (da casa)"
     git push -q origin HEAD:main && echo "  inviato al sito" || echo "  invio non riuscito"
   fi
-  if [ "$giorno" -ge 6 ] && [ "$ora" -ge 13 ] && [ "$ora" -lt 19 ]; then sleep 600; else sleep 3600; fi
+  # dopo una partita appena finita, "bussa" a GitHub ogni giro per 2 ore:
+  # serve a pubblicare il risultato sui social 30 minuti dopo il fischio finale
+  if python3 -c "import json,datetime as d,sys;t=json.load(open('data/tuttocampo.json')).get('ultima_terminata_dal');sys.exit(0 if t and (d.datetime.now()-d.datetime.fromisoformat(t)).total_seconds()<7200 else 1)" 2>/dev/null; then
+    date > battito.txt && git add battito.txt && git commit -qm "battito $(date +%H:%M)"
+    git push -q -f origin HEAD:refs/heads/battito && echo "  battito per il risultato"
+    git reset -q --hard origin/main
+  fi
+  if [ "$giorno" -ge 6 ] && [ "$ora" -ge 13 ] && [ "$ora" -lt 20 ]; then sleep 600; else sleep 3600; fi
 done

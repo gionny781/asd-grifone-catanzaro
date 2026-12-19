@@ -201,6 +201,16 @@ def main():
         if not nuovo.get(k) and vecchio.get(k):
             nuovo[k] = vecchio[k]
 
+    # da quando la partita risulta finita (serve per pubblicare il risultato dopo 30 minuti)
+    u = nuovo.get("ultima") or {}
+    if re.search(r"terminat", u.get("stato", ""), re.I):
+        chi = f'{u.get("data")}|{u["casa"]["nome"]}|{u["ospite"]["nome"]}'
+        if vecchio.get("ultima_terminata_chi") == chi and vecchio.get("ultima_terminata_dal"):
+            nuovo["ultima_terminata_dal"] = vecchio["ultima_terminata_dal"]
+        else:
+            nuovo["ultima_terminata_dal"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+        nuovo["ultima_terminata_chi"] = chi
+
     confronto = lambda d: {k: v for k, v in d.items() if k != "aggiornato"}
     if confronto(nuovo) == confronto(vecchio):
         print("nessuna novità")

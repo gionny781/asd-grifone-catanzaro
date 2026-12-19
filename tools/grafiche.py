@@ -137,11 +137,77 @@ def convocati(x):
             ("q", pagina("convocati_q.css", q, 1080, 1080), 1080, 1080)]
 
 
+RIS_CSS = {
+    "a4": ".mid{display:flex;flex-direction:column;align-items:center;margin-top:-70px}.score{display:flex;align-items:center;gap:14px;background:#0B1F14;border:6px solid #fff;padding:6px 26px;box-shadow:0 14px 30px rgba(0,0,0,.45)}"
+          ".score b{font-family:Osw;font-weight:700;font-size:150px;line-height:1;color:#fff}.score i{font-style:normal;font-family:Osw;font-size:90px;color:#F4C20D}"
+          ".mk{list-style:none;margin:6px 0 0;padding:0;text-align:center;font-family:Int;font-weight:700;font-size:24px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}"
+          ".esito{display:inline-block;margin-top:14px;font-family:Osw;font-weight:700;font-size:44px;letter-spacing:10px;padding:4px 30px;box-shadow:0 8px 24px rgba(0,0,0,.35)}"
+          ".team img{height:290px}",
+    "q": ".mid{display:flex;flex-direction:column;align-items:center;margin-top:-40px}.score{display:flex;align-items:center;gap:10px;background:#0B1F14;border:5px solid #fff;padding:4px 18px}"
+         ".score b{font-family:Osw;font-weight:700;font-size:110px;line-height:1;color:#fff}.score i{font-style:normal;font-family:Osw;font-size:66px;color:#F4C20D}"
+         ".mk{list-style:none;margin:4px 0 0;padding:0;text-align:center;font-family:Int;font-weight:700;font-size:19px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}"
+         ".esito{display:inline-block;margin-top:8px;font-family:Osw;font-weight:700;font-size:30px;letter-spacing:7px;padding:2px 22px}"
+         ".team img{height:210px}",
+}
+ESITO_COL = {"VITTORIA": "background:#F4C20D;color:#0B1F14", "PAREGGIO": "background:#fff;color:#0B1F14",
+             "SCONFITTA": "background:#0B1F14;color:#fff;border:3px solid #F4C20D"}
+
+
+def dati_risultato():
+    tc = carica("tuttocampo", {})
+    u = tc["ultima"]
+    squadre = {slug(s["nome"]): s for s in carica("squadre", []) if isinstance(s, dict) and s.get("nome")}
+
+    def logo(sq):
+        if sq.get("noi"):
+            return "grifone.png"
+        s = squadre.get(slug(sq["nome"]), {})
+        l = s.get("logo") or sq.get("logo") or ""
+        return ("../../" + l.lstrip("/")) if l and not l.startswith("http") else l
+    d = date.fromisoformat(u["data"][:10])
+    gc, go = int(u["gol_casa"]), int(u["gol_ospite"])
+    noi = (gc - go) if u["casa"].get("noi") else (go - gc)
+    esito = "VITTORIA" if noi > 0 else "SCONFITTA" if noi < 0 else "PAREGGIO"
+    giornata = next((g["n"] for g in tc.get("giornate", []) for p in g["partite"]
+                     if (p["casa"].get("noi") or p["ospite"].get("noi")) and p.get("data", "")[:10] == d.isoformat()), None)
+    return {"u": u, "d": d, "gc": gc, "go": go, "esito": esito, "giornata": giornata,
+            "a": (u["casa"]["nome"], logo(u["casa"])), "b": (u["ospite"]["nome"], logo(u["ospite"])),
+            "mk_a": u.get("marcatori_casa") or [], "mk_b": u.get("marcatori_ospite") or []}
+
+
+def risultato(x):
+    (na, la), (nb, lb) = x["a"], x["b"]
+    mk = lambda l: f'<ul class="mk">{"".join(f"<li>⚽ {e(m)}</li>" for m in l)}</ul>' if l else ""
+    team = lambda n, l, m: f'<div class="team">{stemma(n, l)}<span class="n{" g" if n == NOI else ""}">{e(n)}</span>{mk(m)}</div>'
+    esito = f'<div class="esito" style="{ESITO_COL[x["esito"]]}">{x["esito"]}</div>'
+    match = (team(na, la, x["mk_a"]) + f'<div class="mid"><div class="score"><b>{x["gc"]}</b><i>–</i><b>{x["go"]}</b></div>{esito}</div>'
+             + team(nb, lb, x["mk_b"]))
+    d = x["d"]
+    giorno = f"{GIORNI[d.weekday()]} {d.day} {MESI[d.month - 1]}"
+    g = f'{x["giornata"]}ª GIORNATA' if x["giornata"] else "TERZA CATEGORIA"
+    top = ('<div class="top"><div class="str"></div><div class="band"></div><div class="shade"></div>{qr}'
+           '<div class="head"><div class="k">RISULTATO FINALE</div><div class="t1">TERZA CATEGORIA · GIRONE D</div>'
+           f'<div class="date"><span class="d">{giorno}</span><span class="o">{g}</span></div></div>'
+           '<div class="match">' + match + '</div>{motto}</div>')
+    a4 = ('<div class="p">' + top.format(qr="", motto='<div class="motto">OMNIA PRO TIBI · <span>NIHIL SINE TE</span></div>')
+          + f'<div class="sp"><h2>I NOSTRI PARTNER</h2><div class="g">{sponsor()}</div>{FOOT}</div></div>')
+    q = ('<div class="p">' + top.format(qr=QR, motto="") + f'<div class="sp"><h2>I NOSTRI PARTNER</h2><div class="g">{sponsor()}</div></div></div>')
+    stile = lambda f: f'<style>{RIS_CSS[f]}</style>'
+    return [("a4", pagina("locandina_a4.css", stile("a4") + a4, 1240, 1754), 1240, 1754),
+            ("q", pagina("locandina_q.css", stile("q") + q, 1080, 1080), 1080, 1080)]
+
+
 def crea(tipo):
     from playwright.sync_api import sync_playwright
-    x = dati()
-    pagine = locandina(x) if tipo == "locandina" else convocati(x)
-    base = f'{x["d"].isoformat()}-{slug(x["m"]["avversario"])}-{tipo}'
+    if tipo == "risultato":
+        x = dati_risultato()
+        pagine = risultato(x)
+        avv = x["b"][0] if x["a"][0] == NOI else x["a"][0]
+    else:
+        x = dati()
+        pagine = locandina(x) if tipo == "locandina" else convocati(x)
+        avv = x["m"]["avversario"]
+    base = f'{x["d"].isoformat()}-{slug(avv)}-{tipo}'
     OUT.mkdir(parents=True, exist_ok=True)
     fatti = {}
     with sync_playwright() as p:

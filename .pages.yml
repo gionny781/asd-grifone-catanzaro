@@ -190,6 +190,9 @@ content:
   - name: social_convocati
     label: 📣 Pubblica i CONVOCATI su Facebook e Instagram (una volta sola, quando ci sono i convocati)
     type: boolean
+  - name: social_risultato
+    label: 📣 Pubblica il RISULTATO a fine partita su Facebook, Instagram e news (puoi lasciarla sempre attiva)
+    type: boolean
   - name: testo_social
     label: Frase in più per i post social (facoltativa)
     type: string
@@ -436,6 +439,15 @@ content:
   - name: home
     label: Mostra questo carosello nella Home
     type: boolean
+  - name: social
+    label: 📣 Pubblica queste foto su Facebook e Instagram (le prime 10, una volta sola)
+    type: boolean
+  - name: testo_social
+    label: Frase in più per il post (facoltativa)
+    type: string
+  - name: esito_social
+    label: Esito pubblicazione social (lo scrive il sito)
+    type: string
 - name: carosello
   label: Carosello della Home (impostazioni)
   type: file

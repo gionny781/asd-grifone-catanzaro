@@ -2,10 +2,10 @@ name: Pubblica su Facebook e Instagram
 
 on:
   push:
-    branches: [main]
-    paths: ["data/partita.json"]
+    branches: [main, battito]
+    paths: ["data/partita.json", "data/tuttocampo.json", "data/gallery.json", "battito.txt"]
   workflow_run:
-    workflows: ["Leggi la distinta della partita"]
+    workflows: ["Leggi la distinta della partita", "Logo sulle foto della gallery"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -34,18 +34,7 @@ jobs:
         env:
           PROVA: ${{ inputs.prova }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, datetime
-          m = json.load(open("data/partita.json"))
-          try: reg = json.load(open("data/.social.json"))
-          except Exception: reg = {}
-          ok = m.get("avversario") and m.get("data") and str(m["data"])[:10] >= datetime.date.today().isoformat()
-          k = lambda t: f'{t}|{str(m.get("data"))[:10]}|{m.get("avversario")}'
-          todo = (m.get("social_locandina") and k("locandina") not in reg) or (m.get("social_convocati") and m.get("convocati") and k("convocati") not in reg)
-          import os
-          prova = os.environ.get("PROVA") == "true"
-          print("serve=" + ("si" if prova or (ok and todo) else "no"))
-          PY
+          if [ "$PROVA" = "true" ]; then echo "serve=si" >> "$GITHUB_OUTPUT"; else TZ=Europe/Rome python3 tools/social.py --serve >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.serve.outputs.serve == 'si'
         with:
@@ -66,6 +55,6 @@ jobs:
           git config user.name "grifone-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/social.py
-          git add data/partita.json data/news.json; [ -f data/.social.json ] && git add data/.social.json
+          git add data/partita.json data/news.json data/gallery.json; [ -f data/.social.json ] && git add data/.social.json
           git diff --cached --quiet || (git commit -qm "Esito pubblicazione social" && git pull -q --rebase origin main && git push -q)
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
