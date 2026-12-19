@@ -596,3 +596,22 @@ html.chk body{visibility:hidden}
 .vplayer{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center}
 .vplayer video{max-width:100%;max-height:78vh;background:#000;display:block}
 .vplayer figcaption{color:#fff;font-family:Oswald,sans-serif;font-size:20px;text-transform:uppercase}
+
+/* ---- Natale (attivo da js/natale.js dall'8/12 al 6/1) ---- */
+.xh{position:relative;display:inline-block;line-height:0;flex:none}
+.xh .xh-hat{position:absolute;left:-12%;top:-24%;width:61%!important;height:auto!important;max-width:none!important;animation:none!important;transform:none!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))!important;pointer-events:none}
+.hero-logo .xh-big{width:100%;max-width:360px;animation:float 5s ease-in-out infinite}
+.hero-logo .xh-big img:not(.xh-hat){animation:none}
+.natale .hero{position:relative}
+.natale .hero .wrap{padding-top:clamp(84px,9vw,112px)}
+.xg{position:absolute;left:0;right:0;top:0;height:clamp(38px,6vw,78px);pointer-events:none;z-index:2}
+.xg svg{display:block;width:100%;height:100%;overflow:visible}
+.xg .lx{animation:xtw 2.6s ease-in-out infinite}
+@keyframes xtw{50%{opacity:.35}}
+.xa{align-self:flex-start;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 16px;border:1px solid rgba(244,194,13,.7);border-radius:999px;background:rgba(0,0,0,.22);color:#fff;font-size:15px;line-height:1.3}
+.xa b{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.xa span{color:var(--giallo);font-style:italic}
+.xs{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.xs-btn{position:fixed;left:18px;bottom:18px;z-index:41;width:44px;height:44px;border:0;border-radius:50%;background:var(--scuro);font-size:20px;line-height:44px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .3s}
+.xs-btn.off{opacity:.45}
+@media (prefers-reduced-motion:reduce){.xg .lx{animation:none}}
