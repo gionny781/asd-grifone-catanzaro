@@ -1,4 +1,7 @@
 {
+  "distinta": [
+    "images/uploads/3a8c7d2b-f39d-4551-b453-fd75f5107b1e.jpeg"
+  ],
   "tipo_distinta": "Automatico",
   "auto_pubblica": true,
   "avversario": "Città Di Gimigliano",
@@ -9,9 +12,9 @@
   "casa": true,
   "pubblica_convocati": false,
   "pubblica_formazione": false,
-  "social_locandina": true,
-  "social_convocati": false,
+  "social_locandina": false,
+  "social_convocati": true,
+  "esito_social": "✔ locandina pubblicata il 18/12 08:46 su Facebook e Instagram",
   "convocati": [],
-  "panchina": [],
-  "esito_social": "✔ locandina pubblicata il 18/12 08:46 su Facebook e Instagram"
+  "panchina": []
 }
