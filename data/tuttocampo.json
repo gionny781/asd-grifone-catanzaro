@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Dom. 20 dicembre 14:30",
   "data": "2026-12-20T14:30",
-  "stato": "Partita in corso (90+')",
+  "stato": "Partita in corso",
   "casa": {
    "nome": "Grifone Catanzaro",
    "id": "1174994",
@@ -45,22 +45,6 @@
  "classifica": [
   {
    "pos": 1,
-   "nome": "San Pietro Apostolo 1963",
-   "id": "1212596",
-   "logo": "images/tc/1212596.png",
-   "noi": false,
-   "pt": 16,
-   "g": 6,
-   "v": 5,
-   "n": 1,
-   "p": 0,
-   "f": 15,
-   "s": 6,
-   "dr": 9,
-   "zona": "promotion"
-  },
-  {
-   "pos": 2,
    "nome": "Botricello Sportiva",
    "id": "1295410",
    "logo": "images/tc/1295410.png",
@@ -70,9 +54,25 @@
    "v": 4,
    "n": 2,
    "p": 0,
-   "f": 17,
+   "f": 19,
    "s": 4,
-   "dr": 13,
+   "dr": 15,
+   "zona": "promotion"
+  },
+  {
+   "pos": 2,
+   "nome": "San Pietro Apostolo 1963",
+   "id": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "pt": 14,
+   "g": 6,
+   "v": 4,
+   "n": 2,
+   "p": 0,
+   "f": 15,
+   "s": 7,
+   "dr": 8,
    "zona": "playoff"
   },
   {
@@ -151,8 +151,8 @@
    "n": 3,
    "p": 2,
    "f": 8,
-   "s": 11,
-   "dr": -3,
+   "s": 13,
+   "dr": -5,
    "zona": ""
   },
   {
@@ -193,14 +193,14 @@
    "id": "1334956",
    "logo": "images/tc/1334956.png",
    "noi": false,
-   "pt": 0,
+   "pt": 1,
    "g": 6,
    "v": 0,
-   "n": 0,
-   "p": 6,
-   "f": 6,
+   "n": 1,
+   "p": 5,
+   "f": 7,
    "s": 23,
-   "dr": -17,
+   "dr": -16,
    "zona": ""
   }
  ],
@@ -666,6 +666,24 @@
   },
   {
    "nome": "Romeo Pasquale",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Greco Matteo",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Maida Gregorio",
    "squadra": "Botricello Sportiva",
    "id_squadra": "1295410",
    "logo": "images/tc/1295410.png",
@@ -1246,7 +1264,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (90+')",
+     "stato": "Partita in corso",
      "casa": {
       "nome": "Botricello Sportiva",
       "id": "1295410",
@@ -1259,14 +1277,14 @@
       "logo": "images/tc/1323563.png",
       "noi": false
      },
-     "gol_casa": "3",
+     "gol_casa": "5",
      "gol_ospite": "0"
     },
     {
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (90+')",
+     "stato": "Partita in corso",
      "casa": {
       "nome": "Cerva Calcio 1982",
       "id": "1295409",
@@ -1286,7 +1304,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (90+')",
+     "stato": "Partita in corso",
      "casa": {
       "nome": "Grifone Catanzaro",
       "id": "1174994",
@@ -1306,7 +1324,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (90+')",
+     "stato": "Partita in corso",
      "casa": {
       "nome": "San Pietro Apostolo 1963",
       "id": "1212596",
@@ -1320,7 +1338,7 @@
       "noi": false
      },
      "gol_casa": "3",
-     "gol_ospite": "2"
+     "gol_ospite": "3"
     }
    ]
   },
@@ -1745,5 +1763,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-20T15:20:58Z"
+ "aggiornato": "2026-12-20T15:31:08Z"
 }
