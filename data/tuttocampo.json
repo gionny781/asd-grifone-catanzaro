@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Dom. 20 dicembre 14:30",
   "data": "2026-12-20T14:30",
-  "stato": "Partita in corso (62')",
+  "stato": "Partita in corso (72')",
   "casa": {
    "nome": "Grifone Catanzaro",
    "id": "1174994",
@@ -93,34 +93,34 @@
   },
   {
    "pos": 4,
+   "nome": "Cerva Calcio 1982",
+   "id": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "pt": 11,
+   "g": 6,
+   "v": 3,
+   "n": 2,
+   "p": 1,
+   "f": 9,
+   "s": 7,
+   "dr": 2,
+   "zona": "playoff"
+  },
+  {
+   "pos": 5,
    "nome": "Presilana",
    "id": "1253254",
    "logo": "images/tc/1253254.png",
    "noi": false,
    "pt": 10,
-   "g": 5,
+   "g": 6,
    "v": 3,
    "n": 1,
-   "p": 1,
+   "p": 2,
    "f": 11,
-   "s": 3,
-   "dr": 8,
-   "zona": "playoff"
-  },
-  {
-   "pos": 5,
-   "nome": "Cerva Calcio 1982",
-   "id": "1295409",
-   "logo": "images/tc/1295409.png",
-   "noi": false,
-   "pt": 8,
-   "g": 5,
-   "v": 2,
-   "n": 2,
-   "p": 1,
-   "f": 8,
-   "s": 7,
-   "dr": 1,
+   "s": 4,
+   "dr": 7,
    "zona": ""
   },
   {
@@ -1246,7 +1246,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (62')",
+     "stato": "Partita in corso (72')",
      "casa": {
       "nome": "Botricello Sportiva",
       "id": "1295410",
@@ -1266,7 +1266,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita in corso (72')",
      "casa": {
       "nome": "Cerva Calcio 1982",
       "id": "1295409",
@@ -1279,14 +1279,14 @@
       "logo": "images/tc/1253254.png",
       "noi": false
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "1",
+     "gol_ospite": "0"
     },
     {
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (62')",
+     "stato": "Partita in corso (72')",
      "casa": {
       "nome": "Grifone Catanzaro",
       "id": "1174994",
@@ -1306,7 +1306,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (62')",
+     "stato": "Partita in corso (72')",
      "casa": {
       "nome": "San Pietro Apostolo 1963",
       "id": "1212596",
@@ -1745,5 +1745,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-20T14:50:25Z"
+ "aggiornato": "2026-12-20T15:00:36Z"
 }
