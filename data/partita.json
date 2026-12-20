@@ -1,9 +1,10 @@
 {
   "distinta": [
-    "images/uploads/3a8c7d2b-f39d-4551-b453-fd75f5107b1e.jpeg"
+    "images/uploads/906e6fff-fb95-4337-aa15-1d6e63c2cf3e.jpeg"
   ],
-  "tipo_distinta": "Automatico",
+  "tipo_distinta": "Formazione",
   "auto_pubblica": true,
+  "esito_lettura": "✔ Letta il 19/12 alle 14:23 – convocati: 20 giocatori",
   "avversario": "Città Di Gimigliano",
   "competizione": "Terza Categoria Catanzaro – Girone D",
   "data": "2026-12-20",
@@ -11,10 +12,6 @@
   "campo": "Centro Sportivo Santa Maria - Catanzaro",
   "casa": true,
   "pubblica_convocati": true,
-  "pubblica_formazione": false,
-  "social_locandina": false,
-  "social_convocati": true,
-  "esito_social": "✔ convocati pubblicata il 19/12 14:26 su Facebook e Instagram",
   "convocati": [
     "Gianmarco Aiello",
     "Matteo Brescia",
@@ -37,7 +34,10 @@
     "Komolmoudou Tanapo",
     "Lassana Traorè"
   ],
-  "panchina": [],
-  "esito_lettura": "✔ Letta il 19/12 alle 14:23 – convocati: 20 giocatori",
-  "social_risultato": true
+  "pubblica_formazione": false,
+  "social_locandina": false,
+  "social_convocati": true,
+  "social_risultato": true,
+  "esito_social": "✔ convocati pubblicata il 19/12 14:26 su Facebook e Instagram",
+  "panchina": []
 }
