@@ -45,22 +45,6 @@
  "classifica": [
   {
    "pos": 1,
-   "nome": "San Pietro Apostolo 1963",
-   "id": "1212596",
-   "logo": "images/tc/1212596.png",
-   "noi": false,
-   "pt": 16,
-   "g": 6,
-   "v": 5,
-   "n": 1,
-   "p": 0,
-   "f": 16,
-   "s": 7,
-   "dr": 9,
-   "zona": "promotion"
-  },
-  {
-   "pos": 2,
    "nome": "Botricello Sportiva",
    "id": "1295410",
    "logo": "images/tc/1295410.png",
@@ -73,6 +57,22 @@
    "f": 19,
    "s": 4,
    "dr": 15,
+   "zona": "promotion"
+  },
+  {
+   "pos": 2,
+   "nome": "San Pietro Apostolo 1963",
+   "id": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "pt": 14,
+   "g": 6,
+   "v": 4,
+   "n": 2,
+   "p": 0,
+   "f": 15,
+   "s": 7,
+   "dr": 8,
    "zona": "playoff"
   },
   {
@@ -193,14 +193,14 @@
    "id": "1334956",
    "logo": "images/tc/1334956.png",
    "noi": false,
-   "pt": 0,
+   "pt": 1,
    "g": 6,
    "v": 0,
-   "n": 0,
-   "p": 6,
+   "n": 1,
+   "p": 5,
    "f": 7,
-   "s": 24,
-   "dr": -17,
+   "s": 23,
+   "dr": -16,
    "zona": ""
   }
  ],
@@ -1337,7 +1337,7 @@
       "logo": "images/tc/1334956.png",
       "noi": false
      },
-     "gol_casa": "4",
+     "gol_casa": "3",
      "gol_ospite": "3"
     }
    ]
@@ -1765,5 +1765,5 @@
  ],
  "ultima_terminata_dal": "2026-12-20T16:41:19",
  "ultima_terminata_chi": "2026-12-20T14:30|Grifone Catanzaro|Città Di Gimigliano",
- "aggiornato": "2026-12-20T15:51:32Z"
+ "aggiornato": "2026-12-20T16:11:56Z"
 }
