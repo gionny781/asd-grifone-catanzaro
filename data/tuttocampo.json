@@ -377,6 +377,15 @@
    "rigori": 0
   },
   {
+   "nome": "Esposito Mattia",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
+  },
+  {
    "nome": "De Santis Carlo",
    "squadra": "Carlopoli",
    "id_squadra": "1323563",
@@ -624,15 +633,6 @@
    "squadra": "Catanzaro Social Club",
    "id_squadra": "1295407",
    "logo": "images/tc/1295407.png",
-   "noi": false,
-   "gol": 1,
-   "rigori": 0
-  },
-  {
-   "nome": "Esposito Mattia",
-   "squadra": "Cerva Calcio 1982",
-   "id_squadra": "1295409",
-   "logo": "images/tc/1295409.png",
    "noi": false,
    "gol": 1,
    "rigori": 0
@@ -1765,5 +1765,5 @@
  ],
  "ultima_terminata_dal": "2026-12-20T16:41:19",
  "ultima_terminata_chi": "2026-12-20T14:30|Grifone Catanzaro|Città Di Gimigliano",
- "aggiornato": "2026-12-20T15:41:19Z"
+ "aggiornato": "2026-12-20T15:51:32Z"
 }
