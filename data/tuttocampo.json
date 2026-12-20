@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Dom. 20 dicembre 14:30",
   "data": "2026-12-20T14:30",
-  "stato": "Partita in corso (Int.)",
+  "stato": "Partita in corso (52')",
   "casa": {
    "nome": "Grifone Catanzaro",
    "id": "1174994",
@@ -54,9 +54,9 @@
    "v": 4,
    "n": 2,
    "p": 0,
-   "f": 15,
+   "f": 16,
    "s": 4,
-   "dr": 11,
+   "dr": 12,
    "zona": "promotion"
   },
   {
@@ -135,8 +135,8 @@
    "n": 3,
    "p": 2,
    "f": 8,
-   "s": 9,
-   "dr": -1,
+   "s": 10,
+   "dr": -2,
    "zona": ""
   },
   {
@@ -1237,7 +1237,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (Int.)",
+     "stato": "Partita in corso (52')",
      "casa": {
       "nome": "Botricello Sportiva",
       "id": "1295410",
@@ -1250,7 +1250,7 @@
       "logo": "images/tc/1323563.png",
       "noi": false
      },
-     "gol_casa": "1",
+     "gol_casa": "2",
      "gol_ospite": "0"
     },
     {
@@ -1277,7 +1277,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (Int.)",
+     "stato": "Partita in corso (52')",
      "casa": {
       "nome": "Grifone Catanzaro",
       "id": "1174994",
@@ -1736,5 +1736,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-20T14:30:03Z"
+ "aggiornato": "2026-12-20T14:40:14Z"
 }
