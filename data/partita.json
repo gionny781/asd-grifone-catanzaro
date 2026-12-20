@@ -4,7 +4,7 @@
   ],
   "tipo_distinta": "Formazione",
   "auto_pubblica": true,
-  "esito_lettura": "✔ Letta il 19/12 alle 14:23 – convocati: 20 giocatori",
+  "esito_lettura": "✖ Lettura non riuscita il 20/12 alle 14:20: l'intelligenza artificiale non ha risposto (aiplatform.googleapis.com gemini-2.5-flash-lite: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Agent Platform API has not been used in project 315815350551 before or it is disabled. Enable ). Risalva per riprovare, oppure compila a mano.",
   "avversario": "Città Di Gimigliano",
   "competizione": "Terza Categoria Catanzaro – Girone D",
   "data": "2026-12-20",
