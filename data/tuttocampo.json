@@ -45,6 +45,22 @@
  "classifica": [
   {
    "pos": 1,
+   "nome": "Botricello Sportiva",
+   "id": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "pt": 14,
+   "g": 6,
+   "v": 4,
+   "n": 2,
+   "p": 0,
+   "f": 15,
+   "s": 4,
+   "dr": 11,
+   "zona": "promotion"
+  },
+  {
+   "pos": 2,
    "nome": "San Pietro Apostolo 1963",
    "id": "1212596",
    "logo": "images/tc/1212596.png",
@@ -57,22 +73,6 @@
    "f": 12,
    "s": 4,
    "dr": 8,
-   "zona": "promotion"
-  },
-  {
-   "pos": 2,
-   "nome": "Botricello Sportiva",
-   "id": "1295410",
-   "logo": "images/tc/1295410.png",
-   "noi": false,
-   "pt": 11,
-   "g": 5,
-   "v": 3,
-   "n": 2,
-   "p": 0,
-   "f": 14,
-   "s": 4,
-   "dr": 10,
    "zona": "playoff"
   },
   {
@@ -130,13 +130,13 @@
    "logo": "images/tc/1323563.png",
    "noi": false,
    "pt": 6,
-   "g": 5,
+   "g": 6,
    "v": 1,
    "n": 3,
-   "p": 1,
+   "p": 2,
    "f": 8,
-   "s": 8,
-   "dr": 0,
+   "s": 9,
+   "dr": -1,
    "zona": ""
   },
   {
@@ -206,6 +206,15 @@
  ],
  "marcatori": [
   {
+   "nome": "Ortolini Giovanni",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 9,
+   "rigori": 4
+  },
+  {
    "nome": "Fazio Marco",
    "squadra": "San Pietro Apostolo 1963",
    "id_squadra": "1212596",
@@ -213,15 +222,6 @@
    "noi": false,
    "gol": 8,
    "rigori": 0
-  },
-  {
-   "nome": "Ortolini Giovanni",
-   "squadra": "Botricello Sportiva",
-   "id_squadra": "1295410",
-   "logo": "images/tc/1295410.png",
-   "noi": false,
-   "gol": 8,
-   "rigori": 3
   },
   {
    "nome": "Sallah haruna",
@@ -1237,7 +1237,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita in corso (28')",
      "casa": {
       "nome": "Botricello Sportiva",
       "id": "1295410",
@@ -1250,8 +1250,8 @@
       "logo": "images/tc/1323563.png",
       "noi": false
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "1",
+     "gol_ospite": "0"
     },
     {
      "giorno": "Dom. 20 dicembre",
@@ -1736,5 +1736,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-20T13:39:09Z"
+ "aggiornato": "2026-12-20T13:59:29Z"
 }
