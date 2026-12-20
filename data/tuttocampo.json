@@ -1,6 +1,27 @@
 {
  "fonte": "Tuttocampo.it",
  "prossima": {
+  "quando": "Dom. 10 gennaio 14:30",
+  "data": "2027-01-10T14:30",
+  "stato": "Partita da giocare",
+  "casa": {
+   "nome": "Cerva Calcio 1982",
+   "id": "1295409",
+   "logo": "images/tc/1295409.png",
+   "noi": false
+  },
+  "ospite": {
+   "nome": "Grifone Catanzaro",
+   "id": "1174994",
+   "logo": "images/tc/1174994.png",
+   "noi": true
+  },
+  "gol_casa": "",
+  "gol_ospite": "",
+  "marcatori_casa": [],
+  "marcatori_ospite": []
+ },
+ "ultima": {
   "quando": "Dom. 20 dicembre 14:30",
   "data": "2026-12-20T14:30",
   "stato": "Partita da giocare",
@@ -19,31 +40,6 @@
   "gol_casa": "",
   "gol_ospite": "",
   "marcatori_casa": [],
-  "marcatori_ospite": []
- },
- "ultima": {
-  "quando": "Sab. 12 dicembre 14:30",
-  "data": "2026-12-12T14:30",
-  "stato": "Partita terminata",
-  "casa": {
-   "nome": "Presilana",
-   "id": "1253254",
-   "logo": "images/tc/1253254.png",
-   "noi": false
-  },
-  "ospite": {
-   "nome": "Grifone Catanzaro",
-   "id": "1174994",
-   "logo": "images/tc/1174994.png",
-   "noi": true
-  },
-  "gol_casa": "3",
-  "gol_ospite": "0",
-  "marcatori_casa": [
-   "G. Centola",
-   "A. Frustaci",
-   "T. Sciamanna"
-  ],
   "marcatori_ospite": []
  },
  "classifica": [
@@ -1740,7 +1736,5 @@
    ]
   }
  ],
- "ultima_terminata_dal": "2026-12-19T14:45:10",
- "ultima_terminata_chi": "2026-12-12T14:30|Presilana|Grifone Catanzaro",
- "aggiornato": "2026-12-19T13:45:10Z"
+ "aggiornato": "2026-12-20T13:39:09Z"
 }
