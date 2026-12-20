@@ -4,7 +4,7 @@
   ],
   "tipo_distinta": "Formazione",
   "auto_pubblica": true,
-  "esito_lettura": "✖ Lettura non riuscita il 20/12 alle 14:20: l'intelligenza artificiale non ha risposto (aiplatform.googleapis.com gemini-2.5-flash-lite: HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Agent Platform API has not been used in project 315815350551 before or it is disabled. Enable ). Risalva per riprovare, oppure compila a mano.",
+  "esito_lettura": "✔ Letta il 20/12 alle 14:25 – formazione: 11 titolari, 7 in panchina, modulo 3-5-2",
   "avversario": "Città Di Gimigliano",
   "competizione": "Terza Categoria Catanzaro – Girone D",
   "data": "2026-12-20",
@@ -34,10 +34,65 @@
     "Komolmoudou Tanapo",
     "Lassana Traorè"
   ],
-  "pubblica_formazione": false,
+  "pubblica_formazione": true,
   "social_locandina": false,
   "social_convocati": true,
   "social_risultato": true,
   "esito_social": "✔ convocati pubblicata il 19/12 14:26 su Facebook e Instagram",
-  "panchina": []
+  "panchina": [
+    "Vittorio Giosuè Montesano",
+    "Mouhamed Samb",
+    "Daouda Vieux Camara",
+    "Gabriel Paonessa",
+    "Yacouba Mariko",
+    "Matteo Brescia",
+    "Komolmoudou Tanapo"
+  ],
+  "titolari": [
+    {
+      "nome": "Gianmarco Aiello",
+      "capitano": false
+    },
+    {
+      "nome": "Giovanni Masi",
+      "capitano": false
+    },
+    {
+      "nome": "Bernardo Ceravolo",
+      "capitano": false
+    },
+    {
+      "nome": "Andrea Milazzo",
+      "capitano": false
+    },
+    {
+      "nome": "Yassine Mohib",
+      "capitano": false
+    },
+    {
+      "nome": "Michael Nisticò",
+      "capitano": false
+    },
+    {
+      "nome": "Giuseppe Manfreda",
+      "capitano": false
+    },
+    {
+      "nome": "Riccardo Pristerà",
+      "capitano": true
+    },
+    {
+      "nome": "Vincenzo Maretta",
+      "capitano": false
+    },
+    {
+      "nome": "Lassana Traorè",
+      "capitano": false
+    },
+    {
+      "nome": "Antonio Leuzzi",
+      "capitano": false
+    }
+  ],
+  "modulo": "3-5-2"
 }
