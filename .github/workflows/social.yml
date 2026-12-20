@@ -48,7 +48,7 @@ jobs:
       - name: Prepara il generatore di grafiche
         if: steps.serve.outputs.serve == 'si'
         run: |
-          pip install -q playwright
+          pip install -q playwright pillow
           python -m playwright install --with-deps chromium >/dev/null
       - name: Crea e pubblica
         if: steps.serve.outputs.serve == 'si'
