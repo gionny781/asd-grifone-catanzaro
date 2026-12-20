@@ -12,7 +12,7 @@ PARTITA = ROOT / "data" / "partita.json"
 ROSA = ROOT / "data" / "calciatori.json"
 REG = ROOT / "data" / ".distinta.json"
 # Google Gemini (chiave gratuita da aistudio.google.com, salvata nei Secrets come GEMINI_API_KEY)
-MODELLI = [m for m in [os.environ.get("GEMINI_MODEL", ""), "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"] if m]
+MODELLI = [m for m in [os.environ.get("GEMINI_MODEL", ""), "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.5-flash"] if m]
 URL = "https://generativelanguage.googleapis.com/v1beta/models"
 ORDINE = {"Portiere": 0, "Difensore": 1, "Centrocampista": 2, "Attaccante": 3}
 
@@ -64,7 +64,7 @@ Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
         req = urllib.request.Request(f"{base}/{modello}:generateContent", data=corpo, headers={
             "Content-Type": "application/json", "x-goog-api-key": chiave})
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 out = json.loads(r.read())
             cand = (out.get("candidates") or [{}])[0]
             txt = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", [])).strip()
@@ -79,7 +79,8 @@ Lascia vuoto ("" o []) quello che non c'è nella foto. Non inventare nulla."""
             err = f"{base.split('/')[2]} {modello}: {e}"
         print("tentativo fallito –", err, file=sys.stderr)
         errori.append(err)
-    raise RuntimeError("l'intelligenza artificiale non ha risposto (" + errori[-1][:200] + ")")
+    primo = next((e for e in errori if "aiplatform" not in e), errori[-1])
+    raise RuntimeError("l'intelligenza artificiale non ha risposto (" + primo[:200] + ")")
 
 def trova(nome, rosa):
     """Trova il giocatore in rosa anche se nella foto è scritto 'Cognome Nome', 'Cognome N.' o solo il cognome."""
