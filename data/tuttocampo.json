@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Dom. 20 dicembre 14:30",
   "data": "2026-12-20T14:30",
-  "stato": "Partita in corso (52')",
+  "stato": "Partita in corso (62')",
   "casa": {
    "nome": "Grifone Catanzaro",
    "id": "1174994",
@@ -45,6 +45,22 @@
  "classifica": [
   {
    "pos": 1,
+   "nome": "San Pietro Apostolo 1963",
+   "id": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "pt": 16,
+   "g": 6,
+   "v": 5,
+   "n": 1,
+   "p": 0,
+   "f": 15,
+   "s": 6,
+   "dr": 9,
+   "zona": "promotion"
+  },
+  {
+   "pos": 2,
    "nome": "Botricello Sportiva",
    "id": "1295410",
    "logo": "images/tc/1295410.png",
@@ -57,22 +73,6 @@
    "f": 16,
    "s": 4,
    "dr": 12,
-   "zona": "promotion"
-  },
-  {
-   "pos": 2,
-   "nome": "San Pietro Apostolo 1963",
-   "id": "1212596",
-   "logo": "images/tc/1212596.png",
-   "noi": false,
-   "pt": 13,
-   "g": 5,
-   "v": 4,
-   "n": 1,
-   "p": 0,
-   "f": 12,
-   "s": 4,
-   "dr": 8,
    "zona": "playoff"
   },
   {
@@ -194,17 +194,26 @@
    "logo": "images/tc/1334956.png",
    "noi": false,
    "pt": 0,
-   "g": 5,
+   "g": 6,
    "v": 0,
    "n": 0,
-   "p": 5,
-   "f": 4,
-   "s": 20,
-   "dr": -16,
+   "p": 6,
+   "f": 6,
+   "s": 23,
+   "dr": -17,
    "zona": ""
   }
  ],
  "marcatori": [
+  {
+   "nome": "Fazio Marco",
+   "squadra": "San Pietro Apostolo 1963",
+   "id_squadra": "1212596",
+   "logo": "images/tc/1212596.png",
+   "noi": false,
+   "gol": 11,
+   "rigori": 0
+  },
   {
    "nome": "Ortolini Giovanni",
    "squadra": "Botricello Sportiva",
@@ -213,15 +222,6 @@
    "noi": false,
    "gol": 9,
    "rigori": 4
-  },
-  {
-   "nome": "Fazio Marco",
-   "squadra": "San Pietro Apostolo 1963",
-   "id_squadra": "1212596",
-   "logo": "images/tc/1212596.png",
-   "noi": false,
-   "gol": 8,
-   "rigori": 0
   },
   {
    "nome": "Sallah haruna",
@@ -660,6 +660,15 @@
    "squadra": "Carlopoli",
    "id_squadra": "1323563",
    "logo": "images/tc/1323563.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Romeo Pasquale",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
    "noi": false,
    "gol": 1,
    "rigori": 0
@@ -1237,7 +1246,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (52')",
+     "stato": "Partita in corso (62')",
      "casa": {
       "nome": "Botricello Sportiva",
       "id": "1295410",
@@ -1277,7 +1286,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (52')",
+     "stato": "Partita in corso (62')",
      "casa": {
       "nome": "Grifone Catanzaro",
       "id": "1174994",
@@ -1297,7 +1306,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita da giocare",
+     "stato": "Partita in corso (62')",
      "casa": {
       "nome": "San Pietro Apostolo 1963",
       "id": "1212596",
@@ -1310,8 +1319,8 @@
       "logo": "images/tc/1334956.png",
       "noi": false
      },
-     "gol_casa": "",
-     "gol_ospite": ""
+     "gol_casa": "3",
+     "gol_ospite": "2"
     }
    ]
   },
@@ -1736,5 +1745,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-20T14:40:14Z"
+ "aggiornato": "2026-12-20T14:50:25Z"
 }
