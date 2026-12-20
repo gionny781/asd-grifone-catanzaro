@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Dom. 20 dicembre 14:30",
   "data": "2026-12-20T14:30",
-  "stato": "Partita in corso (72')",
+  "stato": "Partita in corso (82')",
   "casa": {
    "nome": "Grifone Catanzaro",
    "id": "1174994",
@@ -1246,7 +1246,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (72')",
+     "stato": "Partita in corso (82')",
      "casa": {
       "nome": "Botricello Sportiva",
       "id": "1295410",
@@ -1266,7 +1266,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (72')",
+     "stato": "Partita in corso (82')",
      "casa": {
       "nome": "Cerva Calcio 1982",
       "id": "1295409",
@@ -1286,7 +1286,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (72')",
+     "stato": "Partita in corso (82')",
      "casa": {
       "nome": "Grifone Catanzaro",
       "id": "1174994",
@@ -1306,7 +1306,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (72')",
+     "stato": "Partita in corso (82')",
      "casa": {
       "nome": "San Pietro Apostolo 1963",
       "id": "1212596",
@@ -1745,5 +1745,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-20T15:00:36Z"
+ "aggiornato": "2026-12-20T15:10:47Z"
 }
