@@ -24,7 +24,7 @@
  "ultima": {
   "quando": "Dom. 20 dicembre 14:30",
   "data": "2026-12-20T14:30",
-  "stato": "Partita in corso (82')",
+  "stato": "Partita in corso (90+')",
   "casa": {
    "nome": "Grifone Catanzaro",
    "id": "1174994",
@@ -70,9 +70,9 @@
    "v": 4,
    "n": 2,
    "p": 0,
-   "f": 16,
+   "f": 17,
    "s": 4,
-   "dr": 12,
+   "dr": 13,
    "zona": "playoff"
   },
   {
@@ -93,54 +93,38 @@
   },
   {
    "pos": 4,
-   "nome": "Cerva Calcio 1982",
-   "id": "1295409",
-   "logo": "images/tc/1295409.png",
+   "nome": "Presilana",
+   "id": "1253254",
+   "logo": "images/tc/1253254.png",
    "noi": false,
    "pt": 11,
    "g": 6,
    "v": 3,
    "n": 2,
    "p": 1,
-   "f": 9,
-   "s": 7,
-   "dr": 2,
+   "f": 12,
+   "s": 4,
+   "dr": 8,
    "zona": "playoff"
   },
   {
    "pos": 5,
-   "nome": "Presilana",
-   "id": "1253254",
-   "logo": "images/tc/1253254.png",
+   "nome": "Cerva Calcio 1982",
+   "id": "1295409",
+   "logo": "images/tc/1295409.png",
    "noi": false,
-   "pt": 10,
+   "pt": 9,
    "g": 6,
-   "v": 3,
-   "n": 1,
-   "p": 2,
-   "f": 11,
-   "s": 4,
-   "dr": 7,
+   "v": 2,
+   "n": 3,
+   "p": 1,
+   "f": 9,
+   "s": 8,
+   "dr": 1,
    "zona": ""
   },
   {
    "pos": 6,
-   "nome": "Carlopoli",
-   "id": "1323563",
-   "logo": "images/tc/1323563.png",
-   "noi": false,
-   "pt": 6,
-   "g": 6,
-   "v": 1,
-   "n": 3,
-   "p": 2,
-   "f": 8,
-   "s": 10,
-   "dr": -2,
-   "zona": ""
-  },
-  {
-   "pos": 7,
    "nome": "Centro Storico Catanzaro",
    "id": "1295408",
    "logo": "images/tc/1295408.png",
@@ -152,6 +136,22 @@
    "p": 2,
    "f": 11,
    "s": 14,
+   "dr": -3,
+   "zona": ""
+  },
+  {
+   "pos": 7,
+   "nome": "Carlopoli",
+   "id": "1323563",
+   "logo": "images/tc/1323563.png",
+   "noi": false,
+   "pt": 6,
+   "g": 6,
+   "v": 1,
+   "n": 3,
+   "p": 2,
+   "f": 8,
+   "s": 11,
    "dr": -3,
    "zona": ""
   },
@@ -251,19 +251,19 @@
    "rigori": 0
   },
   {
-   "nome": "Schipani Michele",
-   "squadra": "Cerva Calcio 1982",
-   "id_squadra": "1295409",
-   "logo": "images/tc/1295409.png",
-   "noi": false,
-   "gol": 3,
-   "rigori": 0
-  },
-  {
    "nome": "Frustaci Alessio",
    "squadra": "Presilana",
    "id_squadra": "1253254",
    "logo": "images/tc/1253254.png",
+   "noi": false,
+   "gol": 4,
+   "rigori": 0
+  },
+  {
+   "nome": "Schipani Michele",
+   "squadra": "Cerva Calcio 1982",
+   "id_squadra": "1295409",
+   "logo": "images/tc/1295409.png",
    "noi": false,
    "gol": 3,
    "rigori": 0
@@ -276,6 +276,15 @@
    "noi": false,
    "gol": 3,
    "rigori": 1
+  },
+  {
+   "nome": "Lanata Loredano",
+   "squadra": "Botricello Sportiva",
+   "id_squadra": "1295410",
+   "logo": "images/tc/1295410.png",
+   "noi": false,
+   "gol": 2,
+   "rigori": 0
   },
   {
    "nome": "Morelli Benedetto",
@@ -365,15 +374,6 @@
    "logo": "images/tc/1295407.png",
    "noi": false,
    "gol": 2,
-   "rigori": 0
-  },
-  {
-   "nome": "Lanata Loredano",
-   "squadra": "Botricello Sportiva",
-   "id_squadra": "1295410",
-   "logo": "images/tc/1295410.png",
-   "noi": false,
-   "gol": 1,
    "rigori": 0
   },
   {
@@ -1246,7 +1246,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (82')",
+     "stato": "Partita in corso (90+')",
      "casa": {
       "nome": "Botricello Sportiva",
       "id": "1295410",
@@ -1259,14 +1259,14 @@
       "logo": "images/tc/1323563.png",
       "noi": false
      },
-     "gol_casa": "2",
+     "gol_casa": "3",
      "gol_ospite": "0"
     },
     {
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (82')",
+     "stato": "Partita in corso (90+')",
      "casa": {
       "nome": "Cerva Calcio 1982",
       "id": "1295409",
@@ -1280,13 +1280,13 @@
       "noi": false
      },
      "gol_casa": "1",
-     "gol_ospite": "0"
+     "gol_ospite": "1"
     },
     {
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (82')",
+     "stato": "Partita in corso (90+')",
      "casa": {
       "nome": "Grifone Catanzaro",
       "id": "1174994",
@@ -1306,7 +1306,7 @@
      "giorno": "Dom. 20 dicembre",
      "data": "2026-12-20T14:30",
      "ora": "14:30",
-     "stato": "Partita in corso (82')",
+     "stato": "Partita in corso (90+')",
      "casa": {
       "nome": "San Pietro Apostolo 1963",
       "id": "1212596",
@@ -1745,5 +1745,5 @@
    ]
   }
  ],
- "aggiornato": "2026-12-20T15:10:47Z"
+ "aggiornato": "2026-12-20T15:20:58Z"
 }
