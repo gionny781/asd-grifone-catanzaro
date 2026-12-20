@@ -34,6 +34,7 @@
       }
     ],
     "home": false,
-    "social": true
+    "social": true,
+    "esito_social": "✖ galleria: No module named 'PIL'"
   }
 ]
