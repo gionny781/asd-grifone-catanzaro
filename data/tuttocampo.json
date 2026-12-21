@@ -40,7 +40,9 @@
   "gol_casa": "0",
   "gol_ospite": "1",
   "marcatori_casa": [],
-  "marcatori_ospite": []
+  "marcatori_ospite": [
+   "L. Gualtieri"
+  ]
  },
  "classifica": [
   {
@@ -705,6 +707,15 @@
    "squadra": "Centro Storico Catanzaro",
    "id_squadra": "1295408",
    "logo": "images/tc/1295408.png",
+   "noi": false,
+   "gol": 1,
+   "rigori": 0
+  },
+  {
+   "nome": "Gualtieri Luigi",
+   "squadra": "Città Di Gimigliano",
+   "id_squadra": "1239335",
+   "logo": "images/tc/1239335.png",
    "noi": false,
    "gol": 1,
    "rigori": 0
@@ -1765,5 +1776,5 @@
  ],
  "ultima_terminata_dal": "2026-12-20T16:41:19",
  "ultima_terminata_chi": "2026-12-20T14:30|Grifone Catanzaro|Città Di Gimigliano",
- "aggiornato": "2026-12-20T16:11:56Z"
+ "aggiornato": "2026-12-21T04:06:23Z"
 }
