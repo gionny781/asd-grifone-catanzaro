@@ -41,7 +41,7 @@
   "gol_ospite": "1",
   "marcatori_casa": [],
   "marcatori_ospite": [
-   "L. Gualtieri"
+   "S. Ambrosio"
   ]
  },
  "classifica": [
@@ -712,7 +712,7 @@
    "rigori": 0
   },
   {
-   "nome": "Gualtieri Luigi",
+   "nome": "Ambrosio Samuele",
    "squadra": "Città Di Gimigliano",
    "id_squadra": "1239335",
    "logo": "images/tc/1239335.png",
@@ -1776,5 +1776,5 @@
  ],
  "ultima_terminata_dal": "2026-12-20T16:41:19",
  "ultima_terminata_chi": "2026-12-20T14:30|Grifone Catanzaro|Città Di Gimigliano",
- "aggiornato": "2026-12-21T04:06:23Z"
+ "aggiornato": "2026-12-21T14:07:59Z"
 }
