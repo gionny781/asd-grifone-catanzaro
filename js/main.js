@@ -915,14 +915,14 @@
       contactList.innerHTML = rows.length ? rows.map((x) => `<div class="ci"><b>${esc(x.area || 'Contatto')}</b>
         ${x.email ? `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}${x.telefono ? tel(x.telefono) : ''}</div>`).join('')
         : '<div class="empty">I contatti saranno pubblicati a breve.</div>';
-      modulo(String(c.modulo_chiave || '').trim());
+      modulo(String(c.modulo_chiave || '').trim(), String(c.modulo_script || '').trim());
     });
   }
 
   /* Modulo "Scrivici": invio tramite Web3Forms all'email della società */
-  function modulo(chiave) {
+  function modulo(chiave, script) {
     const card = $('#cform-card'), f = $('#cform');
-    if (!card || !f || !chiave) return;
+    if (!card || !f || !(chiave || script)) return;
     card.hidden = false;
     const msg = $('#cf-msg'), btn = f.querySelector('button');
     const dì = (t, ok) => { msg.textContent = t; msg.className = 'cf-msg ' + (ok ? 'ok' : 'ko'); };
@@ -937,6 +937,17 @@
       const d = Object.fromEntries(new FormData(f));
       if (d.botcheck) return;
       btn.disabled = true; dì('Invio in corso…', true);
+      // 1) Google Apps Script (email + bot Telegram + foglio); 2) riserva: Web3Forms (solo email)
+      if (script) {
+        try {
+          const r = await fetch(script, { method: 'POST', body: JSON.stringify({
+            nome: d.name, email: d.email, telefono: d.telefono, motivo: d.motivo, messaggio: d.message, privacy: !!d.privacy,
+          }) });
+          const j = await r.json();
+          if (j.success) { f.reset(); dì('✔ Messaggio inviato! Ti risponderemo al più presto. Forza Grifone! 💚💛', true); btn.disabled = false; return; }
+        } catch (err) { /* passa alla riserva */ }
+      }
+      if (!chiave) { dì('Non siamo riusciti a inviare il messaggio. Riprova tra poco o scrivici via email.', false); btn.disabled = false; return; }
       try {
         const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

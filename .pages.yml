@@ -287,6 +287,9 @@ content:
   - name: modulo_chiave
     label: Chiave del modulo "Scrivici" (Web3Forms) – se vuota il modulo non compare
     type: string
+  - name: modulo_script
+    label: Indirizzo dello script Google del modulo (email + Telegram + foglio)
+    type: string
 - name: calciatori
   label: Calciatori
   type: file
