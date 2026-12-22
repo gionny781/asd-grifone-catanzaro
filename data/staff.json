@@ -49,7 +49,9 @@
     "ordine": "60",
     "nome": "Corrado Marchisello",
     "ruolo": "Dirigente",
-    "area": "Dirigenza"
+    "area": "Dirigenza",
+    "foto": "images/uploads/staff/corrado-marchisello.jpg",
+    "foto_scheda": "images/uploads/staff/corrado-marchisello-scheda.jpg"
   },
   {
     "ordine": "70",
