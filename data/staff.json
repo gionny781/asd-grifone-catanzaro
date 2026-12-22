@@ -26,19 +26,24 @@
     "nome": "Angelo Mazzeo",
     "ruolo": "Vicepresidente e Direttore generale",
     "area": "Dirigenza",
-    "foto": "images/uploads/staff/angelo-mazzeo.jpg"
+    "foto": "images/uploads/staff/angelo-mazzeo.jpg",
+    "foto_scheda": "images/uploads/staff/angelo-mazzeo-scheda.jpg"
   },
   {
     "ordine": "40",
     "nome": "Filippo Forti",
     "ruolo": "Segretario e tesoriere",
-    "area": "Dirigenza"
+    "area": "Dirigenza",
+    "foto": "images/uploads/staff/filippo-forti.jpg",
+    "foto_scheda": "images/uploads/staff/filippo-forti-scheda.jpg"
   },
   {
     "ordine": "50",
     "nome": "Teodoro Dattola",
     "ruolo": "Dirigente",
-    "area": "Dirigenza"
+    "area": "Dirigenza",
+    "foto": "images/uploads/staff/teodoro-dattola.jpg",
+    "foto_scheda": "images/uploads/staff/teodoro-dattola-scheda.jpg"
   },
   {
     "ordine": "60",
@@ -50,7 +55,9 @@
     "ordine": "70",
     "nome": "Francesco Seminerio",
     "ruolo": "Dirigente",
-    "area": "Dirigenza"
+    "area": "Dirigenza",
+    "foto": "images/uploads/staff/francesco-seminerio.jpg",
+    "foto_scheda": "images/uploads/staff/francesco-seminerio-scheda.jpg"
   },
   {
     "ordine": "80",
