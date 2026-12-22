@@ -62,12 +62,13 @@ function foglio() {
 }
 
 function telegram(testo) {
-  const token = PropertiesService.getScriptProperties().getProperty('TELEGRAM_TOKEN');
-  if (!token) return;
-  UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+  const token = String(PropertiesService.getScriptProperties().getProperty('TELEGRAM_TOKEN') || '').trim();
+  if (!token) { console.log('❌ Manca la proprietà TELEGRAM_TOKEN nelle impostazioni del progetto'); return; }
+  const r = UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     payload: JSON.stringify({ chat_id: CHAT_ID, text: testo.slice(0, 4000), parse_mode: 'HTML' }),
   });
+  console.log('Telegram risponde: ' + r.getResponseCode() + ' ' + r.getContentText().slice(0, 300));
 }
 
 const html = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
