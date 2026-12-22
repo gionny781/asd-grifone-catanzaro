@@ -284,6 +284,9 @@ content:
     - name: telefono
       label: Telefono (facoltativo)
       type: string
+  - name: modulo_chiave
+    label: Chiave del modulo "Scrivici" (Web3Forms) – se vuota il modulo non compare
+    type: string
 - name: calciatori
   label: Calciatori
   type: file

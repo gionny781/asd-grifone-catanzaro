@@ -615,3 +615,22 @@ html.chk body{visibility:hidden}
 .xs-btn{position:fixed;left:18px;bottom:18px;z-index:41;width:44px;height:44px;border:0;border-radius:50%;background:var(--scuro);font-size:20px;line-height:44px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .3s}
 .xs-btn.off{opacity:.45}
 @media (prefers-reduced-motion:reduce){.xg .lx{animation:none}}
+
+/* modulo contatti */
+.cform-card{margin-top:28px}
+.cform{padding:24px;display:flex;flex-direction:column;gap:16px}
+.cf-intro{margin:0;color:var(--grigio)}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.cf-row{grid-template-columns:1fr}}
+.cform label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.cform input:not([type=checkbox]),.cform select,.cform textarea{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:2px solid #d8dcd5;background:#fff;color:var(--testo);border-radius:0;transition:border-color .2s,box-shadow .2s}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(244,194,13,.35)}
+.cform textarea{resize:vertical;min-height:130px}
+.cform .cf-ok{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
+.cf-ok input{width:20px;height:20px;margin-top:2px;accent-color:var(--verde);flex:none}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cf-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.cf-foot .btn{border:0;cursor:pointer}
+.cf-foot .btn:disabled{opacity:.6;cursor:wait}
+.cf-msg{margin:0;font-weight:700}
+.cf-msg.ok{color:var(--verde)}.cf-msg.ko{color:#b3261e}

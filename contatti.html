@@ -67,6 +67,26 @@
       <div class="clist" id="contact-list"></div>
     </div>
   </div>
+  <div class="card reveal cform-card" id="cform-card" hidden>
+    <div class="card-h dark"><h2>Scrivici</h2></div>
+    <form class="cform" id="cform" novalidate>
+      <p class="cf-intro">Compila il modulo: ti rispondiamo il prima possibile.</p>
+      <div class="cf-row">
+        <label>Nome e cognome *<input name="name" required autocomplete="name" maxlength="80"></label>
+        <label>Email *<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+      </div>
+      <div class="cf-row">
+        <label>Telefono<input name="telefono" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label>Motivo *<select name="motivo" required>
+          <option value="">Scegli…</option><option>Informazioni</option><option>Voglio giocare nel Grifone</option>
+          <option>Sponsor e collaborazioni</option><option>Stampa e media</option><option>Altro</option></select></label>
+      </div>
+      <label>Messaggio *<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+      <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off">
+      <label class="cf-ok"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a> e acconsento all'uso dei miei dati per ricevere una risposta. *</span></label>
+      <div class="cf-foot"><button class="btn g" type="submit">Invia messaggio</button><p class="cf-msg" id="cf-msg" role="status"></p></div>
+    </form>
+  </div>
 </div></section>
 </main>
 

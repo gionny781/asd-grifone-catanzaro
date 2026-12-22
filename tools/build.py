@@ -321,6 +321,26 @@ PAGES["contatti.html"] = ("Contatti", "Contatti, sede legale e campo di gioco de
       <div class="clist" id="contact-list"></div>
     </div>
   </div>
+  <div class="card reveal cform-card" id="cform-card" hidden>
+    <div class="card-h dark"><h2>Scrivici</h2></div>
+    <form class="cform" id="cform" novalidate>
+      <p class="cf-intro">Compila il modulo: ti rispondiamo il prima possibile.</p>
+      <div class="cf-row">
+        <label>Nome e cognome *<input name="name" required autocomplete="name" maxlength="80"></label>
+        <label>Email *<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+      </div>
+      <div class="cf-row">
+        <label>Telefono<input name="telefono" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label>Motivo *<select name="motivo" required>
+          <option value="">Scegli…</option><option>Informazioni</option><option>Voglio giocare nel Grifone</option>
+          <option>Sponsor e collaborazioni</option><option>Stampa e media</option><option>Altro</option></select></label>
+      </div>
+      <label>Messaggio *<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+      <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off">
+      <label class="cf-ok"><input type="checkbox" name="privacy" required> <span>Ho letto l\'<a href="privacy.html" target="_blank">informativa privacy</a> e acconsento all\'uso dei miei dati per ricevere una risposta. *</span></label>
+      <div class="cf-foot"><button class="btn g" type="submit">Invia messaggio</button><p class="cf-msg" id="cf-msg" role="status"></p></div>
+    </form>
+  </div>
 </div></section>''')
 
 PAGES["persona.html"] = ("Scheda", "Scheda di un tesserato dell'A.S.D. Grifone Catanzaro.", '''<section class="phero"><div class="wrap">
@@ -364,7 +384,8 @@ PAGES["privacy.html"] = ("Privacy e cookie", "Informativa privacy e cookie del s
 <p>A.S.D. Grifone Catanzaro – email: <span class="f-email">comunicazioni@asdgrifonecz.it</span>.</p>
 
 <h2>Quali dati raccogliamo</h2>
-<p>Il sito non ha aree riservate né moduli: non raccogliamo nome, email o altri dati personali dei visitatori. Se ci scrivi via email, useremo il tuo indirizzo solo per risponderti.</p>
+<p>Il sito non ha aree riservate. Raccogliamo dati personali solo se ci scrivi: via email oppure con il <b>modulo della pagina Contatti</b> (nome, email, telefono se lo indichi, motivo e messaggio). Questi dati servono solo a risponderti, non vengono usati per pubblicità né ceduti a terzi e li cancelliamo quando non servono più.</p>
+<p>Il modulo viene inviato tramite <b>Web3Forms</b>, un servizio che si limita a recapitare il messaggio alla nostra casella email della società.</p>
 
 <h2>Cookie tecnici</h2>
 <p>Il sito salva nel tuo browser solo la scelta che fai sul banner dei cookie. Non serve il consenso ed è indispensabile per ricordare la tua scelta.</p>

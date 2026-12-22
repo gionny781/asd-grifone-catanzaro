@@ -915,6 +915,43 @@
       contactList.innerHTML = rows.length ? rows.map((x) => `<div class="ci"><b>${esc(x.area || 'Contatto')}</b>
         ${x.email ? `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : ''}${x.telefono ? tel(x.telefono) : ''}</div>`).join('')
         : '<div class="empty">I contatti saranno pubblicati a breve.</div>';
+      modulo(String(c.modulo_chiave || '').trim());
+    });
+  }
+
+  /* Modulo "Scrivici": invio tramite Web3Forms all'email della società */
+  function modulo(chiave) {
+    const card = $('#cform-card'), f = $('#cform');
+    if (!card || !f || !chiave) return;
+    card.hidden = false;
+    const msg = $('#cf-msg'), btn = f.querySelector('button');
+    const dì = (t, ok) => { msg.textContent = t; msg.className = 'cf-msg ' + (ok ? 'ok' : 'ko'); };
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!f.checkValidity()) {
+        const bad = f.querySelector(':invalid');
+        dì(bad && bad.name === 'privacy' ? 'Per inviare devi accettare l\'informativa privacy.' : 'Controlla i campi obbligatori (*).', false);
+        if (bad) bad.focus();
+        return;
+      }
+      const d = Object.fromEntries(new FormData(f));
+      if (d.botcheck) return;
+      btn.disabled = true; dì('Invio in corso…', true);
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: chiave, subject: `Sito Grifone – ${d.motivo}: ${d.name}`, from_name: 'Sito A.S.D. Grifone Catanzaro',
+            replyto: d.email, Nome: d.name, Email: d.email, Telefono: d.telefono || '—', Motivo: d.motivo, Messaggio: d.message,
+            botcheck: false,
+          }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+        f.reset(); dì('✔ Messaggio inviato! Ti risponderemo al più presto. Forza Grifone! 💚💛', true);
+      } catch (err) {
+        dì('Non siamo riusciti a inviare il messaggio. Riprova tra poco o scrivici via email.', false);
+      } finally { btn.disabled = false; }
     });
   }
 
