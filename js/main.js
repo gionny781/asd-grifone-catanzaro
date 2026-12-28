@@ -896,19 +896,26 @@
   if (contactList) {
     const mapUrl = (a) => `https://maps.google.com/maps?q=${encodeURIComponent(a)}&z=16&output=embed`;
     const linkUrl = (a) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
-    const fillMap = (id, titolo, indirizzo) => {
+    // Per Google: niente "snc"/"s.n.c." (lo confonde), aggiunge CAP e provincia se mancano
+    const perMappa = (a) => {
+      let q = String(a).replace(/\b(snc|s\.n\.c\.?|s\/n)\b/gi, '').replace(/\s*,\s*,/g, ',').replace(/\s{2,}/g, ' ').trim();
+      if (/catanzaro/i.test(q) && !/\b88\d{3}\b/.test(q)) q = q.replace(/catanzaro/i, '88100 Catanzaro CZ');
+      return q + ', Italia';
+    };
+    const fillMap = (id, titolo, indirizzo, posizione) => {
       const el = $(id);
       if (!el || !indirizzo) return;
-      el.querySelector('.mapbox').innerHTML = `<iframe title="Mappa: ${esc(titolo)}" src="${mapUrl(indirizzo)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      const q = String(posizione || '').trim() || perMappa(indirizzo);
+      el.querySelector('.mapbox').innerHTML = `<iframe title="Mappa: ${esc(titolo)}" src="${mapUrl(q)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
       el.querySelector('.addr').textContent = indirizzo;
-      el.querySelector('.maplink').href = linkUrl(indirizzo);
+      el.querySelector('.maplink').href = linkUrl(q);
       if (titolo) el.querySelector('h2').textContent = titolo;
       el.hidden = false;
     };
     load('contatti').then((c) => {
       c = c && typeof c === 'object' && !Array.isArray(c) ? c : {};
-      fillMap('#map-stadio', c.stadio_nome || 'Stadio', c.stadio_indirizzo);
-      fillMap('#map-sede', 'Sede legale', c.sede_indirizzo);
+      fillMap('#map-stadio', c.stadio_nome || 'Stadio', c.stadio_indirizzo, c.stadio_posizione);
+      fillMap('#map-sede', 'Sede legale', c.sede_indirizzo, c.sede_posizione);
       const tel = (t) => `<a href="tel:${esc(String(t).replace(/[^+\d]/g, ''))}">${esc(t)}</a>`;
       const rows = arr(c.contatti).filter((x) => x && (x.email || x.telefono));
       if (c.telefono) rows.unshift({ area: 'Telefono', telefono: c.telefono });

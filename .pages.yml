@@ -267,6 +267,9 @@ content:
   - name: sede_indirizzo
     label: Indirizzo della sede legale (per la mappa)
     type: string
+  - name: sede_posizione
+    label: 'Posizione esatta della sede per la mappa (facoltativa: coordinate tipo 38.89,16.59)'
+    type: string
   - name: telefono
     label: Telefono generale (facoltativo)
     type: string
@@ -289,6 +292,9 @@ content:
     type: string
   - name: modulo_script
     label: Indirizzo dello script Google del modulo (email + Telegram + foglio)
+    type: string
+  - name: stadio_posizione
+    label: 'Posizione esatta dello stadio per la mappa (facoltativa: coordinate)'
     type: string
 - name: calciatori
   label: Calciatori
