@@ -898,7 +898,7 @@
     const linkUrl = (a) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
     // Per Google: niente "snc"/"s.n.c." (lo confonde), aggiunge CAP e provincia se mancano
     const perMappa = (a) => {
-      let q = String(a).replace(/\b(snc|s\.n\.c\.?|s\/n)\b/gi, '').replace(/\s*,\s*,/g, ',').replace(/\s{2,}/g, ' ').trim();
+      let q = String(a).replace(/\b(snc|s\.n\.c\.?|s\/n)\b/gi, '').replace(/\s*,\s*,/g, ',').replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
       if (/catanzaro/i.test(q) && !/\b88\d{3}\b/.test(q)) q = q.replace(/catanzaro/i, '88100 Catanzaro CZ');
       return q + ', Italia';
     };
